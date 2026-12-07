@@ -1,0 +1,39 @@
+{%- assign L = page.lang -%}
+{%- if L == "ru" -%}{%- assign lp = "/ru" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
+{%- if L == "ru" -%}
+  {%- assign tags = "all:Все,features:Функции,events:События,store:Магазин,fairplay:Честная игра" | split: "," -%}
+{%- else -%}
+  {%- assign tags = "all:All,features:Features,events:Events,store:Store,fairplay:Fair play" | split: "," -%}
+{%- endif -%}
+<main class="page">
+  <div class="wrap wrap--narrow">
+    {% if L == "ru" %}
+    <h1>Что нового в Runcell</h1>
+    <p class="lede">Все релизы, свежие сверху. Обновите приложение в App Store, чтобы всё получить.</p>
+    {% else %}
+    <h1>What’s new in Runcell</h1>
+    <p class="lede">Every release, newest first. Update the app from the App Store to get them.</p>
+    {% endif %}
+
+    <div class="chips" role="group" aria-label="{% if L == "ru" %}Фильтр новостей{% else %}Filter updates{% endif %}" data-filter="news">
+      {% for pair in tags %}{% assign kv = pair | split: ":" %}
+      <button type="button" class="chip" data-tag="{{ kv[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ kv[1] }}</button>
+      {% endfor %}
+    </div>
+
+    <ol class="news-list">
+      {% for n in site.data.news %}
+      {%- assign label = "" -%}{% for pair in tags %}{% assign kv = pair | split: ":" %}{% if kv[0] == n.tag %}{% assign label = kv[1] %}{% endif %}{% endfor %}
+      <li class="card news-item" data-tag="{{ n.tag }}">
+        <div class="news-text">
+          <div class="meta">{{ n.date[L] }} <span class="tag">{{ label }}</span></div>
+          <h2>{{ n.title[L] }}</h2>
+          <p>{{ n.body[L] }}</p>
+          {% if n.link %}<a class="more" href="{{ lp }}{{ n.link }}">{{ n.link_label[L] }}</a>{% endif %}
+        </div>
+        {% if n.img %}<img class="news-shot" src="{{ n.img }}" width="440" height="954" loading="lazy" alt="">{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</main>

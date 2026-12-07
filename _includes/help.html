@@ -1,0 +1,46 @@
+{%- assign L = page.lang -%}
+<main class="page">
+  <div class="wrap">
+    {% if L == "ru" %}
+    <h1>Помощь и вопросы</h1>
+    <p class="lede">Короткие инструкции со скриншотами. Не нашли ответ? <a href="mailto:runcell.support@gmail.com">Напишите в поддержку</a>.</p>
+    {% else %}
+    <h1>Help and FAQ</h1>
+    <p class="lede">Short guides with screenshots. Can’t find an answer? <a href="mailto:runcell.support@gmail.com">Write to support</a>.</p>
+    {% endif %}
+
+    <div class="help">
+      <nav class="help-toc" aria-label="{% if L == "ru" %}Инструкции{% else %}Guides{% endif %}">
+        {% for g in site.data.guides %}<a href="#{{ g.id }}">{{ g.title[L] }}</a>{% endfor %}
+      </nav>
+      <div class="help-body">
+        {% for g in site.data.guides %}
+        <section class="guide" id="{{ g.id }}" aria-labelledby="{{ g.id }}-h">
+          <h2 id="{{ g.id }}-h">{{ g.title[L] }}</h2>
+          <p class="sub">{{ g.intro[L] }}</p>
+          <ol class="steps">
+            {% for s in g.steps %}<li>{{ s[L] }}</li>{% endfor %}
+          </ol>
+          {%- assign pics = g.steps | where_exp: "s", "s.img" -%}
+          {% if pics.size > 0 %}
+          <div class="step-shots">
+            {% for s in g.steps %}{% if s.img %}
+            <figure><img src="{{ s.img }}" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Шаг{% else %}Step{% endif %} {{ forloop.index }}</figcaption></figure>
+            {% endif %}{% endfor %}
+          </div>
+          {% endif %}
+          {% if g.faq %}
+          <div class="faq">
+            <h3>{% if L == "ru" %}Вопросы{% else %}Questions{% endif %}</h3>
+            {% for f in g.faq %}
+            <details class="card"><summary>{{ f.q[L] }}</summary><p>{{ f.a[L] }}</p></details>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% if g.tip %}<p class="tip">{{ g.tip[L] }}</p>{% endif %}
+        </section>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</main>

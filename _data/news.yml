@@ -1,0 +1,80 @@
+# Новости о релизах, свежие сверху. Главная показывает первые три.
+# tag: features | events | store | fairplay. img — путь к картинке или пусто.
+# link — адрес страницы сайта без языкового префикса (например /help#calories).
+
+- date: { en: "November 2026 · 1.2.2", ru: "Ноябрь 2026 · 1.2.2" }
+  tag: events
+  title: { en: "City hunts: Moscow, St Petersburg, New York, Saransk", ru: "Охота за реликвиями: Москва, Петербург, Нью-Йорк, Саранск" }
+  body:
+    en: "A new event mode. Relics sit in cells next to landmarks. Walk through a cell during the event to collect its relic. Collect the whole set and the city flag is yours to plant on the map."
+    ru: "Новый режим событий. Реликвии лежат в сотах у достопримечательностей. Пройди через соту во время события, и реликвия твоя. Собери весь набор и получи флаг города на карту."
+  link: /events
+  link_label: { en: "See events", ru: "Смотреть события" }
+
+- date: { en: "November 2026 · 1.2", ru: "Ноябрь 2026 · 1.2" }
+  tag: features
+  title: { en: "Calorie calculator", ru: "Калькулятор калорий" }
+  body:
+    en: "Set a goal to lose, gain or keep your weight. Runcell works out how much to eat each day, how many kilometres to walk and how many new cells that brings, and builds a week-by-week plan. Weigh in once a week and it checks you are on track."
+    ru: "Выберите цель: снизить, набрать или удержать вес. Runcell посчитает норму калорий на день, сколько километров ходить и сколько новых сот это даст, и построит план по неделям. Взвешивайтесь раз в неделю, и калькулятор проверит, идёте ли вы по плану."
+  link: /help#calories
+  link_label: { en: "Calorie calculator FAQ", ru: "Вопросы о калькуляторе" }
+
+- date: { en: "November 2026 · 1.2", ru: "Ноябрь 2026 · 1.2" }
+  tag: events
+  title: { en: "Events are here", ru: "Появились события" }
+  body:
+    en: "Timed competitions in your city. Sign up, walk during the event, and climb your league table. Prizes include coins, badges, titles and rare store items. Private events can be joined with a code from a friend."
+    ru: "Соревнования на время в вашем городе. Вступайте, гуляйте во время события и поднимайтесь в таблице лиги. Призы: монеты, значки, титулы и редкие предметы. В закрытое событие можно вступить по коду от друга."
+  img: /shots/event-hub.webp
+  link: /help#events
+  link_label: { en: "How to join an event", ru: "Как вступить в событие" }
+
+- date: { en: "November 2026 · 1.2", ru: "Ноябрь 2026 · 1.2" }
+  tag: store
+  title: { en: "The Courtyard collection", ru: "Коллекция «Двор»" }
+  body:
+    en: "67 new items: 41 flags, 6 avatar frames, 9 companions and 11 titles. Some are sold for coins, others unlock through achievements, events or collecting a full series."
+    ru: "67 новых предметов: 41 флаг, 6 рамок аватара, 9 компаньонов и 11 титулов. Часть продаётся за монеты, остальные открываются за достижения, события или полную серию."
+  link: /help#store
+  link_label: { en: "How the store works", ru: "Как устроен магазин" }
+
+- date: { en: "November 2026", ru: "Ноябрь 2026" }
+  tag: features
+  title: { en: "Pirate flags for water cells", ru: "Пиратские флаги за водные соты" }
+  body:
+    en: "Crossed a river or a bay on a ferry or a SUP board? Water cells now earn pirate flags."
+    ru: "Пересекли реку или залив на пароме или сапе? Теперь за водные соты дают пиратские флаги."
+
+- date: { en: "November 2026", ru: "Ноябрь 2026" }
+  tag: fairplay
+  title: { en: "Rides on transport no longer count", ru: "Поездки на транспорте больше не засчитываются" }
+  body:
+    en: "If you hop on a bus in the middle of a walk, that part is cut out and the rest still counts."
+    ru: "Если посреди прогулки сесть в автобус, этот участок вырежется, а остальное засчитается."
+  img: /shots/run.webp
+
+- date: { en: "October 2026 · 1.1", ru: "Октябрь 2026 · 1.1" }
+  tag: features
+  title: { en: "Clan emblems on the map", ru: "Эмблемы кланов на карте" }
+  body:
+    en: "Clans can set an emblem that shows on the cells they hold."
+    ru: "Клан может поставить эмблему, она видна на его сотах."
+  link: /help#clan-edit
+  link_label: { en: "How to set an emblem", ru: "Как поставить эмблему" }
+
+- date: { en: "October 2026 · 1.1", ru: "Октябрь 2026 · 1.1" }
+  tag: features
+  title: { en: "Friends feed, 50 achievements, any cell colour", ru: "Лента друзей, 50 достижений, любой цвет сот" }
+  body:
+    en: "A feed of your friends’ walks with a counter of new posts, 15 new achievements, and any colour for your cells. You can also change your email from settings."
+    ru: "Лента прогулок друзей со счётчиком новых записей, 15 новых достижений и любой цвет сот. Почту теперь можно сменить в настройках."
+  img: /shots/profile.webp
+
+- date: { en: "October 15, 2026 · 1.0", ru: "15 октября 2026 · 1.0" }
+  tag: features
+  title: { en: "Runcell is on the App Store", ru: "Runcell в App Store" }
+  body:
+    en: "The first public release for iPhone and Apple Watch: territory, clans, chat, store, Sign in with Apple and territory history."
+    ru: "Первый публичный релиз для iPhone и Apple Watch: территория, кланы, чат, магазин, вход через Apple и история территории."
+  img: /shots/map.webp
