@@ -1,0 +1,36 @@
+# Карточки «Всё, что есть в приложении» на главной.
+# icon — имя иконки из _includes/icon.html, link — куда ведёт карточка.
+- icon: territory
+  link: /help#start
+  title: { en: "Territory", ru: "Территория" }
+  text: { en: "Cells about 150 m across fill with your colour. Pick any colour you like.", ru: "Соты около 150 м закрашиваются твоим цветом. Цвет можно выбрать любой." }
+- icon: flag
+  link: /events
+  accent: true
+  title: { en: "Events", ru: "События" }
+  text: { en: "Capture weeks and city hunts with leagues, places and prizes.", ru: "Недели захвата и охота за реликвиями: лиги, места и призы." }
+- icon: flame
+  link: /help#calories
+  accent: true
+  title: { en: "Calorie calculator", ru: "Калькулятор калорий" }
+  text: { en: "Your daily calorie target for a weight goal, and how many kilometres and cells it takes.", ru: "Норма калорий под цель по весу и сколько километров и сот для этого нужно." }
+- icon: shield
+  link: /help#clan-create
+  title: { en: "Clans", ru: "Кланы" }
+  text: { en: "Create a clan, set its emblem, and hold a district together.", ru: "Создай клан, поставь эмблему и держите район вместе." }
+- icon: chat
+  link: /help#chat
+  title: { en: "Chat and feed", ru: "Чат и лента" }
+  text: { en: "Clan chat, posts with photos and reactions, and a feed of your friends’ walks.", ru: "Чат клана, посты с фото и реакциями, лента прогулок друзей." }
+- icon: friend
+  link: /help#friends
+  title: { en: "Friends", ru: "Друзья" }
+  text: { en: "Add friends, follow their walks, run together in a group.", ru: "Добавляй друзей, следи за их прогулками, бегайте вместе." }
+- icon: bag
+  link: /help#store
+  title: { en: "Store", ru: "Магазин" }
+  text: { en: "Spend coins on flags, avatar frames, companions and titles.", ru: "Трать монеты на флаги, рамки аватара, компаньонов и титулы." }
+- icon: medal
+  link: /help#settings
+  title: { en: "Achievements and quests", ru: "Достижения и задания" }
+  text: { en: "50 achievements and daily quests, some unlocking rare items.", ru: "50 достижений и ежедневные задания, некоторые открывают редкие предметы." }

@@ -1,0 +1,108 @@
+{%- comment -%}
+  Общий шаблон всех страниц сайта, кроме инвесторов и юридических.
+
+  Во front matter страницы:
+    lang   — en или ru;
+    key    — home | news | events | help | partners (подсветка меню);
+    route  — адрес страницы без языкового префикса: /, /news, /events…;
+    title, description — заголовок и описание для поиска и превью;
+    home   — true только у главной: фон с сотами и липкая полоса «Скачать».
+{%- endcomment -%}
+{%- assign t = site.data.t[page.lang] -%}
+{%- if page.lang == "ru" -%}{%- assign lp = "/ru" -%}{%- assign other = "" -%}{%- else -%}{%- assign lp = "" -%}{%- assign other = "/ru" -%}{%- endif -%}
+{%- if page.route == "/" -%}{%- assign here = lp | append: "/" -%}{%- assign there = other | append: "/" -%}{%- else -%}{%- assign here = lp | append: page.route -%}{%- assign there = other | append: page.route -%}{%- endif -%}
+{%- if page.lang == "ru" -%}{%- assign en_url = there -%}{%- assign ru_url = here -%}{%- else -%}{%- assign en_url = here -%}{%- assign ru_url = there -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://runcell.online{{ here }}">
+<meta property="og:site_name" content="Runcell">
+<meta property="og:image" content="https://runcell.online/icons/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://runcell.online/icons/og-image.jpg">
+<link rel="canonical" href="https://runcell.online{{ here }}">
+<link rel="alternate" hreflang="en" href="https://runcell.online{{ en_url }}">
+<link rel="alternate" hreflang="ru" href="https://runcell.online{{ ru_url }}">
+<meta name="theme-color" content="#0B0D0F">
+<meta name="apple-itunes-app" content="app-id=6789668249">
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<!-- Тема до первой отрисовки, чтобы светлая не мигала тёмной. -->
+<script>try{if(localStorage.getItem('rc-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/landing.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+{% if page.home %}<div class="hexlayer" aria-hidden="true"></div>{% endif %}
+
+<nav class="nav" aria-label="{{ t.nav_label }}">
+  <div class="wrap nav-in">
+    <a class="brand" href="{{ lp }}/">
+      <picture>
+        <source type="image/webp" srcset="/icons/logo-96.webp">
+        <img src="/icons/logo-96.png" width="28" height="28" alt="">
+      </picture>
+      Runcell
+    </a>
+    <div class="nav-links">
+      <a href="{{ lp }}/"{% if page.key == "home" %} aria-current="page"{% endif %}>{{ t.nav_home }}</a>
+      <a href="{{ lp }}/events"{% if page.key == "events" %} aria-current="page"{% endif %}>{{ t.nav_events }}</a>
+      <a href="{{ lp }}/news"{% if page.key == "news" %} aria-current="page"{% endif %}>{{ t.nav_news }}</a>
+      <a href="{{ lp }}/help"{% if page.key == "help" %} aria-current="page"{% endif %}>{{ t.nav_help }}</a>
+      <a href="{{ lp }}/partners"{% if page.key == "partners" %} aria-current="page"{% endif %}>{{ t.nav_partners }}</a>
+    </div>
+    <div class="nav-tools">
+      <div class="lang" role="group" aria-label="{{ t.lang_label }}">
+        {% include icon.html name="globe" size=16 %}
+        <a href="{{ en_url }}" hreflang="en" lang="en"{% if page.lang == "en" %} aria-current="true"{% endif %}>EN</a>
+        <a href="{{ ru_url }}" hreflang="ru" lang="ru"{% if page.lang == "ru" %} aria-current="true"{% endif %}>RU</a>
+      </div>
+      <button class="theme-btn" type="button" id="themeBtn"
+              data-label-light="{{ t.theme_light }}" data-label-dark="{{ t.theme_dark }}" aria-label="{{ t.theme_light }}">
+        <span class="i-sun">{% include icon.html name="sun" size=20 %}</span>
+        <span class="i-moon">{% include icon.html name="moon" size=20 %}</span>
+      </button>
+      <a class="btn btn-main nav-cta" href="https://apps.apple.com/app/id6789668249">{{ t.get_app }}</a>
+    </div>
+  </div>
+</nav>
+
+{{ content }}
+
+<footer>
+  <div class="wrap">
+    <nav class="links" aria-label="Footer">
+      <a href="{{ lp }}/help">{{ t.nav_help }}</a>
+      <a href="{{ lp }}/partners">{{ t.nav_partners }}</a>
+      <a href="{{ t.privacy_url }}">{{ t.privacy }}</a>
+      <a href="{{ t.terms_url }}">{{ t.terms }}</a>
+      <a href="/investors.html">{{ t.investors }}</a>
+      <a href="mailto:runcell.support@gmail.com">runcell.support@gmail.com</a>
+    </nav>
+    <div>{{ t.legal }}</div>
+  </div>
+</footer>
+
+{% if page.home %}
+<button class="totop" id="toTop" type="button" aria-label="{{ t.to_top }}" aria-hidden="true">↑</button>
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <span>{{ t.sticky }}</span>
+  <a href="https://apps.apple.com/app/id6789668249">
+    <img class="badge badge--small" src="/badges/app-store-badge-white.svg" alt="{{ t.badge_alt }}" width="120" height="40">
+  </a>
+</div>
+{% endif %}
+</body>
+</html>

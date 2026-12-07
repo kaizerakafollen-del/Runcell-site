@@ -1,0 +1,214 @@
+# Инструкции страницы «Помощь». id — якорь (/help#id).
+# У шага img — скриншот; без img шаг показывается текстом.
+# Нужные скриншоты, которых пока нет, перечислены в shot_needed — на сайт
+# они не выводятся, это список для съёмки.
+
+- id: start
+  title: { en: "Getting started", ru: "С чего начать" }
+  intro: { en: "Your first walk takes two minutes to set up.", ru: "Первая прогулка настраивается за две минуты." }
+  steps:
+    - en: "Install Runcell and sign up with email or Sign in with Apple."
+      ru: "Установите Runcell и зарегистрируйтесь по почте или через Apple."
+      shot_needed: sign-up screen
+    - en: "Allow location and Health access so routes and calories are recorded with the screen off."
+      ru: "Разрешите доступ к геопозиции и «Здоровью», чтобы маршрут и калории писались с выключенным экраном."
+      shot_needed: permission prompts
+    - en: "Press Start, choose walk, run or ride, and move. Cells fill with your colour as you pass."
+      ru: "Нажмите «Старт», выберите ходьбу, бег или велосипед и двигайтесь. Соты на пути закрашиваются вашим цветом."
+      img: /shots/map.webp
+    - en: "Finish to see the route, pace, calories, coins and the cells you took."
+      ru: "Завершите, чтобы увидеть маршрут, темп, калории, монеты и захваченные соты."
+      img: /shots/walk.webp
+  tip:
+    en: "The app has four tabs: Home, Store, Leaders and Clans. Your profile and settings open from Home. Have an Apple Watch? Start from the watch and leave the phone in your pocket."
+    ru: "В приложении четыре вкладки: Главная, Магазин, Лидеры и Кланы. Профиль и настройки открываются с Главной. Есть Apple Watch? Начните прогулку с часов, телефон может лежать в кармане."
+
+- id: password
+  title: { en: "Recover your password", ru: "Восстановить пароль" }
+  intro: { en: "Forgot your password? Reset it with a code sent to your email.", ru: "Забыли пароль? Сбросьте его по коду из письма." }
+  steps:
+    - en: "On the sign-in screen, tap Forgot password?"
+      ru: "На экране входа нажмите «Забыли пароль?»"
+      shot_needed: sign-in screen
+    - en: "Enter your account email. We send a 6-digit code."
+      ru: "Введите почту аккаунта. Придёт 6-значный код."
+      shot_needed: password recovery, email
+    - en: "Enter the code within 15 minutes and choose a new password: at least 8 characters, 12+ with letters and digits is better."
+      ru: "Введите код в течение 15 минут и задайте новый пароль: минимум 8 символов, лучше 12+ из латиницы и цифр."
+      shot_needed: code and new password
+  tip:
+    en: "Signed up with Apple? You don’t need a password, just use Sign in with Apple. No email? Check spam, tap “Didn’t get the code? Send again”, or write to support."
+    ru: "Входили через Apple? Пароль не нужен, просто нажмите «Войти с Apple». Письма нет? Проверьте спам, нажмите «Не получили код? Отправить снова» или напишите в поддержку."
+
+- id: events
+  title: { en: "Join an event", ru: "Вступить в событие" }
+  intro: { en: "Events are timed competitions with a leaderboard and prizes.", ru: "События — соревнования на время с таблицей и призами." }
+  steps:
+    - en: "Tap the events button on the map, or open your profile and choose Events."
+      ru: "Нажмите кнопку событий на карте или откройте профиль и выберите «Ивенты»."
+      img: /shots/event-map-button.webp
+    - en: "Pick an event and tap Join. Upcoming events show when they start."
+      ru: "Выберите событие и нажмите «Вступить». У будущих событий видно, когда старт."
+      img: /shots/event-hub.webp
+    - en: "Private event? Tap Enter invite code and type the code from the organiser."
+      ru: "Закрытое событие? Нажмите «Ввести код приглашения» и введите код от организатора."
+      img: /shots/event-code.webp
+    - en: "Walk during the event and watch your place, the podium, prizes and the countdown."
+      ru: "Гуляйте во время события и следите за местом, пьедесталом, призами и отсчётом."
+      img: /shots/event-live.webp
+  tip:
+    en: "Only walks that start and finish inside the event window count. You can leave an event only while sign-up is open."
+    ru: "Засчитываются прогулки, которые начались и закончились во время события. Выйти из события можно, только пока идёт набор."
+
+- id: clan-create
+  title: { en: "Create a clan", ru: "Создать клан" }
+  intro: { en: "A clan colours a district together and has its own chat and feed.", ru: "Клан вместе закрашивает район, у него свой чат и лента." }
+  steps:
+    - en: "Open the Clans tab and tap Create."
+      ru: "Откройте вкладку «Кланы» и нажмите «Создать»."
+      shot_needed: clans tab
+    - en: "Enter a name, an optional description (up to 280 characters) and your country."
+      ru: "Введите название, описание по желанию (до 280 символов) и страну."
+      shot_needed: new clan form
+    - en: "Choose access: open to everyone or invite only. Add a clan photo: it becomes the background of your clan’s territory on the map."
+      ru: "Выберите доступ: открытый для всех или только по приглашению. Добавьте фото клана: оно станет фоном территории клана на карте."
+      shot_needed: access type and clan photo
+
+- id: clan-edit
+  title: { en: "Edit a clan", ru: "Изменить клан" }
+  intro: { en: "Change how your clan looks in the clan’s Settings.", ru: "Внешний вид клана меняется в его настройках." }
+  steps:
+    - en: "Open your clan and tap Settings."
+      ru: "Откройте свой клан и нажмите «Настройки»."
+      shot_needed: clan page
+    - en: "Change or delete the clan photo, and pick a theme for chat messages."
+      ru: "Смените или удалите фото клана, выберите тему сообщений в чате."
+      shot_needed: clan settings
+    - en: "Upload an emblem and send it for review. Once approved, it shows on your clan’s cells."
+      ru: "Загрузите эмблему и отправьте на проверку. После одобрения она появится на сотах клана."
+      shot_needed: emblem on the map
+  tip:
+    en: "In the same Settings you can leave the clan (your cells stay yours) or disband it. Disbanding deletes the clan and all its posts and can’t be undone."
+    ru: "Там же можно покинуть клан (ваши соты останутся за вами) или распустить его. Роспуск удаляет клан и все материалы, отменить нельзя."
+
+- id: friends
+  title: { en: "Invite friends", ru: "Пригласить друзей" }
+  intro: { en: "Friends follow each other’s walks and can run together.", ru: "Друзья видят прогулки друг друга и могут бегать вместе." }
+  steps:
+    - en: "Open a player’s profile from the map, Leaders or a clan, and tap Add friend."
+      ru: "Откройте профиль игрока с карты, из «Лидеров» или клана и нажмите «Добавить в друзья»."
+      shot_needed: player profile
+    - en: "They see the request in Friends and tap Accept."
+      ru: "Друг увидит заявку в разделе «Друзья» и нажмёт «Принять»."
+      shot_needed: friend requests
+    - en: "Follow your friends’ walks in the friends feed, or start a group run together."
+      ru: "Следите за прогулками друзей в ленте или устройте совместную пробежку."
+      shot_needed: friends feed
+  tip:
+    en: "Friend not on Runcell yet? Send them a link to runcell.online."
+    ru: "Друга ещё нет в Runcell? Отправьте ему ссылку runcell.online."
+
+- id: settings
+  title: { en: "User settings", ru: "Настройки профиля" }
+  intro: { en: "Open your profile from Home to change these.", ru: "Откройте профиль с Главной, чтобы их поменять." }
+  steps:
+    - en: "Edit: name, nickname, city, birth date, gender and avatar, from a photo or the store."
+      ru: "«Изменить»: имя, ник, город, дата рождения, пол и аватар из фото или магазина."
+      img: /shots/profile.webp
+    - en: "Cell colour: any colour for your territory."
+      ru: "Цвет сот: любой цвет для вашей территории."
+      shot_needed: cell colour picker
+    - en: "Account: confirm or change email, change password, privacy (public profile, show walks, achievements, photos), notifications, blocked players, sign out, delete account."
+      ru: "Аккаунт: подтвердить или сменить почту, сменить пароль, приватность (публичный профиль, показ прогулок, ачивок, фото), уведомления, заблокированные, выход, удаление аккаунта."
+      shot_needed: profile settings
+
+- id: store
+  title: { en: "Using the store", ru: "Магазин" }
+  intro: { en: "Spend the coins you earn by walking.", ru: "Тратьте монеты, заработанные на прогулках." }
+  steps:
+    - en: "Earn coins for distance, calories, new cells and cells taken from rivals."
+      ru: "Монеты дают за дистанцию, калории, новые соты и соты, отбитые у соперников."
+      shot_needed: coins after a walk
+    - en: "Open the Store tab: flags, avatar frames, companions, titles and avatars."
+      ru: "Откройте вкладку «Магазин»: флаги, рамки аватара, компаньоны, титулы и аватары."
+      shot_needed: store tab
+    - en: "Buy an item and wear it. Your flag flies over the cell you captured last."
+      ru: "Купите предмет и наденьте. Ваш флаг развевается над последней захваченной сотой."
+      shot_needed: purchase and equip
+  tip:
+    en: "Some items can’t be bought: they unlock through achievements, events or by collecting a full series."
+    ru: "Некоторые предметы не продаются: их открывают достижения, события или полная серия."
+
+- id: chat
+  title: { en: "Clan chat", ru: "Чат клана" }
+  intro: { en: "Every clan has a shared live chat.", ru: "У каждого клана есть общий чат." }
+  steps:
+    - en: "Open your clan and go to the chat."
+      ru: "Откройте свой клан и перейдите в чат."
+      shot_needed: clan chat
+    - en: "Messages arrive instantly, with a notification when you’re away."
+      ru: "Сообщения приходят сразу, а если вы не в приложении, придёт уведомление."
+    - en: "Someone being rude? Report the message or block the player."
+      ru: "Кто-то грубит? Пожалуйтесь на сообщение или заблокируйте игрока."
+
+- id: feed
+  title: { en: "Posting to the feed", ru: "Посты в ленте" }
+  intro: { en: "Share walks and photos with your clan.", ru: "Делитесь прогулками и фото с кланом." }
+  steps:
+    - en: "Open your clan and tap New post."
+      ru: "Откройте клан и нажмите «Новый пост»."
+      shot_needed: clan feed
+    - en: "Write a few lines and add a photo from the gallery or the camera."
+      ru: "Напишите пару строк и добавьте фото из галереи или с камеры."
+      shot_needed: new post
+    - en: "Attach a walk: the post shows its distance, coins and cells. Tap Publish."
+      ru: "Привяжите прогулку: в посте будут дистанция, монеты и соты. Нажмите «Опубликовать»."
+      shot_needed: post with a walk
+
+- id: calories
+  title: { en: "Calorie calculator", ru: "Калькулятор калорий" }
+  intro:
+    en: "Open your profile and tap Calorie calculator. It tells you how much to eat and how far to walk to reach your weight goal."
+    ru: "Откройте профиль и нажмите «Калькулятор калорий». Он подскажет, сколько есть и сколько ходить, чтобы прийти к цели по весу."
+  steps:
+    - en: "Pick a goal: lose, gain or keep weight. Enter weight, height, goal weight, gender and age, or take them from Health."
+      ru: "Выберите цель: снизить, набрать или удержать вес. Укажите вес, рост, целевой вес, пол и возраст или возьмите их из «Здоровья»."
+      shot_needed: goal and body data
+    - en: "Choose your lifestyle and pace. See your daily calorie target and protein."
+      ru: "Выберите образ жизни и темп. Увидите норму калорий и белка на день."
+      shot_needed: daily target
+    - en: "Plan your walks: kilometres a day, minutes, calories and new cells a week."
+      ru: "Спланируйте прогулки: км в день, минуты, калории и новые соты за неделю."
+      shot_needed: walks by plan
+    - en: "Follow the weight chart and weigh in for the weekly check-in."
+      ru: "Следите за графиком и взвешивайтесь для сверки раз в неделю."
+      shot_needed: chart and weekly check-in
+  faq:
+    - q: { en: "How is my daily target calculated?", ru: "Как считается норма на день?" }
+      a:
+        en: "Resting energy (Mifflin–St Jeor formula) times your lifestyle, plus your planned walks, minus a deficit or plus a surplus for your pace. If Health has active calories from a watch, we use their 2-week average instead of the lifestyle factor."
+        ru: "Обмен в покое (формула Миффлина — Сан-Жеора) умножается на коэффициент образа жизни, добавляются прогулки по плану и дефицит или профицит под темп. Если в «Здоровье» есть активные калории с часов, берём их среднее за 2 недели вместо коэффициента."
+    - q: { en: "How many calories does a walk burn?", ru: "Сколько калорий сжигает прогулка?" }
+      a:
+        en: "Energy per kilometre barely depends on pace: about 0.6 kcal per kg of body weight per km walking, 1.0 running, 0.3 cycling. If Health recorded the calories, we use those."
+        ru: "Расход на километр почти не зависит от темпа: около 0,6 ккал на кг веса на км при ходьбе, 1,0 при беге, 0,3 на велосипеде. Если калории записало «Здоровье», берём их."
+    - q: { en: "What pace can I choose?", ru: "Какой темп можно выбрать?" }
+      a:
+        en: "Losing: 0.25, 0.5 or 1% of body weight a week. Gaining: 0.1, 0.25 or 0.5%. Faster gain is mostly fat, so gentle or normal pace plus strength training is better for muscle."
+        ru: "Снижение: 0,25, 0,5 или 1 % веса в неделю. Набор: 0,1, 0,25 или 0,5 %. Быстрый набор — это в основном жир, для мышц лучше мягкий или средний темп и силовые."
+    - q: { en: "What is the weekly check-in?", ru: "Что такое сверка раз в неделю?" }
+      a:
+        en: "Weigh yourself in the morning before breakfast, at least 3 days in 2 weeks, a week apart. The app smooths out water swings and, if your weight moves faster or slower than planned, suggests changing the daily target by up to 300 kcal. Smart scales via Health work too."
+        ru: "Взвешивайтесь утром натощак: хотя бы 3 дня за 2 недели, первый и последний — с разницей в неделю. Приложение сглаживает скачки воды и, если вес идёт быстрее или медленнее плана, предлагает сдвинуть норму до 300 ккал. Подойдут и умные весы через «Здоровье»."
+    - q: { en: "Why won’t it accept my goal?", ru: "Почему калькулятор не принимает цель?" }
+      a:
+        en: "The goal can’t be below a healthy weight for your height (BMI 18.5), and the daily target never goes below your resting energy or 1,200 kcal for women and 1,500 for men. Above BMI 30 for a gain goal you’ll see a warning."
+        ru: "Цель не может быть ниже здорового веса для вашего роста (ИМТ 18,5), а норма не опускается ниже обмена в покое и 1200 ккал для женщин или 1500 для мужчин. При наборе выше ИМТ 30 появится предупреждение."
+    - q: { en: "Do I log my food?", ru: "Нужно записывать еду?" }
+      a:
+        en: "No. There is no food diary. You get a daily number, and your weight trend shows whether it works."
+        ru: "Нет, дневника еды нет. Вы получаете норму на день, а тренд веса показывает, работает ли она."
+    - q: { en: "Is this medical advice?", ru: "Это медицинская рекомендация?" }
+      a:
+        en: "No. Runcell is a fitness app, not a medical device. Talk to a doctor before big changes."
+        ru: "Нет. Runcell — фитнес-приложение, а не медицинское изделие. Перед серьёзными изменениями посоветуйтесь с врачом."

@@ -1,0 +1,19 @@
+{%- assign L = page.lang -%}
+<main class="page">
+  <div class="wrap wrap--narrow">
+    {% if L == "ru" %}
+    <h1>Партнёрство</h1>
+    <p class="lede">По вопросам партнёрства пишите нам на почту.</p>
+    {% else %}
+    <h1>Partnership</h1>
+    <p class="lede">For partnership enquiries, email us.</p>
+    {% endif %}
+    <div class="card contact">
+      <div>
+        <div class="muted">{% if L == "ru" %}Почта для партнёров{% else %}Partnership email{% endif %}</div>
+        <div class="contact-mail">runcell.support@gmail.com</div>
+      </div>
+      <a class="btn btn-main" href="mailto:runcell.support@gmail.com?subject={% if L == "ru" %}%D0%9F%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%D1%81%D1%82%D0%B2%D0%BE%20Runcell{% else %}Runcell%20partnership{% endif %}">{% include icon.html name="mail" size=18 %} {% if L == "ru" %}Написать{% else %}Email us{% endif %}</a>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,46 @@
+# Строки интерфейса сайта на двух языках. Шаблоны берут их как
+# site.data.t[page.lang].<ключ>. Добавляешь строку — добавь в оба языка.
+
+en:
+  nav_label: Main
+  nav_home: Home
+  nav_events: Events
+  nav_news: What’s new
+  nav_help: Help
+  nav_partners: Partners
+  get_app: Get the app
+  lang_label: Language
+  theme_light: Switch to light theme
+  theme_dark: Switch to dark theme
+  badge_alt: Download on the App Store
+  to_top: Back to top
+  sticky: Your city is a board.
+  privacy: Privacy Policy
+  terms: Terms of Service
+  investors: For investors
+  privacy_url: /privacy-policy.en
+  terms_url: /terms-of-service.en
+  legal: © 2026 Ivan Avtaikin. Runcell is a fitness app, not a medical device.
+  help_cta: Read the guide
+
+ru:
+  nav_label: Меню
+  nav_home: Главная
+  nav_events: События
+  nav_news: Новости
+  nav_help: Помощь
+  nav_partners: Партнёрам
+  get_app: Скачать
+  lang_label: Язык
+  theme_light: Включить светлую тему
+  theme_dark: Включить тёмную тему
+  badge_alt: Загрузите в App Store
+  to_top: Наверх
+  sticky: Твой город — игровое поле.
+  privacy: Политика конфиденциальности
+  terms: Условия использования
+  investors: Инвесторам
+  privacy_url: /privacy-policy.ru
+  terms_url: /terms-of-service.ru
+  legal: © 2026 Иван Автайкин. Runcell — фитнес-приложение, а не медицинское изделие.
+  help_cta: Открыть инструкцию

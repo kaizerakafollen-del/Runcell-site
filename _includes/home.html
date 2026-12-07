@@ -1,0 +1,140 @@
+{%- assign L = page.lang -%}
+{%- if L == "ru" -%}{%- assign lp = "/ru" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
+{%- assign t = site.data.t[L] -%}
+<header class="hero">
+  <div class="wrap">
+    {%- assign n0 = site.data.news[0] -%}
+    <a class="pill-new" href="{{ lp }}/news"><span>{% if L == "ru" %}НОВОЕ{% else %}NEW{% endif %}</span>{{ n0.title[L] }}</a>
+    {% if L == "ru" %}
+    <h1>Твой город — игровое поле.<br><em>Беги и захватывай.</em></h1>
+    <p class="lede">Каждая прогулка, пробежка и поездка закрашивает соты на твоём пути. Удерживай их с кланом, участвуй в городских событиях и веди вес с калькулятором калорий.</p>
+    {% else %}
+    <h1>Your city is a board.<br><em>Run to own it.</em></h1>
+    <p class="lede">Every walk, run and ride paints the hexagons you pass. Hold them with your clan, take part in city-wide events, and plan your weight with the calorie calculator.</p>
+    {% endif %}
+    <div class="cta">
+      <a href="https://apps.apple.com/app/id6789668249">
+        <img class="badge" src="/badges/app-store-badge-white.svg" alt="{{ t.badge_alt }}" width="144" height="48">
+      </a>
+      <a class="btn btn-ghost" href="{{ lp }}/events">{% if L == "ru" %}Смотреть события{% else %}See events{% endif %}</a>
+    </div>
+    <p class="note">{% if L == "ru" %}iPhone и Apple Watch. Бесплатно.{% else %}iPhone and Apple Watch. Free.{% endif %}</p>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="new" aria-labelledby="new-h">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 id="new-h">{% if L == "ru" %}Что нового{% else %}What’s new{% endif %}</h2>
+      <a href="{{ lp }}/news">{% if L == "ru" %}Все новости{% else %}All updates{% endif %}</a>
+    </div>
+    <div class="grid">
+      {% for n in site.data.news limit:3 %}
+      <a class="card card-link" href="{{ lp }}/news">
+        <div class="meta">{{ n.date[L] }}</div>
+        <h3>{{ n.title[L] }}</h3>
+        <p>{{ n.body[L] | truncatewords: 22 }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" aria-labelledby="feat-h">
+  <div class="wrap">
+    <h2 id="feat-h">{% if L == "ru" %}Всё, что есть в приложении{% else %}Everything in the app{% endif %}</h2>
+    <p class="sub">{% if L == "ru" %}Каждая карточка ведёт к короткой инструкции со скриншотами.{% else %}Each card opens a short guide with screenshots.{% endif %}</p>
+    <div class="grid">
+      {% for f in site.data.features %}
+      <a class="card card-link{% if f.accent %} card--accent{% endif %}" href="{{ lp }}{{ f.link }}">
+        <span class="feat-icon">{% include icon.html name=f.icon size=24 %}</span>
+        <h3>{{ f.title[L] }}</h3>
+        <p>{{ f.text[L] }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="events" aria-labelledby="ev-h">
+  <div class="wrap">
+    <div class="card promo">
+      <div class="promo-text">
+        <div class="eyebrow">{% if L == "ru" %}СОБЫТИЯ{% else %}EVENTS{% endif %}</div>
+        {% if L == "ru" %}
+        <h2 id="ev-h">Соревнуйтесь со всем городом</h2>
+        <p class="sub">Недели захвата и охота за реликвиями: найдите событие в своём городе, вступите в приложении и поднимайтесь в таблице своей лиги.</p>
+        {% else %}
+        <h2 id="ev-h">Compete with the whole city</h2>
+        <p class="sub">Capture weeks and relic hunts: find an event in your city, join from the app, and climb your league’s table.</p>
+        {% endif %}
+        <div class="cta">
+          <a class="btn btn-main" href="{{ lp }}/events">{% if L == "ru" %}Все события{% else %}Browse events{% endif %}</a>
+          <a class="btn btn-ghost" href="{{ lp }}/help#events">{% if L == "ru" %}Как устроены события{% else %}How events work{% endif %}</a>
+        </div>
+      </div>
+      <div class="promo-shots">
+        <img src="/shots/event-hub.webp" width="440" height="954" loading="lazy" alt="">
+        <img src="/shots/event-live.webp" width="440" height="954" loading="lazy" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="screens" aria-labelledby="sh-h">
+  <div class="wrap">
+    <h2 id="sh-h">{% if L == "ru" %}Как это выглядит{% else %}What it looks like{% endif %}</h2>
+    <p class="sub">{% if L == "ru" %}Настоящие экраны, настоящие маршруты. Листайте.{% else %}Real screens, real routes. Swipe.{% endif %}</p>
+    <div class="slider">
+      <div class="carousel" tabindex="0" role="region" aria-label="{% if L == "ru" %}Скриншоты приложения{% else %}App screenshots{% endif %}">
+        <figure><img src="/shots/map.webp" width="440" height="956" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Твоя территория и чужая — на одной карте{% else %}Your territory and everyone else’s, live on one map{% endif %}</figcaption></figure>
+        <figure><img src="/shots/event-hub.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}События: идут, скоро, прошли{% else %}Events: live, upcoming, finished{% endif %}</figcaption></figure>
+        <figure><img src="/shots/event-live.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Таблица события, призы и твоё место{% else %}Event leaderboard, prizes and your place{% endif %}</figcaption></figure>
+        <figure><img src="/shots/walk.webp" width="440" height="956" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Каждая прогулка: маршрут, темп, калории, соты{% else %}Each walk in detail: route, pace, calories, cells taken{% endif %}</figcaption></figure>
+        <figure><img src="/shots/history.webp" width="440" height="956" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Всё, что ты записал, прогулка за прогулкой{% else %}Everything you have recorded, walk by walk{% endif %}</figcaption></figure>
+        <figure><img src="/shots/profile.webp" width="440" height="956" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Твой ранг, районы и задания на сегодня{% else %}Your rank, your districts, today’s quests{% endif %}</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="watch" aria-labelledby="watch-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="watch-h">{% if L == "ru" %}На запястье{% else %}On your wrist{% endif %}</h2>
+      <p class="sub">{% if L == "ru" %}Runcell на Apple Watch работает в паре с iPhone. Старт, взгляд, финиш — телефон может лежать в кармане, итог сам придёт на него.{% else %}Runcell on Apple Watch works paired with your iPhone. Start, glance, finish — the phone can stay in your pocket, and the summary reaches it on its own.{% endif %}</p>
+    </div>
+    <div class="slider">
+      <div class="carousel carousel--watch" tabindex="0" role="region" aria-label="Apple Watch">
+        <figure><img src="/shots/watch-start.webp" width="360" height="438" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Выбери ходьбу, бег или велосипед и жми старт{% else %}Pick walk, run or ride and press start{% endif %}</figcaption></figure>
+        <figure><img src="/shots/watch-live.webp" width="360" height="438" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Время, дистанция, пульс и калории в движении{% else %}Time, distance, heart rate and calories while you move{% endif %}</figcaption></figure>
+        <figure><img src="/shots/watch-done.webp" width="360" height="438" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Финиш на часах — прогулка уже в телефоне{% else %}Finish on the watch and the walk lands on your phone{% endif %}</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start" aria-labelledby="help-h">
+  <div class="wrap">
+    <h2 id="help-h">{% if L == "ru" %}Впервые здесь?{% else %}New here?{% endif %}</h2>
+    <div class="grid grid--tight">
+      {%- assign quick = "start,password,events,calories" | split: "," -%}
+      {% for id in quick %}
+      {%- assign g = site.data.guides | where: "id", id | first -%}
+      <a class="card card-link card--row" href="{{ lp }}/help#{{ g.id }}">{{ g.title[L] }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="support" aria-labelledby="sup-h">
+  <div class="wrap">
+    <h2 id="sup-h">{% if L == "ru" %}Поддержка{% else %}Support{% endif %}</h2>
+    <p class="sub">{% if L == "ru" %}Что-то сломалось, есть вопрос или жалоба на игрока — напишите нам. Отвечаем в течение 24–48 часов в рабочие дни.{% else %}Something broken, a question, a report about another player — write to us. We answer within 24–48 hours on business days.{% endif %}</p>
+    <a class="btn btn-ghost" href="mailto:runcell.support@gmail.com?subject=Runcell%20support">runcell.support@gmail.com</a>
+  </div>
+</section>
+
+</main>

@@ -1,0 +1,71 @@
+{%- assign L = page.lang -%}
+{%- if L == "ru" -%}{%- assign lp = "/ru" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
+<main class="page">
+  <div class="wrap">
+    {% if L == "ru" %}
+    <h1>События по всему миру</h1>
+    <p class="lede">Недели захвата, охота за реликвиями и не только. Найдите событие рядом и вступите в приложении.</p>
+    {% else %}
+    <h1>Events around the world</h1>
+    <p class="lede">Capture weeks, relic hunts and more. Find one near you, then join it in the app.</p>
+    {% endif %}
+
+    {%- comment -%}
+      Список строит site.js из /assets/data/events.json. Подписи для скрипта —
+      в data-атрибутах, чтобы скрипт был один на оба языка.
+    {%- endcomment -%}
+    <div id="eventList" class="events" data-lang="{{ L }}" data-src="/assets/data/events.json"
+      {% if L == "ru" %}
+      data-all="Все" data-all-countries="Все страны" data-live="Идёт" data-soon="Скоро" data-done="Прошло"
+      data-one="событие" data-few="события" data-many="событий" data-players="игроков" data-prize="Приз"
+      data-join="Вступить в приложении" data-capture="Захват" data-hunt="Охота"
+      {% else %}
+      data-all="All" data-all-countries="All countries" data-live="Live" data-soon="Sign-up" data-done="Finished"
+      data-one="event" data-few="events" data-many="events" data-players="players" data-prize="Prize"
+      data-join="Join in the app" data-capture="Capture" data-hunt="Hunt"
+      {% endif %}>
+      <div class="filters" hidden>
+        <div class="field-wrap">
+          <label for="evq">{% if L == "ru" %}Поиск по стране или городу{% else %}Search by country or city{% endif %}</label>
+          <input id="evq" class="field" type="search" placeholder="{% if L == "ru" %}например, Москва{% else %}e.g. Moscow{% endif %}" autocomplete="off">
+        </div>
+        <div class="field-wrap field-wrap--small">
+          <label for="evc">{% if L == "ru" %}Страна{% else %}Country{% endif %}</label>
+          <select id="evc" class="field"></select>
+        </div>
+        <div class="chips" data-role="city" role="group" aria-label="{% if L == "ru" %}Город{% else %}City{% endif %}"></div>
+        <div class="chips" data-role="phase" role="group" aria-label="{% if L == "ru" %}Статус{% else %}Status{% endif %}"></div>
+      </div>
+      <p class="muted count" aria-live="polite"></p>
+      <div class="ev-grid"></div>
+      <div class="empty card" hidden>
+        {% if L == "ru" %}
+        <p class="empty-all">Сейчас открытых событий нет. О новых мы сообщаем в приложении — включите уведомления. Хотите событие в своём городе? <a href="{{ lp }}/partners">Напишите нам</a>.</p>
+        <p class="empty-filter">Ничего не нашлось. Попробуйте другой город или страну.</p>
+        {% else %}
+        <p class="empty-all">No open events right now. New ones are announced in the app, so keep notifications on. Want an event in your city? <a href="{{ lp }}/partners">Write to us</a>.</p>
+        <p class="empty-filter">No events match. Try another city or country.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <section class="shots-row" aria-label="{% if L == "ru" %}События в приложении{% else %}Events in the app{% endif %}">
+      <figure><img src="/shots/event-hub.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Все события в одном месте: идут, скоро, прошли{% else %}All events in one place: live, upcoming, finished{% endif %}</figcaption></figure>
+      <figure><img src="/shots/event-live.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Отсчёт, пьедестал, призы и ваше место{% else %}Countdown, podium, prizes and your place{% endif %}</figcaption></figure>
+      <figure><img src="/shots/event-finished.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Итоги и ваши награды{% else %}Results and the prizes you won{% endif %}</figcaption></figure>
+    </section>
+
+    <section class="card how" aria-labelledby="how-h">
+      <h2 id="how-h">{% if L == "ru" %}Как устроены события{% else %}How events work{% endif %}</h2>
+      {% if L == "ru" %}
+      <div><strong>1. Вступите</strong><p>Нажмите кнопку событий на карте или Профиль › Ивенты и нажмите «Вступить». В закрытое событие — по коду от организатора.</p></div>
+      <div><strong>2. Гуляйте во время события</strong><p>Засчитываются прогулки, которые начались и закончились во время события. В захвате берёте соты, в охоте собираете реликвии.</p></div>
+      <div><strong>3. Поднимайтесь в лиге</strong><p>Видно топ-50 и соседей по таблице. Призы приходят после подведения итогов.</p></div>
+      {% else %}
+      <div><strong>1. Sign up</strong><p>Tap the events button on the map, or Profile › Events, and tap Join. Private events take a code from the organiser.</p></div>
+      <div><strong>2. Walk during the event</strong><p>Walks that start and end inside the event window count. Capture takes cells, hunt collects relics.</p></div>
+      <div><strong>3. Climb your league</strong><p>See the top 50 and the players around you. Prizes go out when results are in.</p></div>
+      {% endif %}
+    </section>
+  </div>
+</main>
