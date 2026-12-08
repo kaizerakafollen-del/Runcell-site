@@ -49,11 +49,17 @@
       </div>
     </div>
 
-    <section class="shots-row" aria-label="{% if L == "ru" %}События в приложении{% else %}Events in the app{% endif %}">
-      <figure><img src="/shots/event-hub.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Все события в одном месте: идут, скоро, прошли{% else %}All events in one place: live, upcoming, finished{% endif %}</figcaption></figure>
-      <figure><img src="/shots/event-live.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Отсчёт, пьедестал, призы и ваше место{% else %}Countdown, podium, prizes and your place{% endif %}</figcaption></figure>
-      <figure><img src="/shots/event-finished.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Итоги и ваши награды{% else %}Results and the prizes you won{% endif %}</figcaption></figure>
-    </section>
+    {%- capture evshots -%}
+      {%- assign ids = "event-hub,event-live,event-finished" | split: "," -%}
+      {%- for id in ids -%}{%- include shot-src.html id=id -%}{%- if shot_src != "" -%}
+      {%- assign c = site.data.event_captions[id] -%}
+      <figure>{% include shot.html id=id %}<figcaption>{{ c[L] }}</figcaption></figure>
+      {%- endif -%}{%- endfor -%}
+    {%- endcapture -%}
+    {%- assign evshots_s = evshots | strip -%}
+    {% if evshots_s != "" %}
+    <section class="shots-row" aria-label="{% if L == "ru" %}События в приложении{% else %}Events in the app{% endif %}">{{ evshots }}</section>
+    {% endif %}
 
     <section class="card how" aria-labelledby="how-h">
       <h2 id="how-h">{% if L == "ru" %}Как устроены события{% else %}How events work{% endif %}</h2>

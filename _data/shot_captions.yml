@@ -1,0 +1,10 @@
+# Подписи к скриншотам на главной.
+map:         { en: "Your territory and everyone else’s, live on one map", ru: "Твоя территория и чужая — на одной карте" }
+event-hub:   { en: "Events: live, upcoming, finished", ru: "События: идут, скоро, прошли" }
+event-live:  { en: "Event leaderboard, prizes and your place", ru: "Таблица события, призы и твоё место" }
+walk:        { en: "Each walk in detail: route, pace, calories, cells taken", ru: "Каждая прогулка: маршрут, темп, калории, соты" }
+history:     { en: "Everything you have recorded, walk by walk", ru: "Всё, что ты записал, прогулка за прогулкой" }
+profile:     { en: "Your rank, your districts, today’s quests", ru: "Твой ранг, районы и задания на сегодня" }
+watch-start: { en: "Pick walk, run or ride and press start", ru: "Выбери ходьбу, бег или велосипед и жми старт" }
+watch-live:  { en: "Time, distance, heart rate and calories while you move", ru: "Время, дистанция, пульс и калории в движении" }
+watch-done:  { en: "Finish on the watch and the walk lands on your phone", ru: "Финиш на часах — прогулка уже в телефоне" }

@@ -198,3 +198,8 @@ html{scroll-padding-top:84px}
 /* Колонки «На запястье»: без min-width:0 лента часов растягивала сетку
    шире экрана телефона. */
 .split > *{min-width:0}
+
+/* «Для кого» и «Зачем» над скриншотами на главной. */
+.who{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 32px}
+.who h3{margin:0 0 6px;font-size:17px;color:var(--acc)}
+.who p{margin:0;color:var(--muted)}

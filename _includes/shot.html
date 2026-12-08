@@ -1,0 +1,8 @@
+{%- comment -%}
+  Скриншот на языке страницы: {% include shot.html id="map" class="..." %}.
+  Нет версии на этом языке — ничего не выводит. Проверить заранее:
+  {% include shot-src.html id="map" %}{% if shot_src != "" %}…{% endif %}
+{%- endcomment -%}
+{%- assign _s = site.data.shots[include.id] -%}
+{%- assign _src = _s[page.lang] | default: _s.any -%}
+{%- if _src -%}<img{% if include.class %} class="{{ include.class }}"{% endif %} src="{{ _src }}" width="{{ _s.w }}" height="{{ _s.h }}" loading="lazy" alt="{{ include.alt }}">{%- endif -%}

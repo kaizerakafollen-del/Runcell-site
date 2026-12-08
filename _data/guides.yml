@@ -15,10 +15,10 @@
       shot_needed: permission prompts
     - en: "Press Start, choose walk, run or ride, and move. Cells fill with your colour as you pass."
       ru: "Нажмите «Старт», выберите ходьбу, бег или велосипед и двигайтесь. Соты на пути закрашиваются вашим цветом."
-      img: /shots/map.webp
+      img: map
     - en: "Finish to see the route, pace, calories, coins and the cells you took."
       ru: "Завершите, чтобы увидеть маршрут, темп, калории, монеты и захваченные соты."
-      img: /shots/walk.webp
+      img: walk
   tip:
     en: "The app has four tabs: Home, Store, Leaders and Clans. Your profile and settings open from Home. Have an Apple Watch? Start from the watch and leave the phone in your pocket."
     ru: "В приложении четыре вкладки: Главная, Магазин, Лидеры и Кланы. Профиль и настройки открываются с Главной. Есть Apple Watch? Начните прогулку с часов, телефон может лежать в кармане."
@@ -46,16 +46,16 @@
   steps:
     - en: "Tap the events button on the map, or open your profile and choose Events."
       ru: "Нажмите кнопку событий на карте или откройте профиль и выберите «Ивенты»."
-      img: /shots/event-map-button.webp
+      img: event-map-button
     - en: "Pick an event and tap Join. Upcoming events show when they start."
       ru: "Выберите событие и нажмите «Вступить». У будущих событий видно, когда старт."
-      img: /shots/event-hub.webp
+      img: event-hub
     - en: "Private event? Tap Enter invite code and type the code from the organiser."
       ru: "Закрытое событие? Нажмите «Ввести код приглашения» и введите код от организатора."
-      img: /shots/event-code.webp
+      img: event-code
     - en: "Walk during the event and watch your place, the podium, prizes and the countdown."
       ru: "Гуляйте во время события и следите за местом, пьедесталом, призами и отсчётом."
-      img: /shots/event-live.webp
+      img: event-live
   tip:
     en: "Only walks that start and finish inside the event window count. You can leave an event only while sign-up is open."
     ru: "Засчитываются прогулки, которые начались и закончились во время события. Выйти из события можно, только пока идёт набор."
@@ -114,7 +114,7 @@
   steps:
     - en: "Edit: name, nickname, city, birth date, gender and avatar, from a photo or the store."
       ru: "«Изменить»: имя, ник, город, дата рождения, пол и аватар из фото или магазина."
-      img: /shots/profile.webp
+      img: profile
     - en: "Cell colour: any colour for your territory."
       ru: "Цвет сот: любой цвет для вашей территории."
       shot_needed: cell colour picker

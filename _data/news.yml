@@ -26,7 +26,7 @@
   body:
     en: "Timed competitions in your city. Sign up, walk during the event, and climb your league table. Prizes include coins, badges, titles and rare store items. Private events can be joined with a code from a friend."
     ru: "Соревнования на время в вашем городе. Вступайте, гуляйте во время события и поднимайтесь в таблице лиги. Призы: монеты, значки, титулы и редкие предметы. В закрытое событие можно вступить по коду от друга."
-  img: /shots/event-hub.webp
+  img: event-hub
   link: /help#events
   link_label: { en: "How to join an event", ru: "Как вступить в событие" }
 
@@ -52,7 +52,7 @@
   body:
     en: "If you hop on a bus in the middle of a walk, that part is cut out and the rest still counts."
     ru: "Если посреди прогулки сесть в автобус, этот участок вырежется, а остальное засчитается."
-  img: /shots/run.webp
+  img: run
 
 - date: { en: "October 2026 · 1.1", ru: "Октябрь 2026 · 1.1" }
   tag: features
@@ -69,7 +69,7 @@
   body:
     en: "A feed of your friends’ walks with a counter of new posts, 15 new achievements, and any colour for your cells. You can also change your email from settings."
     ru: "Лента прогулок друзей со счётчиком новых записей, 15 новых достижений и любой цвет сот. Почту теперь можно сменить в настройках."
-  img: /shots/profile.webp
+  img: profile
 
 - date: { en: "October 15, 2026 · 1.0", ru: "15 октября 2026 · 1.0" }
   tag: features
@@ -77,4 +77,4 @@
   body:
     en: "The first public release for iPhone and Apple Watch: territory, clans, chat, store, Sign in with Apple and territory history."
     ru: "Первый публичный релиз для iPhone и Apple Watch: территория, кланы, чат, магазин, вход через Apple и история территории."
-  img: /shots/map.webp
+  img: map

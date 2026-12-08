@@ -2,6 +2,7 @@
 # site.data.t[page.lang].<ключ>. Добавляешь строку — добавь в оба языка.
 
 en:
+  investors: For investors
   nav_label: Main
   nav_home: Home
   nav_events: Events
@@ -17,7 +18,6 @@ en:
   sticky: Your city is a board.
   privacy: Privacy Policy
   terms: Terms of Service
-  investors: For investors
   privacy_url: /privacy-policy.en
   terms_url: /terms-of-service.en
   legal: © 2026 Ivan Avtaikin. Runcell is a fitness app, not a medical device.
@@ -39,7 +39,6 @@ ru:
   sticky: Твой город — игровое поле.
   privacy: Политика конфиденциальности
   terms: Условия использования
-  investors: Инвесторам
   privacy_url: /privacy-policy.ru
   terms_url: /terms-of-service.ru
   legal: © 2026 Иван Автайкин. Runcell — фитнес-приложение, а не медицинское изделие.

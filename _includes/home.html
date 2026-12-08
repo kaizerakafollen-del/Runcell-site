@@ -24,6 +24,38 @@
 
 <main>
 
+<section class="section" id="screens" aria-labelledby="sh-h">
+  <div class="wrap">
+    <h2 id="sh-h">{% if L == "ru" %}Как это выглядит{% else %}What it looks like{% endif %}</h2>
+    {% if L == "ru" %}
+    <p class="sub">Runcell — для тех, кому нужен повод больше двигаться. Каждая прогулка, пробежка или поездка захватывает соты на настоящей карте города, и обычная дорога до работы или вечерняя пробежка становятся игрой.</p>
+    <div class="who">
+      <div><h3>Для кого</h3><p>Для тех, кому скучно просто считать шаги. Для бегунов и велосипедистов, которым нужна цель на каждый выход. Для друзей, соседей и коллег, которые любят соревноваться.</p></div>
+      <div><h3>Зачем</h3><p>Чтобы двигаться каждый день и не бросать: отстоять свой район, выиграть городское событие, держать территорию вместе с кланом и прийти к цели по весу с калькулятором калорий.</p></div>
+    </div>
+    {% else %}
+    <p class="sub">Runcell is for anyone who wants a reason to move more. Every walk, run or ride captures cells on the real map of your city, so the walk to work or an evening run turns into a game.</p>
+    <div class="who">
+      <div><h3>Who it’s for</h3><p>People who find counting steps boring. Runners and cyclists who want a goal for every outing. Friends, neighbours and colleagues who like to compete.</p></div>
+      <div><h3>What it’s for</h3><p>To keep moving every day and not give up: defend your block, win a city event, hold a district with your clan, and reach your weight goal with the calorie calculator.</p></div>
+    </div>
+    {% endif %}
+    {%- capture slides -%}
+      {%- assign ids = "map,event-hub,event-live,walk,history,profile" | split: "," -%}
+      {%- for id in ids -%}{%- include shot-src.html id=id -%}{%- if shot_src != "" -%}
+        {%- assign c = site.data.shot_captions[id] -%}
+        <figure>{% include shot.html id=id %}<figcaption>{{ c[L] }}</figcaption></figure>
+      {%- endif -%}{%- endfor -%}
+    {%- endcapture -%}
+    {%- assign slides_s = slides | strip -%}
+    {% if slides_s != "" %}
+    <div class="slider">
+      <div class="carousel" tabindex="0" role="region" aria-label="{% if L == "ru" %}Скриншоты приложения{% else %}App screenshots{% endif %}">{{ slides }}</div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
 <section class="section" id="new" aria-labelledby="new-h">
   <div class="wrap">
     <div class="head-row">
@@ -75,57 +107,35 @@
           <a class="btn btn-ghost" href="{{ lp }}/help#events">{% if L == "ru" %}Как устроены события{% else %}How events work{% endif %}</a>
         </div>
       </div>
-      <div class="promo-shots">
-        <img src="/shots/event-hub.webp" width="440" height="954" loading="lazy" alt="">
-        <img src="/shots/event-live.webp" width="440" height="954" loading="lazy" alt="">
-      </div>
+      {%- capture pshots -%}{% include shot.html id="event-hub" %}{% include shot.html id="event-live" %}{%- endcapture -%}
+      {%- assign pshots_s = pshots | strip -%}
+      {% if pshots_s != "" %}<div class="promo-shots">{{ pshots }}</div>{% endif %}
     </div>
   </div>
 </section>
 
-<section class="section" id="screens" aria-labelledby="sh-h">
-  <div class="wrap">
-    <h2 id="sh-h">{% if L == "ru" %}Как это выглядит{% else %}What it looks like{% endif %}</h2>
-    <p class="sub">{% if L == "ru" %}Настоящие экраны, настоящие маршруты. Листайте.{% else %}Real screens, real routes. Swipe.{% endif %}</p>
-    <div class="slider">
-      <div class="carousel" tabindex="0" role="region" aria-label="{% if L == "ru" %}Скриншоты приложения{% else %}App screenshots{% endif %}">
-        <figure><img src="/shots/map.webp" width="440" height="956" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Твоя территория и чужая — на одной карте{% else %}Your territory and everyone else’s, live on one map{% endif %}</figcaption></figure>
-        <figure><img src="/shots/event-hub.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}События: идут, скоро, прошли{% else %}Events: live, upcoming, finished{% endif %}</figcaption></figure>
-        <figure><img src="/shots/event-live.webp" width="440" height="954" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Таблица события, призы и твоё место{% else %}Event leaderboard, prizes and your place{% endif %}</figcaption></figure>
-        <figure><img src="/shots/walk.webp" width="440" height="956" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Каждая прогулка: маршрут, темп, калории, соты{% else %}Each walk in detail: route, pace, calories, cells taken{% endif %}</figcaption></figure>
-        <figure><img src="/shots/history.webp" width="440" height="956" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Всё, что ты записал, прогулка за прогулкой{% else %}Everything you have recorded, walk by walk{% endif %}</figcaption></figure>
-        <figure><img src="/shots/profile.webp" width="440" height="956" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Твой ранг, районы и задания на сегодня{% else %}Your rank, your districts, today’s quests{% endif %}</figcaption></figure>
-      </div>
-    </div>
-  </div>
-</section>
+
+
 
 <section class="section" id="watch" aria-labelledby="watch-h">
-  <div class="wrap split">
+  {%- capture wslides -%}
+    {%- assign ids = "watch-start,watch-live,watch-done" | split: "," -%}
+    {%- for id in ids -%}{%- include shot-src.html id=id -%}{%- if shot_src != "" -%}
+      {%- assign c = site.data.shot_captions[id] -%}
+      <figure>{% include shot.html id=id %}<figcaption>{{ c[L] }}</figcaption></figure>
+    {%- endif -%}{%- endfor -%}
+  {%- endcapture -%}
+  {%- assign wslides_s = wslides | strip -%}
+  <div class="wrap{% if wslides_s != "" %} split{% endif %}">
     <div>
       <h2 id="watch-h">{% if L == "ru" %}На запястье{% else %}On your wrist{% endif %}</h2>
       <p class="sub">{% if L == "ru" %}Runcell на Apple Watch работает в паре с iPhone. Старт, взгляд, финиш — телефон может лежать в кармане, итог сам придёт на него.{% else %}Runcell on Apple Watch works paired with your iPhone. Start, glance, finish — the phone can stay in your pocket, and the summary reaches it on its own.{% endif %}</p>
     </div>
+    {% if wslides_s != "" %}
     <div class="slider">
-      <div class="carousel carousel--watch" tabindex="0" role="region" aria-label="Apple Watch">
-        <figure><img src="/shots/watch-start.webp" width="360" height="438" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Выбери ходьбу, бег или велосипед и жми старт{% else %}Pick walk, run or ride and press start{% endif %}</figcaption></figure>
-        <figure><img src="/shots/watch-live.webp" width="360" height="438" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Время, дистанция, пульс и калории в движении{% else %}Time, distance, heart rate and calories while you move{% endif %}</figcaption></figure>
-        <figure><img src="/shots/watch-done.webp" width="360" height="438" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Финиш на часах — прогулка уже в телефоне{% else %}Finish on the watch and the walk lands on your phone{% endif %}</figcaption></figure>
-      </div>
+      <div class="carousel carousel--watch" tabindex="0" role="region" aria-label="Apple Watch">{{ wslides }}</div>
     </div>
-  </div>
-</section>
-
-<section class="section" id="start" aria-labelledby="help-h">
-  <div class="wrap">
-    <h2 id="help-h">{% if L == "ru" %}Впервые здесь?{% else %}New here?{% endif %}</h2>
-    <div class="grid grid--tight">
-      {%- assign quick = "start,password,events,calories" | split: "," -%}
-      {% for id in quick %}
-      {%- assign g = site.data.guides | where: "id", id | first -%}
-      <a class="card card-link card--row" href="{{ lp }}/help#{{ g.id }}">{{ g.title[L] }}</a>
-      {% endfor %}
-    </div>
+    {% endif %}
   </div>
 </section>
 

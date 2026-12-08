@@ -1,0 +1,4 @@
+# Подписи к скриншотам на странице событий.
+event-hub:      { en: "All events in one place: live, upcoming, finished", ru: "Все события в одном месте: идут, скоро, прошли" }
+event-live:     { en: "Countdown, podium, prizes and your place", ru: "Отсчёт, пьедестал, призы и ваше место" }
+event-finished: { en: "Results and the prizes you won", ru: "Итоги и ваши награды" }
