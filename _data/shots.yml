@@ -8,11 +8,11 @@ history:        { w: 440, h: 956, en: /shots/en/history.webp }
 walk:           { w: 440, h: 956, en: /shots/en/walk.webp }
 run:            { w: 440, h: 956, en: /shots/en/run.webp }
 profile:        { w: 440, h: 956, en: /shots/en/profile.webp }
-watch-start:    { w: 360, h: 438, en: /shots/en/watch-start.webp }
-watch-live:     { w: 360, h: 438, en: /shots/en/watch-live.webp }
-watch-done:     { w: 360, h: 438, en: /shots/en/watch-done.webp }
-event-hub:      { w: 440, h: 954, ru: /shots/ru/event-hub.webp }
-event-live:     { w: 440, h: 954, ru: /shots/ru/event-live.webp }
-event-finished: { w: 440, h: 954, ru: /shots/ru/event-finished.webp }
-event-code:     { w: 440, h: 614, ru: /shots/ru/event-code.webp }
+watch-start:    { w: 360, h: 438, en: /shots/en/watch-start.webp, ru: /shots/ru/watch-start.webp }
+watch-live:     { w: 360, h: 438, en: /shots/en/watch-live.webp, ru: /shots/ru/watch-live.webp }
+watch-done:     { w: 360, h: 438, en: /shots/en/watch-done.webp, ru: /shots/ru/watch-done.webp }
+event-hub:      { w: 440, h: 954, ru: /shots/ru/event-hub.webp, en: /shots/en/event-hub.webp }
+event-live:     { w: 440, h: 954, ru: /shots/ru/event-live.webp, en: /shots/en/event-live.webp }
+event-finished: { w: 440, h: 954, ru: /shots/ru/event-finished.webp, en: /shots/en/event-finished.webp }
+event-code:     { w: 440, h: 614, ru: /shots/ru/event-code.webp, en: /shots/en/event-code.webp }
 event-map-button: { w: 300, h: 300, any: /shots/event-map-button.webp }
