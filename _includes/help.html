@@ -21,14 +21,13 @@
           <ol class="steps">
             {% for s in g.steps %}<li>{{ s[L] }}</li>{% endfor %}
           </ol>
-          {%- assign pics = g.steps | where_exp: "s", "s.img" -%}
-          {% if pics.size > 0 %}
-          <div class="step-shots">
-            {% for s in g.steps %}{% if s.img %}
-            <figure><img src="{{ s.img }}" loading="lazy" alt=""><figcaption>{% if L == "ru" %}Шаг{% else %}Step{% endif %} {{ forloop.index }}</figcaption></figure>
-            {% endif %}{% endfor %}
-          </div>
-          {% endif %}
+          {%- capture pics -%}
+            {%- for s in g.steps -%}{%- if s.img -%}{%- include shot-src.html id=s.img -%}{%- if shot_src != "" -%}
+            <figure>{% include shot.html id=s.img %}<figcaption>{% if L == "ru" %}Шаг{% else %}Step{% endif %} {{ forloop.index }}</figcaption></figure>
+            {%- endif -%}{%- endif -%}{%- endfor -%}
+          {%- endcapture -%}
+          {%- assign pics_s = pics | strip -%}
+          {% if pics_s != "" %}<div class="step-shots">{{ pics }}</div>{% endif %}
           {% if g.faq %}
           <div class="faq">
             <h3>{% if L == "ru" %}Вопросы{% else %}Questions{% endif %}</h3>

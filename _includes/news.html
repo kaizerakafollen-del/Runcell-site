@@ -31,7 +31,7 @@
           <p>{{ n.body[L] }}</p>
           {% if n.link %}<a class="more" href="{{ lp }}{{ n.link }}">{{ n.link_label[L] }}</a>{% endif %}
         </div>
-        {% if n.img %}<img class="news-shot" src="{{ n.img }}" width="440" height="954" loading="lazy" alt="">{% endif %}
+        {% if n.img %}{% include shot.html id=n.img class="news-shot" %}{% endif %}
       </li>
       {% endfor %}
     </ol>

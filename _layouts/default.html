@@ -88,7 +88,7 @@
       <a href="{{ lp }}/partners">{{ t.nav_partners }}</a>
       <a href="{{ t.privacy_url }}">{{ t.privacy }}</a>
       <a href="{{ t.terms_url }}">{{ t.terms }}</a>
-      <a href="/investors.html">{{ t.investors }}</a>
+      {% if page.lang == "en" %}<a href="/investors.html">{{ t.investors }}</a>{% endif %}
       <a href="mailto:runcell.support@gmail.com">runcell.support@gmail.com</a>
     </nav>
     <div>{{ t.legal }}</div>

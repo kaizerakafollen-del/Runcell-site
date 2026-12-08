@@ -1,0 +1,18 @@
+# Скриншоты приложения по языкам. Страница показывает снимок только на
+# своём языке: нет версии на языке страницы — снимок на ней не выводится.
+# Добавить перевод — положить файл в shots/<язык>/ и вписать путь сюда.
+# any — снимок без текста, годится для обоих языков.
+
+map:            { w: 440, h: 956, en: /shots/en/map.webp }
+history:        { w: 440, h: 956, en: /shots/en/history.webp }
+walk:           { w: 440, h: 956, en: /shots/en/walk.webp }
+run:            { w: 440, h: 956, en: /shots/en/run.webp }
+profile:        { w: 440, h: 956, en: /shots/en/profile.webp }
+watch-start:    { w: 360, h: 438, en: /shots/en/watch-start.webp }
+watch-live:     { w: 360, h: 438, en: /shots/en/watch-live.webp }
+watch-done:     { w: 360, h: 438, en: /shots/en/watch-done.webp }
+event-hub:      { w: 440, h: 954, ru: /shots/ru/event-hub.webp }
+event-live:     { w: 440, h: 954, ru: /shots/ru/event-live.webp }
+event-finished: { w: 440, h: 954, ru: /shots/ru/event-finished.webp }
+event-code:     { w: 440, h: 614, ru: /shots/ru/event-code.webp }
+event-map-button: { w: 300, h: 300, any: /shots/event-map-button.webp }
