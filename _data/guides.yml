@@ -50,9 +50,8 @@
     - en: "Pick an event and tap Join. Upcoming events show when they start."
       ru: "Выберите событие и нажмите «Вступить». У будущих событий видно, когда старт."
       img: event-hub
-    - en: "Private event? Tap Enter invite code and type the code from the organiser."
-      ru: "Закрытое событие? Нажмите «Ввести код приглашения» и введите код от организатора."
-      img: event-code
+    - en: "Right now every event is open to everyone, so Join is all it takes. Private events are coming: for those, organisers will hand out invite codes."
+      ru: "Сейчас все события открыты для всех: достаточно нажать «Вступить». Скоро появятся закрытые события, для них организаторы будут выдавать коды приглашений."
     - en: "Walk during the event and watch your place, the podium, prizes and the countdown."
       ru: "Гуляйте во время события и следите за местом, пьедесталом, призами и отсчётом."
       img: event-live

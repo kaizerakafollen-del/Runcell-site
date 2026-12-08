@@ -24,8 +24,8 @@
   tag: events
   title: { en: "Events are here", ru: "Появились события" }
   body:
-    en: "Timed competitions in your city. Sign up, walk during the event, and climb your league table. Prizes include coins, badges, titles and rare store items. Private events can be joined with a code from a friend."
-    ru: "Соревнования на время в вашем городе. Вступайте, гуляйте во время события и поднимайтесь в таблице лиги. Призы: монеты, значки, титулы и редкие предметы. В закрытое событие можно вступить по коду от друга."
+    en: "Timed competitions in your city. Sign up, walk during the event, and climb your league table. Prizes include coins, badges, titles and rare store items. Every event is open to everyone, and for private events organisers will hand out invite codes."
+    ru: "Соревнования на время в вашем городе. Вступайте, гуляйте во время события и поднимайтесь в таблице лиги. Призы: монеты, значки, титулы и редкие предметы. Все события открыты для всех, а для закрытых событий организаторы будут выдавать коды приглашений."
   img: event-hub
   link: /help#events
   link_label: { en: "How to join an event", ru: "Как вступить в событие" }
