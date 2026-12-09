@@ -203,3 +203,42 @@ html{scroll-padding-top:84px}
 .who{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 32px}
 .who h3{margin:0 0 6px;font-size:17px;color:var(--acc)}
 .who p{margin:0;color:var(--muted)}
+
+
+/* ---- Юридические страницы ------------------------------------------------
+   Политика конфиденциальности и условия использования: длинный текст из
+   Markdown, поэтому колонка узкая (около 75 знаков в строке), а отступы
+   задают ритм между разделами. */
+.legal-doc{font-size:17px;line-height:1.7}
+.legal-doc h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin-bottom:14px}
+.legal-doc h1 + p{margin:0 0 28px;color:var(--muted);font-size:14px}
+.legal-doc h1 + p strong{font-weight:600;color:inherit}
+.legal-doc h2{
+  font-size:clamp(22px,3vw,26px);line-height:1.25;
+  margin:52px 0 14px;scroll-margin-top:96px;
+}
+.legal-doc h3{font-size:18px;line-height:1.35;font-weight:700;margin:32px 0 10px;scroll-margin-top:96px}
+.legal-doc p{margin:0 0 16px}
+.legal-doc ul,.legal-doc ol{margin:0 0 18px;padding-left:24px}
+.legal-doc li{margin:0 0 8px;padding-left:4px}
+.legal-doc li > ul,.legal-doc li > ol{margin:8px 0 0}
+.legal-doc li::marker{color:var(--acc)}
+.legal-doc strong{color:var(--text);font-weight:700}
+.legal-doc hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.legal-doc code{
+  font:.88em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;
+}
+/* Длинные адреса почты и домены не должны растягивать колонку на телефоне. */
+.legal-doc p,.legal-doc li{overflow-wrap:anywhere}
+.legal-doc blockquote{
+  margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--acc);
+  background:var(--card);border-radius:0 12px 12px 0;
+}
+.legal-doc blockquote p:last-child{margin:0}
+@media (max-width:560px){
+  .legal{padding:36px 0 56px}
+  .legal-doc{font-size:16px}
+  .legal-doc h2{margin-top:40px}
+  .legal-doc hr{margin:32px 0}
+}

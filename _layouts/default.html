@@ -1,17 +1,21 @@
 {%- comment -%}
-  Общий шаблон всех страниц сайта, кроме инвесторов и юридических.
+  Общий шаблон всех страниц сайта, кроме инвесторов. Юридические
+  страницы идут через legal.html, который вкладывается сюда же.
 
   Во front matter страницы:
     lang   — en или ru;
     key    — home | news | events | help | partners (подсветка меню);
     route  — адрес страницы без языкового префикса: /, /news, /events…;
     title, description — заголовок и описание для поиска и превью;
-    home   — true только у главной: фон с сотами и липкая полоса «Скачать».
+    home   — true только у главной: фон с сотами и липкая полоса «Скачать»;
+    legal_en, legal_ru — только у юридических: их адреса на двух языках
+             (/privacy-policy.en и .ru), вместо route и префикса /ru.
 {%- endcomment -%}
 {%- assign t = site.data.t[page.lang] -%}
 {%- if page.lang == "ru" -%}{%- assign lp = "/ru" -%}{%- assign other = "" -%}{%- else -%}{%- assign lp = "" -%}{%- assign other = "/ru" -%}{%- endif -%}
 {%- if page.route == "/" -%}{%- assign here = lp | append: "/" -%}{%- assign there = other | append: "/" -%}{%- else -%}{%- assign here = lp | append: page.route -%}{%- assign there = other | append: page.route -%}{%- endif -%}
 {%- if page.lang == "ru" -%}{%- assign en_url = there -%}{%- assign ru_url = here -%}{%- else -%}{%- assign en_url = here -%}{%- assign ru_url = there -%}{%- endif -%}
+{%- if page.legal_en -%}{%- assign en_url = page.legal_en -%}{%- assign ru_url = page.legal_ru -%}{%- if page.lang == "ru" -%}{%- assign here = ru_url -%}{%- else -%}{%- assign here = en_url -%}{%- endif -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ page.lang }}">
 <head>

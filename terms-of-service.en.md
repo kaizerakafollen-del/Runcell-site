@@ -1,3 +1,12 @@
+---
+layout: legal
+lang: en
+legal_en: /terms-of-service.en
+legal_ru: /terms-of-service.ru
+title: "Terms of Service — Runcell"
+description: "The rules for using the Runcell app: account, behaviour, moderation, in-game economy and liability."
+---
+
 # Runcell Terms of Service
 
 **Last updated: 28 October 2026**

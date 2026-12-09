@@ -1,3 +1,12 @@
+---
+layout: legal
+lang: ru
+legal_en: /terms-of-service.en
+legal_ru: /terms-of-service.ru
+title: "Условия использования — Runcell"
+description: "Правила пользования приложением Runcell: аккаунт, поведение, модерация, внутриигровая экономика и ответственность."
+---
+
 # Условия использования Runcell
 
 **Дата последнего обновления: 28 октября 2026**
