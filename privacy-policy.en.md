@@ -1,3 +1,12 @@
+---
+layout: legal
+lang: en
+legal_en: /privacy-policy.en
+legal_ru: /privacy-policy.ru
+title: "Privacy Policy — Runcell"
+description: "What data the Runcell app collects, why, who it is shared with, how long it is kept, and how to delete it."
+---
+
 # Runcell Privacy Policy
 
 **Last updated: 9 December 2026**

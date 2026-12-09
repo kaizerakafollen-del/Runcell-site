@@ -1,3 +1,12 @@
+---
+layout: legal
+lang: ru
+legal_en: /privacy-policy.en
+legal_ru: /privacy-policy.ru
+title: "Политика конфиденциальности — Runcell"
+description: "Какие данные собирает приложение Runcell, зачем, кому передаёт, сколько хранит и как их удалить."
+---
+
 # Политика конфиденциальности Runcell
 
 **Дата последнего обновления: 9 декабря 2026**
