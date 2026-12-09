@@ -1,6 +1,6 @@
 # Runcell Privacy Policy
 
-**Last updated: 28 October 2026**
+**Last updated: 9 December 2026**
 
 We, Ivan Avtaikin (hereinafter "Runcell", "we"), value your privacy. This
 document explains what data we collect when you use the Runcell mobile
@@ -86,7 +86,19 @@ This is Apple's requirement and we comply with it.
 - **Refresh tokens** — stored as a SHA-256 hash, not the original, 30-day
   lifetime
 
-### 2.5 What we do NOT collect
+### 2.5 Connected services (only if you connect them)
+
+- **Garmin Connect** — if you connect your Garmin account in the app, Garmin
+  sends us the activities you record on your Garmin device after that
+  moment: activity type, start time, duration, distance, GPS route and
+  heart rate. We use them only to show you the activity and, after you
+  confirm it, to count it as a walk in the game the same way as a walk
+  recorded in Runcell. We do not receive earlier activities, sleep, stress
+  or other health data, do not sell Garmin data, do not pass it to third
+  parties and do not use it to train AI models. Activities from Garmin are
+  marked with Garmin attribution in the app
+
+### 2.6 What we do NOT collect
 
 - Contacts, calendar, microphone
 - The contents of your photo library — only the images you pick yourself
@@ -120,6 +132,9 @@ parties.
 - **Sentry** — crash and error reports from the app and the server. Your
   user identifier and nickname are sent; email, password and coordinates
   are not
+- **Garmin** (only if you connect it) — we receive your activities from
+  Garmin as described in 2.5. We send Garmin nothing except the
+  authorisation tokens needed to keep or revoke the connection
 
 All transfers use HTTPS with TLS 1.2 or above. We **do not sell** data to
 advertisers.
@@ -175,6 +190,12 @@ You can revoke access to HealthKit, location, camera or photo library at
 any time in iOS Settings → Runcell. The app will keep working without them,
 but some features will be limited: without location you cannot record a
 walk, without the photo library you cannot attach a picture.
+
+You can disconnect Garmin at any time in the app (Profile → Settings →
+Connected devices) or in Garmin Connect. After disconnection we stop
+receiving data and delete the stored Garmin tokens and the Garmin
+activities you have not confirmed; walks you already confirmed stay in
+your history until you delete them or your account.
 
 ## 8. Children
 
