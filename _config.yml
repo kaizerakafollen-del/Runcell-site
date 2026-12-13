@@ -3,3 +3,10 @@
 # (RFC 9116, пентест 28.10.2026, L-5).
 include:
   - .well-known
+
+# Единственная ссылка на приложение в App Store (App ID 6789668249,
+# см. runcell-ios/docs/APPSTORE_METADATA.md). Шаблоны берут её как
+# {{ site.app_store_url }}. Версии для Android в магазине пока нет —
+# ссылку на Google Play не добавляем, пока приложение туда не выйдет.
+app_store_id: "6789668249"
+app_store_url: https://apps.apple.com/app/id6789668249

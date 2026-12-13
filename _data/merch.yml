@@ -1,0 +1,32 @@
+# Страница /merch — будущий магазин мерча Runcell.
+#
+# Пока магазин не запущен, страница показывает «Coming soon» и эскизы
+# категорий ниже. Это не товары и не фото: рисунки собраны из фирменных
+# цветов и знака соты прямо в merch-art.html, без чужих логотипов.
+#
+# Когда появятся товары, добавь их в products — страница сама покажет
+# сетку товаров над эскизами. Корзины и оплаты нет: кнопка у товара ведёт
+# по ссылке url (внешний магазин, письмо и т. п.). Поля товара:
+#   id       — латиницей, уникальный;
+#   category — tshirt | hoodie | sportswear | accessories;
+#   title    — { en: "...", ru: "..." };
+#   text     — { en: "...", ru: "..." }, коротко;
+#   price    — { en: "$25", ru: "2 000 ₽" }, строкой, как показывать;
+#   image    — путь к картинке товара, например /merch/tee-black.webp;
+#   url      — куда ведёт кнопка «Купить»; без url кнопки нет.
+
+categories:
+  - id: tshirt
+    title: { en: "T-shirts", ru: "Футболки" }
+    text: { en: "Soft cotton tees with the Runcell cell mark.", ru: "Хлопковые футболки со знаком соты Runcell." }
+  - id: hoodie
+    title: { en: "Hoodies", ru: "Худи" }
+    text: { en: "Warm layers for early starts and late walks.", ru: "Тёплый слой для ранних пробежек и вечерних прогулок." }
+  - id: sportswear
+    title: { en: "Sportswear", ru: "Спортивная одежда" }
+    text: { en: "Light running singlets and kit for race day.", ru: "Лёгкие майки для бега и форма для забегов." }
+  - id: accessories
+    title: { en: "Accessories", ru: "Аксессуары" }
+    text: { en: "Caps, bottles and small things for every outing.", ru: "Кепки, бутылки и мелочи для каждого выхода." }
+
+products: []
