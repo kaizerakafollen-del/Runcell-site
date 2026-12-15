@@ -312,3 +312,9 @@ footer > .wrap{position:relative;z-index:1}
 .sync-item.is-soon .sync-status{background:var(--line);color:var(--muted)}
 .sync-tm{max-width:620px;margin-top:18px;font-size:12px}
 @media (max-width:640px){.sync-grid{grid-template-columns:repeat(2,1fr)}.sync-item{padding:14px}}
+/* Бейджи: свободное поле вокруг каждого не меньше 1/4 его высоты. */
+.sync-badges{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:28px}
+.sync-badge{display:block;width:auto;max-width:100%}
+.sync-badge--apple{height:40px;margin:10px}
+.sync-badge--garmin{height:88px;margin:22px 0}
+@media (max-width:420px){.sync-badge--garmin{height:auto}}

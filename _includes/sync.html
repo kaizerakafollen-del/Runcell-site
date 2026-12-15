@@ -12,6 +12,13 @@
       </li>
       {%- endfor %}
     </ul>
+    {%- comment -%} Официальные бейджи: файлы без изменений, только масштаб.
+      Apple: высота не меньше 30px, свободное поле 1/4 высоты, один бейдж на странице.
+      Garmin: высота не меньше 88px. {%- endcomment %}
+    <div class="sync-badges">
+      <img class="sync-badge sync-badge--apple" src="/badges/works-with-apple-health.svg" width="123" height="34" alt="Works with Apple Health" loading="lazy">
+      <img class="sync-badge sync-badge--garmin" src="/badges/works-with-garmin-connect.png" width="386" height="88" alt="Works with the app Garmin Connect" loading="lazy">
+    </div>
     <p class="note sync-tm">{% if L == "ru" %}Apple, Apple Watch и Apple Health — товарные знаки Apple Inc. Garmin, COROS, Suunto и Polar — товарные знаки их владельцев. Runcell не связан с этими компаниями и не одобрен ими.{% else %}Apple, Apple Watch and Apple Health are trademarks of Apple Inc. Garmin, COROS, Suunto and Polar are trademarks of their respective owners. Runcell is not affiliated with or endorsed by these companies.{% endif %}</p>
   </div>
 </section>

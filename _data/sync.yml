@@ -1,8 +1,9 @@
 # Сервисы синхронизации на главной (блок «Синхронизация», _includes/sync.html).
-# Логотипы брендов намеренно не используются: официальные бейджи
-# («Works with Apple Health», «Works with Garmin Connect») можно ставить
-# только после одобрения у Apple / Garmin и строго по их брендбукам.
-# Пока выводим нейтральные текстовые знаки (шрифт сайта, один цвет).
+# Названия брендов в карточках — обычный текст, без логотипов.
+# Под сеткой стоят официальные бейджи Apple Health и Garmin Connect
+# (badges/), скачанные с developer.apple.com и developer.garmin.com.
+# Их нельзя перерисовывать, перекрашивать и переводить. Логотипы COROS,
+# Suunto и Polar не ставим, пока нет партнёрства.
 # status: live | soon
 - name: Apple Watch
   status: live
@@ -10,8 +11,8 @@
   en: Workouts from your wrist, heart rate, summary on iPhone
 - name: Apple Health
   status: live
-  ru: Прогулки и пробежки из приложения «Здоровье»
-  en: Walks and runs from the Health app
+  ru: Прогулки и пробежки из приложения «Здоровье» на iPhone
+  en: Walks and runs from the Apple Health app on iPhone
 - name: Garmin
   status: live
   ru: Импорт тренировок из Garmin Connect
