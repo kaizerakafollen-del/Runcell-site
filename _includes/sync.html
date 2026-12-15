@@ -1,0 +1,24 @@
+{%- comment -%} Блок «Синхронизация»: данные в _data/sync.yml. {%- endcomment -%}
+<section class="section" id="sync" aria-labelledby="sync-h">
+  <div class="wrap">
+    <h2 id="sync-h">{% if L == "ru" %}Синхронизация с часами и приложениями{% else %}Works with your watch and apps{% endif %}</h2>
+    <p class="sub">{% if L == "ru" %}Бегайте с тем, что уже на руке: тренировки сами попадают в Runcell и закрашивают соты на карте.{% else %}Run with what’s already on your wrist: workouts reach Runcell on their own and paint the cells on the map.{% endif %}</p>
+    <ul class="sync-grid">
+      {%- for s in site.data.sync %}
+      <li class="sync-item{% if s.status == 'soon' %} is-soon{% endif %}">
+        <span class="sync-mark">{{ s.name }}</span>
+        <span class="sync-status">{% if s.status == "live" %}{% if L == "ru" %}Работает{% else %}Available{% endif %}{% else %}{% if L == "ru" %}Скоро{% else %}Coming soon{% endif %}{% endif %}</span>
+        {%- if s[L] %}<span class="sync-desc">{{ s[L] }}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- comment -%} Официальные бейджи: файлы без изменений, только масштаб.
+      Apple: высота не меньше 30px, свободное поле 1/4 высоты, один бейдж на странице.
+      Garmin: высота не меньше 88px. {%- endcomment %}
+    <div class="sync-badges">
+      <img class="sync-badge sync-badge--apple" src="/badges/works-with-apple-health.svg" width="123" height="34" alt="Works with Apple Health" loading="lazy">
+      <img class="sync-badge sync-badge--garmin" src="/badges/works-with-garmin-connect.png" width="386" height="88" alt="Works with the app Garmin Connect" loading="lazy">
+    </div>
+    <p class="note sync-tm">{% if L == "ru" %}Apple, Apple Watch и Apple Health — товарные знаки Apple Inc. Garmin, COROS, Suunto и Polar — товарные знаки их владельцев. Runcell не связан с этими компаниями и не одобрен ими.{% else %}Apple, Apple Watch and Apple Health are trademarks of Apple Inc. Garmin, COROS, Suunto and Polar are trademarks of their respective owners. Runcell is not affiliated with or endorsed by these companies.{% endif %}</p>
+  </div>
+</section>
