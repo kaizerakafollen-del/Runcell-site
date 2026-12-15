@@ -18,7 +18,7 @@
       </a>
       <a class="btn btn-ghost" href="{{ lp }}/events">{% if L == "ru" %}Смотреть события{% else %}See events{% endif %}</a>
     </div>
-    <p class="note">{% if L == "ru" %}iPhone и Apple Watch. Бесплатно.{% else %}iPhone and Apple Watch. Free.{% endif %}</p>
+    <p class="note">{% if L == "ru" %}iPhone и Apple Watch. Бесплатно, без подписки.{% else %}iPhone and Apple Watch. Free, no subscription.{% endif %}</p>
   </div>
 </header>
 
@@ -135,6 +135,20 @@
     <div class="slider">
       <div class="carousel carousel--watch" tabindex="0" role="region" aria-label="Apple Watch">{{ wslides }}</div>
     </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" id="free" aria-labelledby="free-h">
+  <div class="wrap">
+    {% if L == "ru" %}
+    <h2 id="free-h">Всё основное — бесплатно</h2>
+    <p class="sub">Захват сот, кланы, городские события, Apple Watch, история тренировок и калькулятор калорий не требуют подписки и не прячутся за пейволлом.</p>
+    <p class="sub">В магазине только косметика: флаги, рамки и эмблемы. Их покупают за монеты, а монеты приходят за пробежки и прогулки. Силу сот за деньги не купить: территорию держат только ногами.</p>
+    {% else %}
+    <h2 id="free-h">Everything that matters is free</h2>
+    <p class="sub">Capturing cells, clans, city events, Apple Watch, workout history and the calorie calculator need no subscription and sit behind no paywall.</p>
+    <p class="sub">The shop sells cosmetics only: flags, frames and emblems. You buy them with coins, and coins come from your runs and walks. Cell strength can’t be bought: territory is held on foot.</p>
     {% endif %}
   </div>
 </section>
