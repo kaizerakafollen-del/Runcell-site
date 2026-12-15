@@ -1,7 +1,7 @@
 # Сервисы синхронизации на главной (блок «Синхронизация», _includes/sync.html).
 # Названия брендов в карточках — обычный текст, без логотипов.
-# Под сеткой стоят официальные бейджи Apple Health и Garmin Connect
-# (badges/), скачанные с developer.apple.com и developer.garmin.com.
+# В карточках Apple Health и Garmin вместо названия стоят официальные
+# бейджи (badges/, с developer.apple.com и developer.garmin.com).
 # Их нельзя перерисовывать, перекрашивать и переводить. Логотипы COROS,
 # Suunto и Polar не ставим, пока нет партнёрства.
 # status: live | soon
@@ -11,15 +11,25 @@
   en: Workouts from your wrist, heart rate, summary on iPhone
 - name: Apple Health
   status: live
+  badge: /badges/works-with-apple-health.svg
+  badge_alt: Works with Apple Health
   ru: Прогулки и пробежки из приложения «Здоровье» на iPhone
   en: Walks and runs from the Apple Health app on iPhone
 - name: Garmin
   status: live
+  badge: /badges/works-with-garmin-connect.png
+  badge_alt: Works with the app Garmin Connect
   ru: Импорт тренировок из Garmin Connect
   en: Workouts imported from Garmin Connect
 - name: COROS
   status: soon
+  ru: Подключение в разработке
+  en: Integration in progress
 - name: Suunto
   status: soon
+  ru: Подключение в разработке
+  en: Integration in progress
 - name: Polar
   status: soon
+  ru: Подключение в разработке
+  en: Integration in progress
