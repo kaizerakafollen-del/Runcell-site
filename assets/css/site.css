@@ -311,3 +311,11 @@ html[data-theme="light"] .merch-art__cloth{fill:#E9ECEE}
 @media (max-width:560px){
   .merch-hero{padding:40px 22px 36px;margin-bottom:40px;border-radius:20px}
 }
+
+/* Частые вопросы и сообщество вверху «Помощи». */
+.faq--top{margin:0 0 32px}
+.faq--top h2{margin:0 0 6px}
+.community{padding:22px 24px;margin:0 0 48px}
+.community h2{margin:0 0 8px}
+.community .sub{margin-bottom:0}
+.community .cta{margin-top:18px}

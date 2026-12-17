@@ -10,3 +10,11 @@ include:
 # ссылку на Google Play не добавляем, пока приложение туда не выйдет.
 app_store_id: "6789668249"
 app_store_url: https://apps.apple.com/app/id6789668249
+
+# Сообщество: ссылки на каналы. Пустая ссылка — кнопки нет; если пусты
+# все, блока «Сообщество» нет. Почта поддержки показывается всегда.
+community:
+  telegram: "https://t.me/Runcell"
+  tiktok: "https://www.tiktok.com/@runcell_official"
+  instagram: "https://www.instagram.com/runcell_official/"
+  youtube: "https://www.youtube.com/@runcell_official"

@@ -9,6 +9,15 @@
     <p class="lede">Short guides with screenshots. Can’t find an answer? <a href="mailto:runcell.support@gmail.com">Write to support</a>.</p>
     {% endif %}
 
+    <section class="faq faq--top" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">{% if L == "ru" %}Частые вопросы{% else %}Frequently asked questions{% endif %}</h2>
+      {% for f in site.data.faq %}
+      <details class="card"><summary>{{ f.q[L] }}</summary><p>{{ f.a[L] }}</p></details>
+      {% endfor %}
+    </section>
+
+    {% include community.html %}
+
     <div class="help">
       <nav class="help-toc" aria-label="{% if L == "ru" %}Инструкции{% else %}Guides{% endif %}">
         {% for g in site.data.guides %}<a href="#{{ g.id }}">{{ g.title[L] }}</a>{% endfor %}

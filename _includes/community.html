@@ -1,0 +1,13 @@
+{%- assign L = page.lang -%}
+{%- assign c = site.community -%}
+<section class="community card" id="community" aria-labelledby="community-h">
+  <h2 id="community-h">{% if L == "ru" %}Сообщество и поддержка{% else %}Community and support{% endif %}</h2>
+  <p class="sub">{% if L == "ru" %}Новости, события в вашем городе, поиск команды и ответы на вопросы. Поддержка отвечает в течение 24–48 часов в рабочие дни.{% else %}News, events in your city, finding a team and answers to questions. Support replies within 24–48 hours on business days.{% endif %}</p>
+  <div class="cta">
+    {% if c.telegram != "" %}<a class="btn btn-ghost" href="{{ c.telegram }}" rel="noopener">Telegram</a>{% endif %}
+    {% if c.tiktok != "" %}<a class="btn btn-ghost" href="{{ c.tiktok }}" rel="noopener">TikTok</a>{% endif %}
+    {% if c.instagram != "" %}<a class="btn btn-ghost" href="{{ c.instagram }}" rel="noopener">Instagram</a>{% endif %}
+    {% if c.youtube != "" %}<a class="btn btn-ghost" href="{{ c.youtube }}" rel="noopener">YouTube</a>{% endif %}
+    <a class="btn btn-ghost" href="mailto:runcell.support@gmail.com?subject=Runcell%20support">runcell.support@gmail.com</a>
+  </div>
+</section>

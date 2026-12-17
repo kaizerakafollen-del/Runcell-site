@@ -87,5 +87,19 @@ class MerchPage(unittest.TestCase):
         self.assertIn('href="/merch" aria-current="page"', html)
 
 
+class HelpAndCompare(unittest.TestCase):
+    def test_faq_and_community_on_help(self):
+        for path in ("help.html", "ru/help.html"):
+            with self.subTest(page=path):
+                html = (SITE / path).read_text(encoding="utf-8")
+                self.assertIn('id="faq"', html)
+                self.assertEqual(html.count("<summary>"), html.count("</summary>"))
+                self.assertGreaterEqual(html.count('class="card"><summary>'), 7)
+                self.assertIn('id="community"', html)
+                self.assertIn("mailto:runcell.support@gmail.com", html)
+                for url in ("t.me/Runcell", "tiktok.com/@runcell_official", "instagram.com/runcell_official", "youtube.com/@runcell_official"):
+                    self.assertIn(url, html)
+
+
 if __name__ == "__main__":
     unittest.main()
