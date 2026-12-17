@@ -1,0 +1,32 @@
+# Страница «Сравнение» (/compare). Только факты из открытых источников
+# (ссылка в source), сверено в декабре 2026. Цены — как их показывает
+# источник, в разных странах могут отличаться. Обновлять раз в квартал.
+- name: Runcell
+  us: true
+  capture:
+    en: "Hexagonal cells. Every pass adds strength, unvisited cells slowly weaken."
+    ru: "Шестиугольные соты. Каждый проход добавляет силы, заброшенные соты слабеют."
+  free:
+    en: "Everything: capture, clans, events, season pass, calorie calculator, Apple Watch."
+    ru: "Всё: захват, кланы, события, сезонный пасс, калькулятор калорий, Apple Watch."
+  paid: { en: "No subscription. Cosmetics for coins earned on foot.", ru: "Подписки нет. Косметика за монеты, заработанные ногами." }
+- name: INTVL
+  source: https://sportssteps.com/intvl-app-turning-every-run-into-a-game-of-territory-and-triumph/
+  capture: { en: "Closed loops: the area inside becomes yours.", ru: "Замкнутые петли: ваша территория — площадь внутри." }
+  free: { en: "Running, capture, clubs, watch sync, ride mode.", ru: "Бег, захват, клубы, синхронизация часов, велорежим." }
+  paid: { en: "Pro: full route planner and leaderboards. Yearly plan $79.99 in the US.", ru: "Pro: полный планировщик маршрутов и рейтинги. Год — $79,99 в США." }
+- name: KYRO
+  source: https://note.com/otty04/n/n508c62abc62a
+  capture: { en: "Territory runs with ranks, arenas and landmarks.", ru: "Захват территории с рангами, аренами и местами-ориентирами." }
+  free: { en: "The core game.", ru: "Основная игра." }
+  paid: { en: "KYRO PRO: route building and navigation.", ru: "KYRO PRO: построение маршрута и навигация." }
+- name: Konquo
+  source: https://konquo.com/en
+  capture: { en: "Hexagons with levels up to 3, player classes with special powers.", ru: "Гексагоны с уровнем до 3, классы игроков с особыми силами." }
+  free: { en: "The core game.", ru: "Основная игра." }
+  paid: { en: "Konquo+: €4.99 a month or €39.99 a year.", ru: "Konquo+: 4,99 € в месяц или 39,99 € в год." }
+- name: Motera
+  source: https://www.motera.app/what-is-territory-capture-running
+  capture: { en: "Loops plus fog of war over streets you haven’t run.", ru: "Петли и туман войны над улицами, где вы не бегали." }
+  free: { en: "The core game.", ru: "Основная игра." }
+  paid: { en: "Pro: $39.99 a year, weekly and monthly plans too.", ru: "Pro: $39,99 в год, есть недельный и месячный тариф." }

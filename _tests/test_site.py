@@ -87,5 +87,33 @@ class MerchPage(unittest.TestCase):
         self.assertIn('href="/merch" aria-current="page"', html)
 
 
+class HelpAndCompare(unittest.TestCase):
+    def test_faq_and_community_on_help(self):
+        for path in ("help.html", "ru/help.html"):
+            with self.subTest(page=path):
+                html = (SITE / path).read_text(encoding="utf-8")
+                self.assertIn('id="faq"', html)
+                self.assertEqual(html.count("<summary>"), html.count("</summary>"))
+                self.assertGreaterEqual(html.count('class="card"><summary>'), 7)
+                self.assertIn('id="community"', html)
+                self.assertIn("mailto:runcell.support@gmail.com", html)
+
+    def test_compare_pages(self):
+        for path, lang in (("compare.html", "en"), ("ru/compare.html", "ru")):
+            with self.subTest(page=path):
+                html = (SITE / path).read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{lang}">', html)
+                self.assertRegex(html, r'<meta name="description" content="[^"]{50,}">')
+                self.assertEqual(html.count('<tr class="us">'), 1)
+                for name in ("INTVL", "KYRO", "Konquo", "Motera"):
+                    self.assertIn(name, html)
+
+    def test_footer_links_to_compare(self):
+        for name, html in pages():
+            with self.subTest(page=name):
+                prefix = "/ru" if name.startswith("ru/") or name.endswith(".ru.html") else ""
+                self.assertIn(f'href="{prefix}/compare"', html)
+
+
 if __name__ == "__main__":
     unittest.main()

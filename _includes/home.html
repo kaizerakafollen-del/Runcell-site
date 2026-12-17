@@ -157,6 +157,8 @@
     <h2 id="sup-h">{% if L == "ru" %}Поддержка{% else %}Support{% endif %}</h2>
     <p class="sub">{% if L == "ru" %}Что-то сломалось, есть вопрос или жалоба на игрока — напишите нам. Отвечаем в течение 24–48 часов в рабочие дни.{% else %}Something broken, a question, a report about another player — write to us. We answer within 24–48 hours on business days.{% endif %}</p>
     <div class="cta">
+      {% if site.community.telegram != "" %}<a class="btn btn-ghost" href="{{ site.community.telegram }}" rel="noopener">Telegram</a>{% endif %}
+      {% if site.community.instagram != "" %}<a class="btn btn-ghost" href="{{ site.community.instagram }}" rel="noopener">Instagram</a>{% endif %}
       <a class="btn btn-ghost" href="mailto:runcell.support@gmail.com?subject=Runcell%20support">runcell.support@gmail.com</a>
       <a class="btn btn-ghost" href="{{ lp }}/help">{% if L == "ru" %}Частые вопросы{% else %}FAQ{% endif %}</a>
     </div>

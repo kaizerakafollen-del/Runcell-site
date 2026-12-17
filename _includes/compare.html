@@ -1,0 +1,58 @@
+{%- assign L = page.lang -%}
+<main class="page">
+  <div class="wrap">
+    {% if L == "ru" %}
+    <h1>Runcell и другие беговые игры с захватом территории</h1>
+    <p class="lede">Во всех этих приложениях город становится игровым полем. Отличаются они тем, как захватывают землю и за что берут деньги.</p>
+    {% else %}
+    <h1>Runcell and other territory running games</h1>
+    <p class="lede">All of these apps turn your city into a game board. They differ in how you capture land and what they charge for.</p>
+    {% endif %}
+
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr>
+          <th scope="col">{% if L == "ru" %}Приложение{% else %}App{% endif %}</th>
+          <th scope="col">{% if L == "ru" %}Как захватывают{% else %}How you capture{% endif %}</th>
+          <th scope="col">{% if L == "ru" %}Бесплатно{% else %}Free{% endif %}</th>
+          <th scope="col">{% if L == "ru" %}Платно{% else %}Paid{% endif %}</th>
+        </tr></thead>
+        <tbody>
+          {% for a in site.data.compare %}
+          <tr{% if a.us %} class="us"{% endif %}>
+            <th scope="row">{% if a.source %}<a href="{{ a.source }}" rel="noopener nofollow">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}</th>
+            <td>{{ a.capture[L] }}</td>
+            <td>{{ a.free[L] }}</td>
+            <td>{{ a.paid[L] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if L == "ru" %}
+    <h2>Почему Runcell</h2>
+    <ul>
+      <li><b>Без подписки.</b> Вся игра бесплатна, в магазине только косметика за монеты.</li>
+      <li><b>Соты, а не петли.</b> Не нужно замыкать круг: любая пробежка, даже по прямой, приносит территорию.</li>
+      <li><b>Интересно и одному.</b> «Мой материк» открывает карту под туманом войны и считает, какую часть района вы уже исследовали.</li>
+      <li><b>На русском и английском,</b> с Apple Watch и «Здоровьем».</li>
+    </ul>
+    <p class="compare-note">Данные о других приложениях взяты из открытых источников (ссылки в названиях) и сверены в декабре 2026. Цены могут отличаться в разных странах. Нашли неточность? Напишите на <a href="mailto:runcell.support@gmail.com">runcell.support@gmail.com</a>.</p>
+    {% else %}
+    <h2>Why Runcell</h2>
+    <ul>
+      <li><b>No subscription.</b> The whole game is free; the shop sells cosmetics for coins.</li>
+      <li><b>Cells, not loops.</b> No need to close a circle: any run, even a straight line, earns territory.</li>
+      <li><b>Fun on your own.</b> My Continent lifts the fog of war from your map and shows how much of your district you have explored.</li>
+      <li><b>In English and Russian,</b> with Apple Watch and Apple Health.</li>
+    </ul>
+    <p class="compare-note">Details about other apps come from public sources (linked in the names) and were checked in December 2026. Prices may vary by country. Spotted a mistake? Write to <a href="mailto:runcell.support@gmail.com">runcell.support@gmail.com</a>.</p>
+    {% endif %}
+
+    <div class="cta">
+      <a class="btn btn-main" href="{{ site.app_store_url }}">{{ site.data.t[L].get_app }}</a>
+      <a class="btn btn-ghost" href="{% if L == "ru" %}/ru{% endif %}/help#faq">{% if L == "ru" %}Частые вопросы{% else %}FAQ{% endif %}</a>
+    </div>
+  </div>
+</main>

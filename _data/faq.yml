@@ -1,0 +1,29 @@
+# Частые вопросы в начале страницы «Помощь» (/help#faq).
+- q: { en: "Is Runcell free?", ru: "Runcell бесплатный?" }
+  a:
+    en: "Yes. Capturing cells, clans, events, the season pass, the calorie calculator and Apple Watch are free, with no subscription. The shop sells cosmetics only, and you pay for them with coins earned on your runs and walks."
+    ru: "Да. Захват сот, кланы, события, сезонный пасс, калькулятор калорий и Apple Watch бесплатны, подписки нет. В магазине только косметика, её покупают за монеты, которые приходят за пробежки и прогулки."
+- q: { en: "How do I capture territory?", ru: "Как захватывать территорию?" }
+  a:
+    en: "The map is split into hexagonal cells of about 0.1 km². Start a walk, run or ride and every cell you pass becomes yours. Each new pass adds strength, and a stronger cell is harder for others to take."
+    ru: "Карта поделена на шестиугольные соты площадью около 0,1 км². Начните прогулку, пробежку или поездку, и каждая сота на пути станет вашей. Каждый новый проход добавляет соте силы, а сильную соту сложнее отнять."
+- q: { en: "Can other players take my cells?", ru: "Могут ли у меня отнять соты?" }
+  a:
+    en: "Yes, by passing through them. Cells you haven’t visited for a while slowly lose strength, so keep your favourite routes alive. You’ll get a push when someone takes your cells, so you can win them back."
+    ru: "Да, если пройдут через них. Соты, где вы давно не были, постепенно теряют силу, так что любимые маршруты стоит обновлять. Когда соту отнимают, приходит пуш, и её можно отбить."
+- q: { en: "I run alone. Is there anything for me?", ru: "Я бегаю один. Мне будет интересно?" }
+  a:
+    en: "Yes. My Continent keeps every cell you have ever passed open on a fog-of-war map and shows what share of your district and city you have explored. Achievements, daily quests and the season pass work without rivals too."
+    ru: "Да. «Мой материк» навсегда открывает на карте тумана все соты, где вы были, и показывает, какую часть района и города вы уже исследовали. Достижения, ежедневные задания и сезонный пасс тоже работают без соперников."
+- q: { en: "Will other players see where I live?", ru: "Увидят ли другие, где я живу?" }
+  a:
+    en: "Profile → Privacy: set a home zone, and other players see the cells around your home without your name. There you can also hide your walks, achievements and photos from your public profile."
+    ru: "Профиль → «Приватность»: задайте зону вокруг дома, и другие игроки увидят соты рядом с ним без вашего имени. Там же можно скрыть из открытого профиля прогулки, достижения и фото."
+- q: { en: "Which devices are supported?", ru: "Какие устройства поддерживаются?" }
+  a:
+    en: "iPhone and Apple Watch. Walks from the watch and from Apple Health count too. There is no Android version yet."
+    ru: "iPhone и Apple Watch. Засчитываются прогулки с часов и из «Здоровья». Версии для Android пока нет."
+- q: { en: "How do I delete my account?", ru: "Как удалить аккаунт?" }
+  a:
+    en: "Profile → Delete account. Your account and all its data are deleted. If something goes wrong, write to support."
+    ru: "Профиль → «Удалить аккаунт». Аккаунт и все его данные удаляются. Если что-то не получается, напишите в поддержку."
