@@ -15,4 +15,6 @@ app_store_url: https://apps.apple.com/app/id6789668249
 # все, блока «Сообщество» нет. Почта поддержки показывается всегда.
 community:
   telegram: ""
-  instagram: ""
+  tiktok: "https://www.tiktok.com/@runcell_official"
+  instagram: "https://www.instagram.com/runcell_official/"
+  youtube: "https://www.youtube.com/@runcell_official"

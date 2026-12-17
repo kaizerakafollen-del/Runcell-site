@@ -97,6 +97,8 @@ class HelpAndCompare(unittest.TestCase):
                 self.assertGreaterEqual(html.count('class="card"><summary>'), 7)
                 self.assertIn('id="community"', html)
                 self.assertIn("mailto:runcell.support@gmail.com", html)
+                for url in ("tiktok.com/@runcell_official", "instagram.com/runcell_official", "youtube.com/@runcell_official"):
+                    self.assertIn(url, html)
 
 
 if __name__ == "__main__":
