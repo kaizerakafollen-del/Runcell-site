@@ -319,10 +319,3 @@ html[data-theme="light"] .merch-art__cloth{fill:#E9ECEE}
 .community h2{margin:0 0 8px}
 .community .sub{margin-bottom:0}
 .community .cta{margin-top:18px}
-/* Сравнение. */
-.compare-wrap{overflow-x:auto;margin:0 0 32px}
-.compare{width:100%;border-collapse:collapse;min-width:680px;font-size:15px}
-.compare th,.compare td{padding:12px 14px;border-bottom:1px solid var(--line,rgba(127,127,127,.25));text-align:left;vertical-align:top}
-.compare thead th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.compare tr.us td,.compare tr.us th{font-weight:700}
-.compare-note{color:var(--muted);font-size:14px}

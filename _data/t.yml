@@ -24,7 +24,6 @@ en:
   terms_url: /terms-of-service.en
   legal: © 2026 Ivan Avtaikin. Runcell is a fitness app, not a medical device.
   help_cta: Read the guide
-  nav_compare: Compare apps
 
 ru:
   nav_label: Меню
@@ -48,4 +47,3 @@ ru:
   terms_url: /terms-of-service.ru
   legal: © 2026 Иван Автайкин. Runcell — фитнес-приложение, а не медицинское изделие.
   help_cta: Открыть инструкцию
-  nav_compare: Сравнение приложений
