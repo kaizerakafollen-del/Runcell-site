@@ -1,0 +1,91 @@
+"""Проверки собранного сайта: ссылки на приложение и страница /merch.
+
+Запуск: _tests/run.sh (соберёт сайт в /tmp и прогонит проверки) или
+    SITE_DIR=_site python3 -m unittest discover -s _tests
+
+Папка начинается с «_», поэтому Jekyll её не публикует.
+"""
+import os
+import re
+import unittest
+from pathlib import Path
+
+SITE = Path(os.environ.get("SITE_DIR", "_site"))
+REPO = Path(__file__).resolve().parent.parent
+APP_ID = "6789668249"
+APP_URL = f"https://apps.apple.com/app/id{APP_ID}"
+LEGAL = {"privacy-policy.en.html", "privacy-policy.ru.html",
+         "terms-of-service.en.html", "terms-of-service.ru.html"}
+
+
+def pages():
+    for p in sorted(SITE.rglob("*.html")):
+        if p.name == "investors.html":  # отдельная страница со своим шаблоном
+            continue
+        yield p.relative_to(SITE).as_posix(), p.read_text(encoding="utf-8")
+
+
+class AppLinks(unittest.TestCase):
+    def test_site_is_built(self):
+        self.assertTrue((SITE / "index.html").exists(), f"нет сборки в {SITE}")
+
+    def test_every_page_links_to_app_store(self):
+        for name, html in pages():
+            with self.subTest(page=name):
+                self.assertIn(f'href="{APP_URL}"', html)
+                self.assertIn(f'content="app-id={APP_ID}"', html)  # умный баннер Safari
+
+    def test_only_known_store_links(self):
+        for name, html in pages():
+            with self.subTest(page=name):
+                links = set(re.findall(r'href="(https://apps\.apple\.com[^"]*)"', html))
+                self.assertEqual(links, {APP_URL})
+                # В Google Play приложения нет — ссылки быть не должно.
+                self.assertNotIn("play.google.com", html)
+
+    def test_mobile_bar_on_inner_pages_not_on_legal(self):
+        for name, html in pages():
+            with self.subTest(page=name):
+                has_bar = "sticky-cta" in html
+                self.assertEqual(has_bar, name not in LEGAL)
+
+    def test_events_js_uses_same_link(self):
+        js = (REPO / "assets/js/site.js").read_text(encoding="utf-8")
+        self.assertIn(APP_URL, js)
+
+
+class MerchPage(unittest.TestCase):
+    CASES = {
+        "merch.html": ("en", "https://runcell.online/merch", "Our merchandise is coming soon."),
+        "ru/merch.html": ("ru", "https://runcell.online/ru/merch", "Наш мерч скоро появится."),
+    }
+
+    def test_pages_exist_with_seo(self):
+        for path, (lang, canonical, headline) in self.CASES.items():
+            with self.subTest(page=path):
+                html = (SITE / path).read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{lang}">', html)
+                self.assertRegex(html, r"<title>[^<]*Runcell</title>")
+                self.assertRegex(html, r'<meta name="description" content="[^"]{50,}">')
+                self.assertIn(f'<link rel="canonical" href="{canonical}">', html)
+                self.assertIn('hreflang="en" href="https://runcell.online/merch"', html)
+                self.assertIn('hreflang="ru" href="https://runcell.online/ru/merch"', html)
+                self.assertIn("COMING SOON", html)
+                self.assertIn(headline, html)
+                self.assertEqual(html.count('class="card merch-card merch-card--soon"'), 4)
+                # Корзины и оплаты пока нет.
+                self.assertNotRegex(html.lower(), r"cart|checkout|корзин")
+
+    def test_menu_and_footer_link_to_merch(self):
+        for name, html in pages():
+            with self.subTest(page=name):
+                prefix = "/ru" if name.startswith("ru/") or name.endswith(".ru.html") else ""
+                self.assertGreaterEqual(html.count(f'href="{prefix}/merch"'), 2)
+
+    def test_menu_highlights_merch(self):
+        html = (SITE / "merch.html").read_text(encoding="utf-8")
+        self.assertIn('href="/merch" aria-current="page"', html)
+
+
+if __name__ == "__main__":
+    unittest.main()

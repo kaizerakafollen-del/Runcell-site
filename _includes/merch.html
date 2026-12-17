@@ -1,0 +1,56 @@
+{%- assign L = page.lang -%}
+{%- if L == "ru" -%}{%- assign lp = "/ru" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
+{%- assign t = site.data.t[L] -%}
+{%- assign m = site.data.merch -%}
+<main class="page merch">
+  <div class="wrap">
+    <section class="merch-hero" aria-labelledby="merch-h">
+      <p class="merch-soon">COMING SOON</p>
+      {% if L == "ru" %}
+      <h1 id="merch-h">Наш мерч скоро появится.</h1>
+      <p class="lede">Следите за новостями.</p>
+      {% else %}
+      <h1 id="merch-h">Our merchandise is coming soon.</h1>
+      <p class="lede">Stay tuned.</p>
+      {% endif %}
+      <div class="cta">
+        <a class="btn btn-main" href="{{ lp }}/news">{% if L == "ru" %}Следить за новостями{% else %}Follow the news{% endif %}</a>
+        <a class="btn btn-ghost" href="{{ site.app_store_url }}">{{ t.get_app }}</a>
+      </div>
+    </section>
+
+    {% if m.products and m.products.size > 0 %}
+    <section class="merch-block" aria-labelledby="merch-shop-h">
+      <h2 id="merch-shop-h">{% if L == "ru" %}Уже в продаже{% else %}Available now{% endif %}</h2>
+      <ul class="merch-grid" role="list">
+        {% for p in m.products %}
+        <li class="card merch-card" data-category="{{ p.category }}" id="{{ p.id }}">
+          {% if p.image %}<img class="merch-photo" src="{{ p.image }}" alt="{{ p.title[L] }}" loading="lazy">{% else %}{% include merch-art.html id=p.category %}{% endif %}
+          <h3>{{ p.title[L] }}</h3>
+          {% if p.text %}<p>{{ p.text[L] }}</p>{% endif %}
+          <div class="merch-buy">
+            {% if p.price %}<span class="merch-price">{{ p.price[L] }}</span>{% endif %}
+            {% if p.url %}<a class="btn btn-main" href="{{ p.url }}">{% if L == "ru" %}Купить{% else %}Buy{% endif %}</a>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="merch-block" aria-labelledby="merch-cat-h">
+      <h2 id="merch-cat-h">{% if L == "ru" %}Что готовим{% else %}What we’re making{% endif %}</h2>
+      <p class="sub">{% if L == "ru" %}Эскизы будущей линейки. Финальный дизайн покажем перед запуском.{% else %}Early sketches of the line. We’ll show the final designs before launch.{% endif %}</p>
+      <ul class="merch-grid" role="list">
+        {% for c in m.categories %}
+        <li class="card merch-card merch-card--soon" data-category="{{ c.id }}">
+          {% include merch-art.html id=c.id %}
+          <span class="merch-tag">{% if L == "ru" %}Скоро{% else %}Soon{% endif %}</span>
+          <h3>{{ c.title[L] }}</h3>
+          <p>{{ c.text[L] }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</main>

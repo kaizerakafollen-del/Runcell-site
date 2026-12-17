@@ -1,0 +1,27 @@
+{%- comment -%}
+  Эскиз категории мерча: {% include merch-art.html id="tshirt" %}.
+  Силуэт вещи цветом карточки и знак соты лаймом — фирменные цвета
+  из base.css. Это иллюстрация будущей линейки, а не фото товара.
+{%- endcomment -%}
+<svg class="merch-art" viewBox="0 0 200 160" role="img" aria-hidden="true" focusable="false">
+{%- case include.id -%}
+{%- when "tshirt" -%}
+  <path class="merch-art__cloth" d="M70 22l-38 18 12 30 14-6v78h84V64l14 6 12-30-38-18c-4 10-16 16-30 16S74 32 70 22z"/>
+  <path class="merch-art__mark" d="M92 70h16l8 13-8 13H92l-8-13z"/>
+{%- when "hoodie" -%}
+  <path class="merch-art__cloth" d="M100 12c-16 0-28 10-30 24L34 52l10 76 16-4v20h80v-20l16 4 10-76-36-16c-2-14-14-24-30-24z"/>
+  <path class="merch-art__line" d="M78 38c4 12 12 18 22 18s18-6 22-18M94 56v18M106 56v18M72 112h56"/>
+  <path class="merch-art__mark" d="M92 80h16l8 13-8 13H92l-8-13z"/>
+{%- when "sportswear" -%}
+  <path class="merch-art__cloth" d="M76 14h12c2 12 6 18 12 18s10-6 12-18h12l2 30c8 8 12 20 12 34v66H62V78c0-14 4-26 12-34z"/>
+  <path class="merch-art__mark" d="M92 76h16l8 13-8 13H92l-8-13z"/>
+  <path class="merch-art__line" d="M62 128h76"/>
+{%- when "accessories" -%}
+  <path class="merch-art__cloth" d="M28 98c0-30 20-50 48-50s46 20 46 50z"/>
+  <path class="merch-art__cloth" d="M20 98h112c0 8-6 12-14 12H28c-6 0-8-6-8-12z"/>
+  <path class="merch-art__mark" d="M68 66h16l8 13-8 13H68l-8-13z"/>
+  <rect class="merch-art__cloth" x="142" y="40" width="34" height="100" rx="12"/>
+  <rect class="merch-art__line" x="150" y="28" width="18" height="12" rx="3"/>
+  <path class="merch-art__mark" d="M153 80h12l6 10-6 10h-12l-6-10z"/>
+{%- endcase -%}
+</svg>

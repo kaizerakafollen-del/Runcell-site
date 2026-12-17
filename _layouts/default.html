@@ -4,10 +4,10 @@
 
   Во front matter страницы:
     lang   — en или ru;
-    key    — home | news | events | help | partners (подсветка меню);
+    key    — home | news | events | merch | help | partners (подсветка меню);
     route  — адрес страницы без языкового префикса: /, /news, /events…;
     title, description — заголовок и описание для поиска и превью;
-    home   — true только у главной: фон с сотами и липкая полоса «Скачать»;
+    home   — true только у главной: фон с сотами и кнопка «Наверх»;
     legal_en, legal_ru — только у юридических: их адреса на двух языках
              (/privacy-policy.en и .ru), вместо route и префикса /ru.
 {%- endcomment -%}
@@ -37,7 +37,7 @@
 <link rel="alternate" hreflang="en" href="https://runcell.online{{ en_url }}">
 <link rel="alternate" hreflang="ru" href="https://runcell.online{{ ru_url }}">
 <meta name="theme-color" content="#0B0D0F">
-<meta name="apple-itunes-app" content="app-id=6789668249">
+<meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
 <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <!-- Тема до первой отрисовки, чтобы светлая не мигала тёмной. -->
@@ -64,6 +64,7 @@
       <a href="{{ lp }}/"{% if page.key == "home" %} aria-current="page"{% endif %}>{{ t.nav_home }}</a>
       <a href="{{ lp }}/events"{% if page.key == "events" %} aria-current="page"{% endif %}>{{ t.nav_events }}</a>
       <a href="{{ lp }}/news"{% if page.key == "news" %} aria-current="page"{% endif %}>{{ t.nav_news }}</a>
+      <a href="{{ lp }}/merch"{% if page.key == "merch" %} aria-current="page"{% endif %}>{{ t.nav_merch }}</a>
       <a href="{{ lp }}/help"{% if page.key == "help" %} aria-current="page"{% endif %}>{{ t.nav_help }}</a>
       <a href="{{ lp }}/partners"{% if page.key == "partners" %} aria-current="page"{% endif %}>{{ t.nav_partners }}</a>
     </div>
@@ -78,7 +79,7 @@
         <span class="i-sun">{% include icon.html name="sun" size=20 %}</span>
         <span class="i-moon">{% include icon.html name="moon" size=20 %}</span>
       </button>
-      <a class="btn btn-main nav-cta" href="https://apps.apple.com/app/id6789668249">{{ t.get_app }}</a>
+      <a class="btn btn-main nav-cta" href="{{ site.app_store_url }}">{{ t.get_app }}</a>
     </div>
   </div>
 </nav>
@@ -90,6 +91,8 @@
     <nav class="links" aria-label="Footer">
       <a href="{{ lp }}/help">{{ t.nav_help }}</a>
       <a href="{{ lp }}/partners">{{ t.nav_partners }}</a>
+      <a href="{{ lp }}/merch">{{ t.nav_merch }}</a>
+      <a href="{{ site.app_store_url }}">{{ t.footer_app }}</a>
       <a href="{{ t.privacy_url }}">{{ t.privacy }}</a>
       <a href="{{ t.terms_url }}">{{ t.terms }}</a>
       {% if page.lang == "en" %}<a href="/investors.html">{{ t.investors }}</a>{% endif %}
@@ -101,9 +104,25 @@
 
 {% if page.home %}
 <button class="totop" id="toTop" type="button" aria-label="{{ t.to_top }}" aria-hidden="true">↑</button>
+{% endif %}
+{%- comment -%}
+  Полоса «Скачать». На главной появляется, когда шапка ушла с экрана
+  (landing.js). На внутренних страницах — только на телефоне и сразу:
+  кнопки «Скачать» в меню там нет, она не помещается, и без полосы до
+  App Store с внутренних страниц было не добраться. На компьютере
+  хватает кнопки в меню. На юридических страницах полосы нет.
+{%- endcomment -%}
+{% if page.home %}
 <div class="sticky-cta" id="stickyCta" aria-hidden="true">
   <span>{{ t.sticky }}</span>
-  <a href="https://apps.apple.com/app/id6789668249">
+  <a href="{{ site.app_store_url }}">
+    <img class="badge badge--small" src="/badges/app-store-badge-white.svg" alt="{{ t.badge_alt }}" width="120" height="40">
+  </a>
+</div>
+{% elsif page.legal_en == nil %}
+<div class="sticky-cta sticky-cta--page">
+  <span>{{ t.sticky }}</span>
+  <a href="{{ site.app_store_url }}">
     <img class="badge badge--small" src="/badges/app-store-badge-white.svg" alt="{{ t.badge_alt }}" width="120" height="40">
   </a>
 </div>

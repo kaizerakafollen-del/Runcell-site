@@ -9,6 +9,8 @@ en:
   nav_news: What’s new
   nav_help: Help
   nav_partners: Partners
+  nav_merch: Merch
+  footer_app: Runcell on the App Store
   get_app: Get the app
   lang_label: Language
   theme_light: Switch to light theme
@@ -30,6 +32,8 @@ ru:
   nav_news: Новости
   nav_help: Помощь
   nav_partners: Партнёрам
+  nav_merch: Мерч
+  footer_app: Runcell в App Store
   get_app: Скачать
   lang_label: Язык
   theme_light: Включить светлую тему
