@@ -9,30 +9,20 @@
 
 <section class="section events-band" id="events" aria-labelledby="ev-h">
   <div class="wrap">
+    <h2 id="ev-h">{% if L == "ru" %}Соревнуйся со всем городом{% else %}Compete with the whole city{% endif %}</h2>
     <div class="events-text">
-      {% if L == "ru" %}
-      <h2 id="ev-h">Соревнуйся со всем городом</h2>
-      <p>Недели захвата и охота за реликвиями. Найди событие в своём городе, вступи в приложении и поднимайся в таблице своей лиги.</p>
-      {% else %}
-      <h2 id="ev-h">Compete with the whole city</h2>
-      <p>Capture weeks and relic hunts. Find an event in your city, join from the app, and climb your league’s table.</p>
-      {% endif %}
+      <p>{% if L == "ru" %}Недели захвата и охота за реликвиями. Найди событие в своём городе, вступи в приложении и поднимайся в таблице своей лиги.{% else %}Capture weeks and relic hunts. Find an event in your city, join from the app, and climb your league’s table.{% endif %}</p>
       <div class="cta">
         <a class="btn btn-dark" href="{{ lp }}/events">{% if L == "ru" %}Все события{% else %}Browse events{% endif %}</a>
         <a class="btn btn-line" href="{{ lp }}/help#events">{% if L == "ru" %}Как устроены события{% else %}How events work{% endif %}</a>
       </div>
     </div>
-    <div class="events-duel" aria-hidden="true">
-      <img src="/assets/film/runner-you.webp" alt="" width="432" height="1371" loading="lazy" decoding="async">
-      <img src="/assets/film/runner-rival.webp" alt="" width="409" height="1378" loading="lazy" decoding="async">
-    </div>
   </div>
 </section>
 
-<section class="section sport" id="features" aria-labelledby="feat-h">
-  <canvas aria-hidden="true"></canvas>
+<section class="section" id="features" aria-labelledby="feat-h">
   <div class="wrap">
-    <h2 id="feat-h">{% if L == "ru" %}Что ещё есть в приложении{% else %}What else is in the app{% endif %}</h2>
+    <h2 id="feat-h">{{ site.data.clans.features_title[L] }}</h2>
     <ul class="ledger">
       {% for f in site.data.features %}
       <li><a href="{{ lp }}{{ f.link }}">

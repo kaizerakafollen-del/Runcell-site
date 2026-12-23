@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Runcell: три варианта сцены с кланами</title>
+<link rel="stylesheet" href="./clans.css">
+</head>
+<body>
+<header class="bar">
+  <div class="tabs" role="group" aria-label="Вариант">
+    <button type="button" data-variant="a" aria-pressed="true"><b>A</b><span>Две соты меняют лидера</span></button>
+    <button type="button" data-variant="b" aria-pressed="false"><b>B</b><span>Вклад каждого</span></button>
+    <button type="button" data-variant="c" aria-pressed="false"><b>C</b><span>По обе стороны границы</span></button>
+  </div>
+  <label class="scrub"><span>Прогресс</span><input type="range" min="0" max="1000" value="0" id="scrub"><output for="scrub">0%</output></label>
+  <button type="button" class="theme" id="theme">Светлая тема</button>
+</header>
+
+<main>
+  <section class="clan" id="events" aria-labelledby="ev-h">
+    <div class="stage">
+      <canvas role="img" aria-label="Карта района у Центрального парка: соты двух кланов и маршрут бегуна"></canvas>
+      <div class="plan" hidden></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="tags" aria-hidden="true"></div>
+      <div class="text">
+        <h2 id="ev-h">Соревнуйся со всем городом</h2>
+        <p class="caption" aria-live="polite"></p>
+        <div class="score">
+          <div class="clan-a"><svg viewBox="0 0 128 128" aria-hidden="true"><path d="M8 104 48 30l18 32 14-20 40 62z"/></svg><span></span><b></b></div>
+          <div class="clan-b"><svg viewBox="0 0 128 128" aria-hidden="true"><path d="m64 6 13 45 45 13-45 13-13 45-13-45L6 64l45-13z"/></svg><span></span><b></b></div>
+          <p><span data-t="count"></span><s>, </s><br><i data-t="demo"></i></p>
+        </div>
+        <div class="views" role="group" aria-label="Что подсветить"></div>
+        <p class="links"><a href="https://runcell.online/ru/events">Все события</a><a href="https://runcell.online/ru/help#events">Как устроены события</a></p>
+      </div>
+      <p class="hint"><span data-t="hint"></span></p>
+    </div>
+  </section>
+  <footer>Здесь на сайте начинается следующий раздел, «Весь мир в телефоне».</footer>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
