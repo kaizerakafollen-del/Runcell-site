@@ -24,9 +24,6 @@ a{color:var(--acc)}
 .nav{background:var(--nav-bg)}
 .sticky-cta{background:var(--float-bg)}
 .totop{background:var(--float-bg)}
-/* Сетка сот в светлой теме: та же плитка, что в landing.css, но линии
-   тёмные. Светлые линии тёмной темы на белом фоне не видны. */
-html[data-theme="light"] body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27103.923%27%20viewBox%3D%270%200%20180%20103.923%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%230E1114%27%20stroke-opacity%3D%27.10%27%20stroke-width%3D%271.2%27%3E%3Cpolygon%20points%3D%2260.0%2C0.0%2030.0%2C52.0%20-30.0%2C52.0%20-60.0%2C0.0%20-30.0%2C-52.0%2030.0%2C-52.0%22%2F%3E%3Cpolygon%20points%3D%2260.0%2C103.9%2030.0%2C155.9%20-30.0%2C155.9%20-60.0%2C103.9%20-30.0%2C52.0%2030.0%2C52.0%22%2F%3E%3Cpolygon%20points%3D%22240.0%2C0.0%20210.0%2C52.0%20150.0%2C52.0%20120.0%2C0.0%20150.0%2C-52.0%20210.0%2C-52.0%22%2F%3E%3Cpolygon%20points%3D%22240.0%2C103.9%20210.0%2C155.9%20150.0%2C155.9%20120.0%2C103.9%20150.0%2C52.0%20210.0%2C52.0%22%2F%3E%3Cpolygon%20points%3D%22150.0%2C52.0%20120.0%2C103.9%2060.0%2C103.9%2030.0%2C52.0%2060.0%2C0.0%20120.0%2C0.0%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 html[data-theme="light"] .btn-ghost{border-color:#B9C0C6}
 
 

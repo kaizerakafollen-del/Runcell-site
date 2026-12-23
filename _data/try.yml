@@ -2,7 +2,7 @@
 # Правила в тексте повторяют runcell/internal/cells/cells.go: своя сота +1,
 # чужая с силой от 2 −1, чужая с силой 1 переходит к прошедшему.
 en:
-  title: Try a capture
+  title: Your turn
   sub: Walk to a neighbouring cell and it turns your colour. The taller the cell, the stronger it is, and the more passes it takes to win it.
   demo: Demo
   you: You
@@ -15,7 +15,7 @@ en:
   loading: Loading the board…
   nogl: The 3D board needs WebGL, which is off in this browser. The real map is in the app.
   small: A made-up city and a computer opponent. In the app you capture the real map with your own steps.
-  s_start: The violet cells are yours. Head for the orange ones.
+  s_start: The lime cells are yours. Head for the orange ones.
   s_capture: You took a free cell. Strength 1.
   s_take: You took a cell from Player 02. Strength 1.
   s_reinforce: "Your own cell got stronger. Strength {n}."
@@ -26,7 +26,7 @@ en:
   r_draw: It’s a draw
   r_text: "{a} to {b}. In real life that is a walk of about {km} km."
 ru:
-  title: Попробуй захват
+  title: Теперь твой ход
   sub: Перейди на соседнюю соту, и она станет твоего цвета. Чем выше сота, тем она сильнее и тем больше проходов нужно, чтобы её отнять.
   demo: Демо
   you: Ты
@@ -39,7 +39,7 @@ ru:
   loading: Загружаем поле…
   nogl: Для 3D-поля нужен WebGL, в этом браузере он выключен. Настоящая карта — в приложении.
   small: Город выдуман, соперник — компьютер. В приложении ты захватываешь настоящую карту своими шагами.
-  s_start: Фиолетовые соты твои. Иди к оранжевым.
+  s_start: Лаймовые соты твои. Иди к оранжевым.
   s_capture: Свободная сота теперь твоя. Сила 1.
   s_take: "Сота отнята у Player 02. Сила 1."
   s_reinforce: "Твоя сота стала крепче. Сила {n}."

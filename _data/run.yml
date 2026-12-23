@@ -1,0 +1,22 @@
+# Главы пробежки на первом экране (_includes/run.html, assets/js/city.js).
+# from и to — доли прокрутки, на которых глава видна; порядок важен.
+panel:
+  en: { start: Start a run, hint: Scroll down or press play, play: Play the run, pause: Pause, km: "Distance, km", cells: Cells captured, note: A made-up city. The cells are the real size. }
+  ru: { start: Начать пробежку, hint: Листай вниз или нажми пуск, play: Запустить пробежку, pause: Пауза, km: "Дистанция, км", cells: Захвачено сот, note: "Город выдуман, размер сот настоящий." }
+chapters:
+  - from: 0.09
+    to: 0.25
+    title: { en: Pass through and it’s yours, ru: Прошёл — значит твоё }
+    text: { en: "The map is split into cells about 300 m across. Walk, run or ride through one and it takes your colour.", ru: "Карта поделена на соты примерно по 300 м. Пройди, пробеги или проедь через соту, и она станет твоего цвета." }
+  - from: 0.28
+    to: 0.44
+    title: { en: Rivals hold theirs, ru: Соперник держит своё }
+    text: { en: "A strong cell can’t be taken in one go: each pass knocks one point of strength off it. Your own cells grow the same way, pass by pass.", ru: "Крепкую чужую соту с первого раза не взять: каждый проход отнимает у неё единицу силы. Твои соты так же крепнут с каждым проходом." }
+  - from: 0.47
+    to: 0.63
+    title: { en: Hold a district as a clan, ru: Район держат кланом }
+    text: { en: "Clanmates cover the streets next to yours. Create a clan, give it an emblem and paint the district together.", ru: "Соклановцы закрывают соседние улицы. Создай клан, поставь эмблему и закрашивайте район вместе." }
+  - from: 0.66
+    to: 0.82
+    title: { en: The city goes on a hunt, ru: Город выходит на охоту }
+    text: { en: "During events relics lie in cells next to landmarks. Walk through during the event and the relic is yours.", ru: "Во время событий в сотах у достопримечательностей лежат реликвии. Пройди через соту, и реликвия твоя." }

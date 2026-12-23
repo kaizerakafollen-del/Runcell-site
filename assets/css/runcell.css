@@ -1,0 +1,205 @@
+/* =========================================================================
+   runcell.css — внешний вид сайта в стиле самого приложения.
+
+   Подключается последним. Источник — приложение на iPhone: Russo One в
+   заголовках, сине-чёрный фон, лаймовая панель тренировки, синий маршрут.
+   Страница для инвесторов этот файл не подключает.
+   ========================================================================= */
+
+/* Тот же файл, что в приложении (runcell-ios/App/RussoOne-Regular.ttf),
+   урезанный до латиницы и кириллицы. Лицензия OFL — рядом с файлом. */
+@font-face{font-family:"Russo One";font-display:swap;src:url("/assets/fonts/russo-one.woff2") format("woff2")}
+
+:root{
+  --bg:#080C12;--card:#121821;--line:#26303C;--text:#F4F7FA;--muted:#9BA7B5;
+  --lime:#CCFF40;--rival:#FF6B35;--route:#1E90FF;--acc:var(--lime);--chip:rgba(204,255,64,.13);
+  --nav-bg:rgba(8,12,18,.72);--float-bg:rgba(8,12,18,.94);
+  --radius-card:20px;--wrap:1160px;
+  --display:"Russo One","Arial Black",Impact,sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#EEF2F2;--card:#FFFFFF;--line:#CFD8DB;--text:#0B1118;--muted:#4F5C68;
+  --acc:#3F5F00;--chip:#E3F7AE;--nav-bg:rgba(238,242,242,.8);--float-bg:rgba(238,242,242,.95);
+}
+h1,h2,.card h3,.ledger h3,.news-rows h3,.sync-mark,.who h3{font-family:var(--display);font-weight:400;letter-spacing:0}
+h1,h2{text-wrap:balance}
+.section h2{font-size:clamp(28px,4vw,46px);line-height:1.1;margin-bottom:18px}
+.section{padding:clamp(56px,8vw,104px) 0}
+.btn{border-radius:14px}
+.btn-main,.chip[aria-pressed="true"]{color:#0B1118}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--route);outline-offset:3px}
+.nav-links a[aria-current="page"]{color:var(--acc)}
+.brand{font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.04em}
+
+
+/* ---- Пробежка по городу ----------------------------------------------------- */
+.run{
+  --sky:#080C12;--glass:rgba(8,12,18,.86);--poster:url("/assets/city/night-wide.webp");
+  position:relative;margin-top:-60px;background:var(--sky);
+}
+html[data-theme="light"] .run{--sky:#E9EEEF;--glass:rgba(255,255,255,.92);--poster:url("/assets/city/day-wide.webp")}
+.run.is-live{height:720vh;height:720svh}
+.run-stage{position:relative;padding:120px 22px 40px;background:var(--poster) center/cover}
+.run.is-live .run-stage{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden}
+.run canvas{display:none}
+.run.is-live canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.run.is-ready canvas{opacity:1}
+
+.run-title{isolation:isolate;max-width:980px;margin:0 auto;text-align:center}
+.run-title h1{font-size:clamp(38px,7.2vw,104px);line-height:.98}
+.run-title p{margin:18px auto 0;max-width:520px;font-size:clamp(17px,1.6vw,21px);line-height:1.45}
+article.run-chapter{max-width:420px;margin:16px auto 0;padding:24px 26px;border-radius:24px;background:var(--glass)}
+.run-chapter h2{margin:0 0 10px;font-size:clamp(24px,2.6vw,34px);line-height:1.12}
+.run-chapter p{margin-bottom:0}
+article.run-chapter p{margin-top:0;color:var(--muted)}
+.run:not(.is-live) .run-panel,.run:not(.is-live) .run-note{display:none}
+
+.run.is-live .run-chapter{position:absolute;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
+.run.is-live .run-chapter.is-on{opacity:1;visibility:visible;transform:none}
+.run.is-live .run-title{top:clamp(92px,13vh,150px);left:22px;right:22px}
+.run.is-live .run-title::before{ /* небо за заголовком чуть плотнее, чтобы текст читался */
+  content:"";position:absolute;inset:-160px -100vw -90px;z-index:-1;
+  background:linear-gradient(var(--sky) 45%,transparent);opacity:.88;
+}
+.run.is-live article.run-chapter{left:max(22px,calc(50vw - var(--wrap)/2 + 22px));top:50%;margin:0;translate:0 -50%}
+
+/* Панель тренировки: та же лаймовая карточка, что внизу экрана в приложении. */
+.run-panel{
+  position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:min(480px,calc(100% - 32px));min-height:92px;padding:16px 18px 16px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  border-radius:26px;background:var(--lime);color:#0B1118;
+  box-shadow:0 18px 50px -12px rgba(0,0,0,.55);
+}
+.run-start strong{display:block;font:400 23px/1.15 var(--display)}
+.run-start span{font-size:14px;color:#33420A}
+.run-stats{display:none;gap:34px;margin:0}
+.run-stats div{display:flex;flex-direction:column}
+.run-stats dt{font-size:13px;color:#33420A}
+.run-stats dd{margin:0;min-width:2.4em;font:400 32px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.run-play{
+  flex:none;width:58px;height:58px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;background:#0B1118;color:var(--lime);
+}
+.i-pause,.is-playing .i-play{display:none}
+.is-playing .i-pause{display:block}
+.run-badge{display:none}
+.is-running .run-start{display:none}
+.is-running .run-stats{display:flex}
+.is-done .run-play{display:none}
+.is-done .run-badge{display:block}
+.run-note{position:absolute;right:22px;bottom:18px;margin:0;padding:6px 12px;border-radius:10px;font-size:13px;color:var(--muted);background:var(--glass)}
+@media (max-width:1240px){.run-note{display:none}}
+@media (max-width:760px){
+  .run{margin-top:-100px}
+  .run,html[data-theme="light"] .run{background:var(--sky)}
+  .run{--poster:url("/assets/city/night-tall.webp")}
+  html[data-theme="light"] .run{--poster:url("/assets/city/day-tall.webp")}
+  .run.is-live{height:620svh}
+  .run.is-live .run-title{top:118px}
+  .run.is-live article.run-chapter{left:16px;right:16px;top:112px;translate:none;max-width:none;padding:18px 20px;border-radius:20px}
+  .run-note{display:none}
+  .run-stats{gap:22px}.run-stats dd{font-size:28px}
+  .is-done .run-stats{gap:16px}
+}
+@media (max-width:400px){.is-done .run-stats div:first-child{display:none}}
+@media (prefers-reduced-motion:reduce){.run.is-live .run-chapter,.run.is-live canvas{transition:none}}
+
+
+/* ---- Демо захвата ------------------------------------------------------------ */
+.try-card{
+  --text:#F4F7FA;--muted:#A6B2BF;--line:#26303C;
+  color:var(--text);border-radius:28px;overflow:hidden;background:radial-gradient(60% 55% at 50% 60%,#1D2936,transparent 78%),#0C1118;
+}
+.try-top{display:flex;gap:24px 48px;justify-content:space-between;align-items:flex-start;padding:36px 40px 0}
+.try-top .sub{margin:0;max-width:520px}
+.try-tag{
+  display:inline-block;vertical-align:middle;margin-left:8px;padding:4px 11px;border-radius:999px;
+  background:#26303C;color:#F4F7FA;font:600 13px/1.4 system-ui,sans-serif;
+}
+.try-score{display:flex;gap:30px;margin:0;flex:none}
+.try-score div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.try-score dt{font-size:13px;color:var(--muted);white-space:nowrap}
+.try-score dd{margin:0;font:400 40px/1.1 var(--display)}
+.try-score .is-me dd{color:var(--lime)}
+.try-score .is-rival dd{color:#FF8A5C}
+.try-stage{position:relative;height:min(560px,74vh)}
+.try-stage canvas{display:block;width:100%;height:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.try-stage canvas:focus{outline:none}
+.try-stage canvas:focus-visible{outline:3px solid var(--route);outline-offset:-6px;border-radius:20px}
+.try-load{position:absolute;inset:0;margin:0;padding:24px;display:grid;place-items:center;text-align:center;color:var(--muted)}
+.try-card[data-state="ready"] .try-load{display:none}
+.try-card[data-state="failed"] canvas,.try-card[data-state="failed"] .try-foot{display:none}
+.try-end{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));
+  padding:28px;border-radius:24px;background:var(--lime);color:#0B1118;text-align:center;
+}
+.try-end[hidden]{display:none}
+.try-end h3{margin:0 0 6px;font:400 26px/1.15 var(--display);outline:none}
+.try-end p{margin:0}
+.try-end .cta{justify-content:center;margin-top:20px}
+.try-end .btn{border:2px solid #0B1118;background:none;color:#0B1118;font-family:inherit;cursor:pointer}
+.try-foot{display:flex;gap:6px 24px;justify-content:space-between;padding:0 40px 28px}
+.try-foot p{margin:0}
+.try-status{font-weight:600}
+.try-hint{color:var(--muted);font-size:14px}
+.for-touch{display:none}
+@media (hover:none) and (pointer:coarse){.for-touch{display:inline}.for-mouse{display:none}}
+@media (max-width:860px){
+  .try-top{flex-direction:column;padding:26px 22px 0}
+  .try-score{width:100%;justify-content:space-between;gap:12px}
+  .try-score dd{font-size:32px}
+  .try-stage{height:min(400px,96vw)}
+  .try-foot{flex-direction:column;padding:0 22px 22px}
+  .try-status{min-height:3.3em}
+}
+
+
+/* ---- Скриншоты --------------------------------------------------------------- */
+.screens .who{gap:20px 56px;margin-bottom:44px}
+.who h3{font-size:20px}
+.screens .carousel{--shot-w:250px;--shot-radius:28px;gap:22px}
+.carousel figcaption{font-size:14px}
+
+
+/* ---- Полоса событий: лайм во всю ширину ---------------------------------------- */
+.events-band{background:var(--lime);color:#0B1118;overflow:hidden;padding-bottom:0}
+.events-band .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.events-band h2{font-size:clamp(34px,5.4vw,68px);line-height:1}
+.events-text{padding-bottom:clamp(40px,7vw,96px)}
+.events-text p{max-width:470px;margin:0;font-size:18px}
+.btn-dark{background:#0B1118;color:#fff}
+.btn-line{border:2px solid #0B1118;color:#0B1118;padding:11px 20px}
+.events-shots{display:flex;gap:20px;justify-content:center;height:480px}
+.events-shots img{width:min(46%,240px);height:auto;align-self:flex-start;border-radius:28px;border:6px solid #0B1118}
+.events-shots img:last-child{margin-top:70px}
+@media (max-width:860px){
+  .events-band .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .events-shots{height:330px}
+}
+
+
+/* ---- Список возможностей -------------------------------------------------------- */
+.ledger{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
+.ledger a{display:block;height:100%;padding-top:20px;border-top:3px solid var(--line);color:var(--text);transition:border-color .18s}
+.ledger a:hover{text-decoration:none;border-color:var(--acc)}
+.ledger svg{color:var(--acc)}
+.ledger h3{margin:16px 0 6px;font-size:20px;line-height:1.2}
+.ledger p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+@media (max-width:1000px){.ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ledger{gap:28px 18px}.ledger h3{font-size:17px}}
+
+.sync-status{background:var(--chip);color:var(--acc)}
+.free .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:20px 56px}
+.free h2{font-size:clamp(36px,6vw,76px);line-height:1;margin:0}
+.free p{margin:0 0 14px;font-size:18px;color:var(--muted)}
+@media (max-width:760px){.free .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.news-rows{list-style:none;margin:0;padding:0}
+.news-rows a{display:grid;grid-template-columns:210px 1fr;gap:6px 24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line);color:var(--text)}
+.news-rows a:hover{text-decoration:none;color:var(--acc)}
+.news-rows span{color:var(--muted);font-size:14px}
+.news-rows h3{margin:0;font-size:clamp(18px,2.2vw,24px);line-height:1.25}
+@media (max-width:640px){.news-rows a{grid-template-columns:minmax(0,1fr)}}
+
+.merch-hero,html[data-theme="light"] .merch-hero{background:var(--card)}

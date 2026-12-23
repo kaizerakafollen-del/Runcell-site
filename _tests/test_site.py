@@ -87,6 +87,24 @@ class MerchPage(unittest.TestCase):
         self.assertIn('href="/merch" aria-current="page"', html)
 
 
+class CityRun(unittest.TestCase):
+    def test_run_on_home_with_fallback(self):
+        for name, h1 in (("index.html", "Your city is a board"), ("ru/index.html", "Твой город — игровое поле")):
+            with self.subTest(page=name):
+                html = (SITE / name).read_text(encoding="utf-8")
+                self.assertEqual(html.count("<h1"), 1)
+                self.assertIn(h1, html)
+                self.assertEqual(html.count('<article class="run-chapter"'), 4)
+                # Блок оживает только при WebGL, иначе остаётся обычным текстом.
+                self.assertIn('<section class="run" id="run"', html)
+                self.assertIn("/assets/js/city.js", html)
+
+    def test_css_files_exist(self):
+        css = (REPO / "assets/css/runcell.css").read_text(encoding="utf-8")
+        for path in re.findall(r'url\("(/[^"]+)"\)', css):
+            self.assertTrue((SITE / path.lstrip("/")).exists(), path)
+
+
 class TryDemo(unittest.TestCase):
     def test_demo_on_home_only(self):
         for name, html in pages():

@@ -7,7 +7,7 @@
     key    — home | news | events | merch | help | partners (подсветка меню);
     route  — адрес страницы без языкового префикса: /, /news, /events…;
     title, description — заголовок и описание для поиска и превью;
-    home   — true только у главной: фон с сотами и кнопка «Наверх»;
+    home   — true только у главной: 3D-город, демо и кнопка «Наверх»;
     legal_en, legal_ru — только у юридических: их адреса на двух языках
              (/privacy-policy.en и .ru), вместо route и префикса /ru.
 {%- endcomment -%}
@@ -36,7 +36,7 @@
 <link rel="canonical" href="https://runcell.online{{ here }}">
 <link rel="alternate" hreflang="en" href="https://runcell.online{{ en_url }}">
 <link rel="alternate" hreflang="ru" href="https://runcell.online{{ ru_url }}">
-<meta name="theme-color" content="#07050C">
+<meta name="theme-color" content="#080C12">
 <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
 <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -45,13 +45,13 @@
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/landing.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/look.css">
+<link rel="stylesheet" href="/assets/css/runcell.css">
 <script src="/assets/js/landing.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
-{% if page.home %}<script type="module" src="/assets/js/try.js"></script>{% endif %}
+{% if page.home %}<script type="module" src="/assets/js/city.js"></script>
+<script type="module" src="/assets/js/try.js"></script>{% endif %}
 </head>
 <body>
-{% if page.home %}<div class="hexlayer" aria-hidden="true"></div>{% endif %}
 
 <nav class="nav" aria-label="{{ t.nav_label }}">
   <div class="wrap nav-in">

@@ -178,7 +178,7 @@ function run(card, text, T) {
 
 function createBoard(canvas, T) {
   const SIZE = 1, GAP = 1.05;
-  const COLORS = { 0: 0x33265a, [ME]: 0x7f3bf5, [RIVAL]: 0xff6b35 };
+  const COLORS = { 0: 0x2a3440, [ME]: 0xb4ec1c, [RIVAL]: 0xff6b35 };
 
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -191,7 +191,7 @@ function createBoard(canvas, T) {
 
   // Отражения: тёмная студия с несколькими цветными панелями света.
   const studio = new T.Scene();
-  studio.background = new T.Color(0x140c26);
+  studio.background = new T.Color(0x10161e);
   const panel = (color, power, w, h, x, y, z) => {
     const m = new T.Mesh(new T.PlaneGeometry(w, h),
       new T.MeshBasicMaterial({ color: new T.Color(color).multiplyScalar(power), side: T.DoubleSide }));
@@ -200,8 +200,8 @@ function createBoard(canvas, T) {
     studio.add(m);
   };
   panel(0xffffff, 5, 2, 7, -6, 4, 2);
-  panel(0xc9b0ff, 3, 7, 3, 0, 7, -3);
-  panel(0x8a3dff, 6, 4, 5, 7, 2, -2);
+  panel(0xd5e4f2, 2.4, 7, 3, 0, 7, -3);
+  panel(0x5f86a8, 3.5, 4, 5, 7, 2, -2);
   const pmrem = new T.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(studio, 0.03).texture;
   pmrem.dispose();
@@ -231,7 +231,7 @@ function createBoard(canvas, T) {
   };
 
   // Плита под полем прячет низ призм.
-  const base = new T.Mesh(prism(7.1, 0.35, 0.12), new T.MeshStandardMaterial({ color: 0x120b22, metalness: 0.6, roughness: 0.35 }));
+  const base = new T.Mesh(prism(7.1, 0.35, 0.12), new T.MeshStandardMaterial({ color: 0x0d131b, metalness: 0.6, roughness: 0.35 }));
   base.rotation.y = Math.PI / 6;
   base.receiveShadow = true;
   scene.add(base);
@@ -250,7 +250,7 @@ function createBoard(canvas, T) {
   rimShape.holes.push(hex(SIZE * 0.84));
   const rim = new T.ExtrudeGeometry(rimShape, { depth: 0.02, bevelEnabled: false });
   rim.rotateX(-Math.PI / 2);
-  const rimMaterial = new T.MeshBasicMaterial({ color: 0xe9ddff, toneMapped: false });
+  const rimMaterial = new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
   // Низ призм ниже плиты не рисуем, иначе он торчит из-под её края.
   const ground = [new T.Plane(new T.Vector3(0, 1, 0), 0)];
   const treeMaterial = new T.MeshStandardMaterial({ color: 0x3f8f6a, roughness: 0.8 });
@@ -261,10 +261,10 @@ function createBoard(canvas, T) {
       const c = document.createElement('canvas');
       c.width = c.height = 96;
       const g = c.getContext('2d');
-      g.fillStyle = 'rgba(7,5,12,.82)';
+      g.fillStyle = 'rgba(8,12,18,.85)';
       g.beginPath(); g.arc(48, 48, 40, 0, 7); g.fill();
       g.fillStyle = '#fff';
-      g.font = '600 52px Onest, sans-serif';
+      g.font = '600 52px system-ui, sans-serif';
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(n, 48, 52);
       const map = new T.CanvasTexture(c);
@@ -286,7 +286,7 @@ function createBoard(canvas, T) {
     group.add(top);
     tops.push(top);
 
-    const houses = new T.MeshStandardMaterial({ color: 0x5a4a8c, metalness: 0.2, roughness: 0.55 });
+    const houses = new T.MeshStandardMaterial({ color: 0x566677, metalness: 0.2, roughness: 0.55 });
     const park = random() < 0.22;
     for (let i = 0; i < 6; i++) {
       // Дома стоят кольцом: середина соты свободна для фишки.
@@ -311,7 +311,7 @@ function createBoard(canvas, T) {
     group.add(label);
 
     scene.add(group);
-    tiles.set(top.userData.id, { group, material, houses, ring, label, y: 0.1, color: new T.Color(COLORS[0]), houseColor: new T.Color(0x5a4a8c) });
+    tiles.set(top.userData.id, { group, material, houses, ring, label, y: 0.1, color: new T.Color(COLORS[0]), houseColor: new T.Color(0x566677) });
   }
 
   function pawn(color, glow) {
@@ -326,7 +326,7 @@ function createBoard(canvas, T) {
     scene.add(g);
     return { group: g, from: new T.Vector3(), to: new T.Vector3() };
   }
-  const me = pawn(0xc6f432, 0x86b400), rival = pawn(0xffd9c7, 0xff4a10);
+  const me = pawn(0x2f9bff, 0x0a63d8), rival = pawn(0xffd9c7, 0xff4a10);
 
   /* ---- Движение ---- */
   const MOVE_MS = 420;
@@ -387,7 +387,7 @@ function createBoard(canvas, T) {
         // Высота — сила соты; выше пяти не растём, чтобы не закрыть соседей.
         tile.y = 0.1 + Math.min(cell.strength, 5) * 0.2;
         tile.color.set(COLORS[cell.owner]);
-        tile.houseColor.set(cell.owner === ME ? 0xb893ff : cell.owner === RIVAL ? 0xffa27d : 0x5a4a8c);
+        tile.houseColor.set(cell.owner === ME ? 0xe2ff8f : cell.owner === RIVAL ? 0xffa27d : 0x566677);
         tile.ring.visible = open.includes(cell);
         tile.label.visible = cell.owner !== 0 && cell !== game.me && cell !== game.rival;
         if (cell.owner) tile.label.material = numberMaterial(cell.strength);

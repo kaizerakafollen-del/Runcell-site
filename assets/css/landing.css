@@ -15,61 +15,6 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 
-/* ---- Фон: сетка сот -----------------------------------------------------
-   Фоном, а не разметкой: браузер повторяет одну плитку, в DOM ни одного
-   узла, запросов ноль — картинка лежит прямо здесь, меньше килобайта.
-
-   Плитка 180 × 103.923: сота радиусом 60 с плоской вершиной, шаг 90 по
-   горизонтали и 103.923 по вертикали, нечётные столбцы сдвинуты вниз на
-   половину. Эти же числа зашиты в landing.js — по ним анимированные соты
-   ложатся ровно в ячейки сетки. Меняешь здесь — меняй и там. */
-body{
-  position:relative;
-  background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27103.923%27%20viewBox%3D%270%200%20180%20103.923%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23F2F5F7%27%20stroke-opacity%3D%27.05%27%20stroke-width%3D%271.2%27%3E%3Cpolygon%20points%3D%2260.0%2C0.0%2030.0%2C52.0%20-30.0%2C52.0%20-60.0%2C0.0%20-30.0%2C-52.0%2030.0%2C-52.0%22%2F%3E%3Cpolygon%20points%3D%2260.0%2C103.9%2030.0%2C155.9%20-30.0%2C155.9%20-60.0%2C103.9%20-30.0%2C52.0%2030.0%2C52.0%22%2F%3E%3Cpolygon%20points%3D%22240.0%2C0.0%20210.0%2C52.0%20150.0%2C52.0%20120.0%2C0.0%20150.0%2C-52.0%20210.0%2C-52.0%22%2F%3E%3Cpolygon%20points%3D%22240.0%2C103.9%20210.0%2C155.9%20150.0%2C155.9%20120.0%2C103.9%20150.0%2C52.0%20210.0%2C52.0%22%2F%3E%3Cpolygon%20points%3D%22150.0%2C52.0%20120.0%2C103.9%2060.0%2C103.9%2030.0%2C52.0%2060.0%2C0.0%20120.0%2C0.0%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") repeat;
-}
-
-
-/* ---- Фон: захват территории ---------------------------------------------
-   Соты, которые загораются и гаснут поверх сетки. Сами элементы создаёт
-   landing.js под размер страницы; без JS слой просто пуст, страница от
-   этого не ломается.
-
-   Текст идёт колонкой по центру — середину гасим маской, чтобы соты не
-   попадали под строки. На узком экране колонка занимает всю ширину, и
-   слой пропадает почти целиком. Так и задумано. */
-.hexlayer{
-  position:absolute;inset:0;
-  overflow:hidden;pointer-events:none;z-index:0;
-  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 14%,transparent 31%,transparent 69%,#000 86%,#000 100%);
-          mask-image:linear-gradient(90deg,#000 0,#000 14%,transparent 31%,transparent 69%,#000 86%,#000 100%);
-}
-/* Размер — ровно ячейка фона, координаты задаёт скрипт. */
-.hexlayer i{
-  position:absolute;left:var(--x);top:var(--y);
-  width:120px;height:103.923px;
-  clip-path:var(--hex-flat);
-  background:var(--lime);
-  opacity:0;
-  animation:capture 9s ease-in-out infinite;
-  animation-delay:var(--delay,0s);
-}
-.hexlayer i.rival{background:var(--rival)}
-@keyframes capture{
-  0%,100%{opacity:0}
-  14%{opacity:.22}
-  58%{opacity:.13}
-  74%{opacity:0}
-}
-@media (prefers-reduced-motion:reduce){
-  .hexlayer i{animation:none;opacity:.14}
-}
-
-/* Всё содержимое — над слоем сот. */
-.hero > .wrap,
-.section > .wrap,
-footer > .wrap{position:relative;z-index:1}
-
-
 /* ---- Навигация ----------------------------------------------------------
    Липкая, с размытием вместо рамки: линий между блоками на сайте нет. */
 .nav{
@@ -101,7 +46,7 @@ footer > .wrap{position:relative;z-index:1}
 
 
 /* ---- Шапка -------------------------------------------------------------- */
-/* Сам первый экран (.hero) — в look.css, здесь общие для страниц части. */
+/* Первый экран главной — в runcell.css, здесь общие части. */
 .lede{
   margin:22px 0 0;max-width:620px;
   font-size:clamp(17px,2.2vw,20px);color:var(--muted);
