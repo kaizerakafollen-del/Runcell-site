@@ -7,8 +7,8 @@
 
 {% include phone.html %}
 
-<section class="section events-band" id="events" aria-labelledby="ev-h">
-  <div class="wrap">
+<section id="events" aria-labelledby="ev-h">
+  <div class="events-band"><div class="wrap">
     <h2 id="ev-h">{% if L == "ru" %}Соревнуйся со всем городом{% else %}Compete with the whole city{% endif %}</h2>
     <div class="events-text">
       <p>{% if L == "ru" %}Недели захвата и охота за реликвиями. Найди событие в своём городе, вступи в приложении и поднимайся в таблице своей лиги.{% else %}Capture weeks and relic hunts. Find an event in your city, join from the app, and climb your league’s table.{% endif %}</p>
@@ -17,7 +17,9 @@
         <a class="btn btn-line" href="{{ lp }}/help#events">{% if L == "ru" %}Как устроены события{% else %}How events work{% endif %}</a>
       </div>
     </div>
-  </div>
+  </div></div>
+
+  {% include clans.html %}
 </section>
 
 <section class="section" id="features" aria-labelledby="feat-h">

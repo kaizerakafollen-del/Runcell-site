@@ -119,6 +119,27 @@ class PhoneDemo(unittest.TestCase):
                     self.assertTrue((SITE / "shots" / (frame["src"] + ".webp")).exists())
 
 
+class ClansScene(unittest.TestCase):
+    def test_scene_in_events_block(self):
+        for name in ("index.html", "ru/index.html"):
+            with self.subTest(page=name):
+                html = (SITE / name).read_text(encoding="utf-8")
+                events = html[html.index('id="events"'):]
+                events = events[:events.index("</section>")]
+                self.assertLess(events.index("/help#events"), events.index('class="clans"'))
+                self.assertIn("openstreetmap.org/copyright", events)
+                text = json.loads(re.search(r'id="clans-text">(.*?)</script>', events, re.S).group(1))
+                self.assertEqual(len(text["steps"]), 5)
+                self.assertTrue(all(text.values()))
+
+    def test_city_data(self):
+        city = json.loads((SITE / "assets/clans/city.json").read_text())
+        self.assertGreater(len(city["buildings"]), 5000)
+        for cell, top, low, color, *_ in city["buildings"]:
+            self.assertTrue(0 <= cell < 46 and 0 <= low < top <= 5000 and color < len(city["colors"]))
+        self.assertTrue((SITE / "assets/clans/map.webp").exists())
+
+
 class HelpAndCompare(unittest.TestCase):
     def test_faq_and_community_on_help(self):
         for path in ("help.html", "ru/help.html"):
