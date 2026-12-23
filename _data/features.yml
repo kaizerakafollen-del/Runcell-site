@@ -3,7 +3,7 @@
 - icon: territory
   link: /help#start
   title: { en: "Territory", ru: "Территория" }
-  text: { en: "Cells about 150 m across fill with your colour. Pick any colour you like.", ru: "Соты около 150 м закрашиваются твоим цветом. Цвет можно выбрать любой." }
+  text: { en: "Cells about 300 m across fill with your colour. Pick any colour you like.", ru: "Соты около 300 м закрашиваются твоим цветом. Цвет можно выбрать любой." }
 - icon: flag
   link: /events
   accent: true
