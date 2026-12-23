@@ -21,7 +21,7 @@ html[data-theme="light"]{
   --bg:#EEF2F2;--card:#FFFFFF;--line:#CFD8DB;--text:#0B1118;--muted:#4F5C68;
   --acc:#3F5F00;--chip:#E3F7AE;--nav-bg:rgba(238,242,242,.8);--float-bg:rgba(238,242,242,.95);
 }
-h1,h2,.card h3,.ledger h3,.news-rows h3,.sync-mark,.who h3{font-family:var(--display);font-weight:400;letter-spacing:0}
+h1,h2,.card h3,.news-rows h3,.sync-mark,.who h3{font-family:var(--display);font-weight:400;letter-spacing:0}
 h1,h2{text-wrap:balance}
 .section h2{font-size:clamp(28px,4vw,46px);line-height:1.1;margin-bottom:18px}
 .section{padding:clamp(56px,8vw,104px) 0}
@@ -240,16 +240,6 @@ html[data-theme="light"] .clans{--a:#006E69;--b:#B23A0A;--glass:rgba(255,255,255
   .is-live .clans-source span{display:none}
 }
 
-
-/* ---- Список возможностей -------------------------------------------------------- */
-.ledger{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
-.ledger a{display:block;height:100%;padding-top:20px;border-top:3px solid var(--line);color:var(--text);transition:border-color .18s}
-.ledger a:hover{text-decoration:none;border-color:var(--acc)}
-.ledger svg{color:var(--acc)}
-.ledger h3{margin:16px 0 6px;font-size:20px;line-height:1.2}
-.ledger p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
-@media (max-width:1000px){.ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.ledger{gap:28px 18px}.ledger h3{font-size:17px}}
 
 .sync-status{background:var(--chip);color:var(--acc)}
 .free .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:20px 56px}

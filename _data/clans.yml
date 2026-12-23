@@ -1,6 +1,5 @@
-# Тексты блока возможностей и сцены с кланами (_includes/clans.html) на трёх языках.
+# Тексты сцены с кланами (_includes/clans.html) на трёх языках.
 # Испанской версии сайта пока нет: строки es готовы заранее и никуда не выводятся.
-features_title: { ru: Весь мир в телефоне, en: The world on your phone, es: El mundo en tu móvil }
 hint: { ru: "Прокрути, чтобы пробежать маршрут", en: Scroll to run the route, es: Desliza para recorrer la ruta }
 count: { ru: Соты на этом участке, en: Cells in this area, es: Celdas en esta zona }
 demo: { ru: "Демо, кланы вымышлены", en: "Demo, clans are made up", es: "Demo, clanes ficticios" }

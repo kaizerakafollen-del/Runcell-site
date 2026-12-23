@@ -22,21 +22,6 @@
   {% include clans.html %}
 </section>
 
-<section class="section" id="features" aria-labelledby="feat-h">
-  <div class="wrap">
-    <h2 id="feat-h">{{ site.data.clans.features_title[L] }}</h2>
-    <ul class="ledger">
-      {% for f in site.data.features %}
-      <li><a href="{{ lp }}{{ f.link }}">
-        {% include icon.html name=f.icon size=30 %}
-        <h3>{{ f.title[L] }}</h3>
-        <p>{{ f.text[L] }}</p>
-      </a></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
 {% include sync.html %}
 
 <section class="section watch" id="watch" aria-labelledby="watch-h">
