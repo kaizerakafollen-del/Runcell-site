@@ -3,9 +3,11 @@
 # В карточках Apple Health и Garmin вместо названия стоят официальные
 # бейджи (badges/, с developer.apple.com и developer.garmin.com).
 # Их нельзя перерисовывать, перекрашивать и переводить. Логотипы COROS,
-# Suunto и Polar не ставим, пока нет партнёрства.
+# Suunto, Polar и Samsung не ставим, пока нет партнёрства.
 # status: live | soon
+# model: 3D-модель часов в assets/js/watches-scene.js; строка без model стоит под сценой.
 - name: Apple Watch
+  model: apple
   status: live
   ru: Тренировки с часов, пульс и итог на iPhone
   en: Workouts from your wrist, heart rate, summary on iPhone
@@ -16,20 +18,29 @@
   ru: Прогулки и пробежки из приложения «Здоровье» на iPhone
   en: Walks and runs from the Apple Health app on iPhone
 - name: Garmin
+  model: garmin
   status: live
   badge: /badges/works-with-garmin-connect.png
   badge_alt: Works with the app Garmin Connect
   ru: Импорт тренировок из Garmin Connect
   en: Workouts imported from Garmin Connect
 - name: COROS
+  model: coros
   status: soon
   ru: Подключение в разработке
   en: Integration in progress
 - name: Suunto
+  model: suunto
   status: soon
   ru: Подключение в разработке
   en: Integration in progress
 - name: Polar
+  model: polar
   status: soon
   ru: Подключение в разработке
   en: Integration in progress
+- name: Samsung
+  model: samsung
+  status: soon
+  ru: Galaxy Watch
+  en: Galaxy Watch

@@ -1,20 +1,35 @@
-{%- comment -%} Блок «Синхронизация»: данные в _data/sync.yml. {%- endcomment -%}
-<section class="section" id="sync" aria-labelledby="sync-h">
-  <div class="wrap">
-    <h2 id="sync-h">{% if L == "ru" %}Синхронизация с часами и приложениями{% else %}Works with your watch and apps{% endif %}</h2>
-    <p class="sub">{% if L == "ru" %}Бегайте с тем, что уже на руке: тренировки сами попадают в Runcell и закрашивают соты на карте.{% else %}Run with what’s already on your wrist: workouts reach Runcell on their own and paint the cells on the map.{% endif %}</p>
+{%- comment -%}
+  Блок «Синхронизация»: данные в _data/sync.yml, 3D-часы в assets/js/watches.js.
+  Без JS, без WebGL и при уменьшении движения остаётся сетка карточек.
+{%- endcomment -%}
+{%- assign watches = site.data.sync | where_exp: "s", "s.model" -%}
+<section class="section sync" id="sync" aria-labelledby="sync-h">
+  <div class="sync-track"><div class="sync-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sync-intro">
+        <h2 id="sync-h">{% if L == "ru" %}Синхронизация с часами и приложениями{% else %}Works with your watch and apps{% endif %}</h2>
+        <p class="sub">{% if L == "ru" %}Бегай с тем, что уже на руке: тренировки сами попадают в Runcell и закрашивают соты на карте.{% else %}Run with what’s already on your wrist: workouts reach Runcell on their own and paint the cells on the map.{% endif %}</p>
+      </div>
+      <div class="sync-slot"></div>
+      <ul class="sync-grid">
+        {%- for s in watches %}
+        {% include sync-item.html s=s %}
+        {%- endfor %}
+      </ul>
+      <div class="sync-nav" hidden>
+        {%- for s in watches %}<button type="button" class="sync-dot" aria-label="{{ s.name }}"></button>{% endfor -%}
+        <button type="button" class="sync-pause" data-pause="{% if L == "ru" %}Остановить движение{% else %}Pause motion{% endif %}" data-play="{% if L == "ru" %}Продолжить движение{% else %}Resume motion{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="is-play" d="M8 5l11 7-11 7z"/></svg></button>
+      </div>
+    </div>
+  </div></div>
+  <div class="wrap sync-foot">
     <ul class="sync-grid">
-      {%- for s in site.data.sync %}
-      <li class="sync-item{% if s.status == 'soon' %} is-soon{% endif %}">
-        <div class="sync-head">
-          {%- if s.badge %}<img class="sync-badge" src="{{ s.badge }}" alt="{{ s.badge_alt }}" loading="lazy">
-          {%- else %}<span class="sync-mark">{{ s.name }}</span>{% endif -%}
-        </div>
-        <span class="sync-status">{% if s.status == "live" %}{% if L == "ru" %}Работает{% else %}Available{% endif %}{% else %}{% if L == "ru" %}Скоро{% else %}Coming soon{% endif %}{% endif %}</span>
-        {%- if s[L] %}<span class="sync-desc">{{ s[L] }}</span>{% endif %}
-      </li>
-      {%- endfor %}
+      {%- for s in site.data.sync %}{% unless s.model %}
+      {% include sync-item.html s=s %}
+      {%- endunless %}{% endfor %}
     </ul>
-    <p class="note sync-tm">{% if L == "ru" %}Apple, Apple Watch и Apple Health — товарные знаки Apple Inc. Garmin, COROS, Suunto и Polar — товарные знаки их владельцев. Runcell не связан с этими компаниями и не одобрен ими.{% else %}Apple, Apple Watch and Apple Health are trademarks of Apple Inc. Garmin, COROS, Suunto and Polar are trademarks of their respective owners. Runcell is not affiliated with or endorsed by these companies.{% endif %}</p>
+    <p class="note sync-tm">{% if L == "ru" %}3D-модели часов условные. Apple, Apple Watch и Apple Health — товарные знаки Apple Inc. Garmin, COROS, Suunto, Polar, Samsung и Galaxy Watch — товарные знаки их владельцев. Runcell не связан с этими компаниями и не одобрен ими.{% else %}3D watch models are illustrative. Apple, Apple Watch and Apple Health are trademarks of Apple Inc. Garmin, COROS, Suunto, Polar, Samsung and Galaxy Watch are trademarks of their respective owners. Runcell is not affiliated with or endorsed by these companies.{% endif %}</p>
   </div>
+  <script type="application/json" id="sync-data">{"models":{{ watches | map: "model" | jsonify }},"words":{% if L == "ru" %}{"km":"КМ","pace":"МИН/КМ","kcal":"ККАЛ","run":"Бег"}{% else %}{"km":"KM","pace":"MIN/KM","kcal":"KCAL","run":"Run"}{% endif %}}</script>
 </section>

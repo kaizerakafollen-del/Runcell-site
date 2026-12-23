@@ -140,6 +140,23 @@ class ClansScene(unittest.TestCase):
         self.assertTrue((SITE / "assets/clans/map.webp").exists())
 
 
+class WatchModels(unittest.TestCase):
+    def test_every_watch_has_model_and_card(self):
+        scene = (SITE / "assets/js/watches-scene.js").read_text(encoding="utf-8")
+        for name in ("index.html", "ru/index.html"):
+            with self.subTest(page=name):
+                html = (SITE / name).read_text(encoding="utf-8")
+                sync = html[html.index('id="sync"'):]
+                sync = sync[:sync.index("</section>")]
+                models = json.loads(re.search(r'id="sync-data">(.*?)</script>', sync, re.S).group(1))["models"]
+                self.assertEqual(models, ["apple", "garmin", "coros", "suunto", "polar", "samsung"])
+                self.assertEqual(sync.count('class="sync-dot"'), len(models))
+                self.assertEqual(sync.count('class="sync-item'), len(models) + 1)
+                self.assertEqual(sync.count("is-soon"), 4)
+                for model in models:
+                    self.assertIn(f"  {model}: {{ box", scene)
+
+
 class HelpAndCompare(unittest.TestCase):
     def test_faq_and_community_on_help(self):
         for path in ("help.html", "ru/help.html"):
