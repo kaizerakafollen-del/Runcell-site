@@ -1,0 +1,41 @@
+{%- comment -%}
+  3D-демо захвата. Разметка статична, поле рисует assets/js/try.js и
+  загружает three.js, только когда блок подходит к экрану. Без JS блок скрыт.
+{%- endcomment -%}
+{%- assign d = site.data.try[page.lang] -%}
+<section class="section try" id="try" aria-labelledby="try-h">
+  <noscript><style>#try{display:none}</style></noscript>
+  <div class="wrap">
+    <div class="try-card" data-state="idle">
+      <div class="try-top">
+        <div>
+          <h2 id="try-h">{{ d.title }} <span class="try-tag">{{ d.demo }}</span></h2>
+          <p class="sub">{{ d.sub }}</p>
+        </div>
+        <dl class="try-score">
+          <div class="is-me"><dt>{{ d.you }}</dt><dd data-me>3</dd></div>
+          <div class="is-rival"><dt>{{ d.rival }}</dt><dd data-rival>3</dd></div>
+          <div><dt>{{ d.left }}</dt><dd data-left>16</dd></div>
+        </dl>
+      </div>
+      <div class="try-stage">
+        <canvas tabindex="0" role="application" aria-label="{{ d.board }}" aria-describedby="try-status"></canvas>
+        <p class="try-load">{{ d.loading }}</p>
+        <div class="try-end" hidden>
+          <h3 data-end-title tabindex="-1"></h3>
+          <p data-end-text></p>
+          <div class="cta">
+            <a href="{{ site.app_store_url }}"><img class="badge" src="/badges/app-store-badge-white.svg" alt="{{ site.data.t[page.lang].badge_alt }}" width="144" height="48"></a>
+            <button class="btn btn-ghost" type="button" data-again>{{ d.again }}</button>
+          </div>
+        </div>
+      </div>
+      <div class="try-foot">
+        <p id="try-status" class="try-status" aria-live="polite">{{ d.s_start }}</p>
+        <p class="try-hint"><span class="for-mouse">{{ d.hint_mouse }}</span><span class="for-touch">{{ d.hint_touch }}</span></p>
+      </div>
+    </div>
+    <p class="note">{{ d.small }}</p>
+    <script type="application/json" id="try-text">{{ d | jsonify }}</script>
+  </div>
+</section>

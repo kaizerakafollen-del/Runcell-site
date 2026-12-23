@@ -142,3 +142,55 @@ html[lang="en"] .hero h1 em{font-size:clamp(58px,7.2vw,98px);letter-spacing:-.02
 
 /* Самые узкие телефоны: без глобуса переключатель языка встаёт рядом с логотипом. */
 @media (max-width:350px){.lang{padding-left:3px}.lang svg{display:none}}
+
+
+/* ---- 3D-демо захвата -------------------------------------------------------
+   Карточка тёмная в обеих темах: это сцена, как экран приложения. */
+.try{padding-bottom:40px}
+.try-card{
+  --text:#F6F3FC;--muted:#B3AAC8;--line:#2A2140;--acc:#B78CFF;--chip:rgba(155,81,240,.22);
+  color:var(--text);border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  background:radial-gradient(60% 60% at 50% 58%,rgba(124,58,237,.38),transparent 75%),#0B0715;
+}
+.try-top{display:flex;gap:24px 48px;justify-content:space-between;align-items:flex-start;padding:32px 36px 0}
+.try-top .sub{margin:0;max-width:520px}
+.try-tag{
+  display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 10px;border-radius:999px;
+  background:var(--lime);color:#0B0D0F;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:0;
+}
+.try-score{display:flex;gap:28px;margin:0;flex:none}
+.try-score div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.try-score dt{font-size:13px;color:var(--muted);white-space:nowrap}
+.try-score dd{margin:0;font:500 38px/1.1 var(--mono)}
+.try-score .is-me dd{color:var(--acc)}
+.try-score .is-rival dd{color:#FF8A5C}
+.try-stage{position:relative;height:min(560px,74vh)}
+.try-stage canvas{display:block;width:100%;height:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.try-stage canvas:focus{outline:none}
+.try-stage canvas:focus-visible{outline:2px solid var(--acc);outline-offset:-6px;border-radius:20px}
+.try-load{position:absolute;inset:0;margin:0;padding:24px;display:grid;place-items:center;text-align:center;color:var(--muted)}
+.try-card[data-state="ready"] .try-load{display:none}
+.try-card[data-state="failed"] canvas,.try-card[data-state="failed"] .try-foot{display:none}
+.try-end{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));
+  padding:28px;border-radius:22px;border:1px solid rgba(183,140,255,.4);background:rgba(11,7,21,.93);text-align:center;
+}
+.try-end[hidden]{display:none}
+.try-end h3{margin:0 0 6px;font-size:24px;font-weight:600;outline:none}
+.try-end p{margin:0;color:var(--muted)}
+.try-end .cta{justify-content:center;margin-top:20px}
+.try-end .btn{background:none;font-family:inherit;cursor:pointer}
+.try-foot{display:flex;gap:6px 24px;justify-content:space-between;padding:0 36px 26px}
+.try-foot p{margin:0}
+.try-status{font-weight:600}
+.try-hint{color:var(--muted);font-size:14px}
+.for-touch{display:none}
+@media (hover:none) and (pointer:coarse){.for-touch{display:inline}.for-mouse{display:none}}
+@media (max-width:860px){
+  .try-top{flex-direction:column;padding:24px 22px 0}
+  .try-score{width:100%;justify-content:space-between;gap:12px}
+  .try-score dd{font-size:30px}
+  .try-stage{height:min(400px,96vw)}
+  .try-foot{flex-direction:column;padding:0 22px 22px}
+  .try-status{min-height:3.3em}
+}
