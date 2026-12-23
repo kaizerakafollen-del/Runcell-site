@@ -82,8 +82,9 @@
     {%- endif -%}{%- endfor -%}
   {%- endcapture -%}
   {%- assign wslides_s = wslides | strip -%}
-  <div class="wrap{% if wslides_s != "" %} split{% endif %}">
-    <div>
+  <div class="wrap">
+    <div class="watch-photo"><img src="/assets/film/watch-{{ L }}.webp" alt="{% if L == "ru" %}Бегун смотрит на часы с тренировкой Runcell{% else %}A runner checks a Runcell workout on the watch{% endif %}" width="1926" height="1134" loading="lazy" decoding="async"></div>
+    <div class="watch-text">
       <h2 id="watch-h">{% if L == "ru" %}На запястье{% else %}On your wrist{% endif %}</h2>
       <p class="sub">{% if L == "ru" %}Runcell на Apple Watch работает в паре с iPhone. Старт, взгляд, финиш — телефон может лежать в кармане, итог сам придёт на него.{% else %}Runcell on Apple Watch works paired with your iPhone. Start, glance, finish — the phone can stay in your pocket, and the summary reaches it on its own.{% endif %}</p>
     </div>
@@ -97,6 +98,7 @@
 
 <section class="section free" id="free" aria-labelledby="free-h">
   <div class="wrap">
+    <img class="free-photo" src="/assets/film/street-tall.webp" alt="" width="756" height="1344" loading="lazy" decoding="async">
     {% if L == "ru" %}
     <h2 id="free-h">Игра — бесплатно</h2>
     <div><p>Захват сот, кланы, городские события, калькулятор калорий, Apple Watch и история тренировок бесплатны и без подписки.</p><p>В магазине только косметика: флаги, рамки и эмблемы. Их покупают за монеты, а монеты приходят за пробежки и прогулки. Силу сот за деньги не купить: территорию держат только ногами.</p></div>

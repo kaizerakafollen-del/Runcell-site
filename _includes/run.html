@@ -1,16 +1,17 @@
 {%- comment -%}
-  Первый экран: пробежка по 3D-городу (assets/js/city.js). Тексты глав —
-  _data/run.yml. Без WebGL или JS остаются картинка города и главы списком.
+  Первый экран: фильм о пробежке, который ведёт прокрутка (assets/js/film.js).
+  Тексты глав — _data/run.yml. Без JS остаются кадр улицы и главы списком.
 {%- endcomment -%}
 {%- assign rp = site.data.run.panel[page.lang] -%}
 <section class="run" id="run" aria-labelledby="run-h">
   <script>
-    // До отрисовки: если WebGL есть, блок сразу получает высоту маршрута и страница не прыгает.
-    (function (s) { try { if (document.createElement('canvas').getContext('webgl2')) s.classList.add('is-live'); } catch (e) {} })(document.currentScript.parentNode);
+    // До отрисовки: блок сразу получает высоту фильма, и страница не прыгает.
+    document.currentScript.parentNode.classList.add('is-live');
   </script>
   <div class="run-stage">
+    <video src="/assets/film/street.mp4" poster="/assets/film/street.webp" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <canvas aria-hidden="true"></canvas>
-    <header class="run-chapter run-title is-on" data-from="0" data-to="0.07">
+    <header class="run-chapter run-title is-on" data-from="0" data-to="0.075">
       {% if page.lang == "ru" %}
       <h1 id="run-h">Твой город — игровое поле</h1>
       <p>Бегай, гуляй, катайся и захватывай улицы, по которым прошёл.</p>
@@ -20,11 +21,15 @@
       {% endif %}
     </header>
     {% for c in site.data.run.chapters %}
-    <article class="run-chapter" data-from="{{ c.from }}" data-to="{{ c.to }}">
+    <article class="run-chapter{% if forloop.first %} is-right{% endif %}" data-from="{{ c.from }}" data-to="{{ c.to }}">
       <h2>{{ c.title[page.lang] }}</h2>
       <p>{{ c.text[page.lang] }}</p>
     </article>
     {% endfor %}
+    <div class="run-chapter run-final" data-from="0.93" data-to="2">
+      <h2>{{ site.data.run.final.title[page.lang] }}</h2>
+      <p>{{ site.data.run.final.text[page.lang] }}</p>
+    </div>
     <div class="run-panel">
       <div class="run-start"><strong>{{ rp.start }}</strong><span>{{ rp.hint }}</span></div>
       <dl class="run-stats">
