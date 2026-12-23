@@ -2,23 +2,40 @@
 {%- if L == "ru" -%}{%- assign lp = "/ru" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
 {%- assign t = site.data.t[L] -%}
 <header class="hero">
-  <div class="wrap">
-    {%- assign n0 = site.data.news[0] -%}
-    <a class="pill-new" href="{{ lp }}/news"><span>{% if L == "ru" %}НОВОЕ{% else %}NEW{% endif %}</span>{{ n0.title[L] }}</a>
-    {% if L == "ru" %}
-    <h1>Твой город — игровое поле.<br><em>Беги и захватывай.</em></h1>
-    <p class="lede">Каждая прогулка, пробежка и поездка закрашивает соты на твоём пути. Удерживай их с кланом, участвуй в городских событиях и веди вес с калькулятором калорий.</p>
-    {% else %}
-    <h1>Your city is a board.<br><em>Run to own it.</em></h1>
-    <p class="lede">Every walk, run and ride paints the hexagons you pass. Hold them with your clan, take part in city-wide events, and plan your weight with the calorie calculator.</p>
-    {% endif %}
-    <div class="cta">
-      <a href="{{ site.app_store_url }}">
-        <img class="badge" src="/badges/app-store-badge-white.svg" alt="{{ t.badge_alt }}" width="144" height="48">
-      </a>
-      <a class="btn btn-ghost" href="{{ lp }}/events">{% if L == "ru" %}Смотреть события{% else %}See events{% endif %}</a>
+  <div class="wrap hero-in">
+    <div>
+      {%- assign n0 = site.data.news[0] -%}
+      <a class="pill-new" href="{{ lp }}/news"><span>{% if L == "ru" %}НОВОЕ{% else %}NEW{% endif %}</span><b>{{ n0.title[L] }}</b></a>
+      {%- comment -%} Крупное слово заголовка — моноширинное, с цветными буквами. {%- endcomment -%}
+      {% if L == "ru" %}
+      <h1><b>Беги</b> и захватывай <em>г<i>о</i>р<i>о</i>д</em></h1>
+      <p class="lede">Твой город — игровое поле. Каждая прогулка, пробежка и поездка закрашивает соты на твоём пути. Удерживай их с кланом и участвуй в городских событиях.</p>
+      {% else %}
+      <h1><b>Run</b> to own <em>th<i>e</i> m<i>a</i>p</em></h1>
+      <p class="lede">Your city is a board. Every walk, run and ride paints the hexagons you pass. Hold them with your clan and take part in city-wide events.</p>
+      {% endif %}
+      <div class="cta">
+        <a href="{{ site.app_store_url }}">
+          <img class="badge" src="/badges/app-store-badge-white.svg" alt="{{ t.badge_alt }}" width="144" height="48">
+        </a>
+        <a class="btn btn-ghost" href="{{ lp }}/events">{% if L == "ru" %}Смотреть события{% else %}See events{% endif %}</a>
+      </div>
+      <p class="note">{% if L == "ru" %}iPhone и Apple Watch. Бесплатно, без подписки.{% else %}iPhone and Apple Watch. Free, no subscription.{% endif %}</p>
+      <dl class="hero-facts">
+        {% if L == "ru" %}
+        <div><dt>размер одной соты</dt><dd>≈150 м</dd></div>
+        <div><dt>достижений</dt><dd>50</dd></div>
+        <div><dt>цена игры</dt><dd>0 ₽</dd></div>
+        {% else %}
+        <div><dt>across one cell</dt><dd>≈150 m</dd></div>
+        <div><dt>achievements</dt><dd>50</dd></div>
+        <div><dt>to play</dt><dd>$0</dd></div>
+        {% endif %}
+      </dl>
     </div>
-    <p class="note">{% if L == "ru" %}iPhone и Apple Watch. Бесплатно, без подписки.{% else %}iPhone and Apple Watch. Free, no subscription.{% endif %}</p>
+    <div class="hero-art">
+      <img src="/assets/img/hero-{{ L }}.webp" width="1300" height="1300" fetchpriority="high" alt="{% if L == "ru" %}Карта Runcell на экране iPhone над объёмными сотами{% else %}The Runcell map on an iPhone above 3D hexagon cells{% endif %}">
+    </div>
   </div>
 </header>
 

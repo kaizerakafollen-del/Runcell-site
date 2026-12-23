@@ -1,0 +1,144 @@
+/* =========================================================================
+   look.css — внешний вид сайта: чёрно-фиолетовая сцена, меню-капсула,
+   шрифты и первый экран с 3D-картинкой.
+
+   Подключается последним и опирается на токены base.css и site.css.
+   Страница для инвесторов этот файл не подключает.
+
+   Роли цветов: фиолетовый — кнопки, акценты, захваченные соты; лайм —
+   малый второй акцент (бейджи статуса), он же цвет панели в приложении.
+   ========================================================================= */
+
+
+/* ---- Шрифты -------------------------------------------------------------
+   Лежат на нашем сервере (лицензия OFL, тексты рядом в assets/fonts).
+   Onest — всё, JetBrains Mono — крупное слово в заголовке и цифры. */
+@font-face{font-family:"Onest";font-weight:100 900;font-display:swap;src:url("/assets/fonts/onest-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";font-weight:100 900;font-display:swap;src:url("/assets/fonts/onest-cyrillic-wght-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("/assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url("/assets/fonts/jetbrains-mono-cyrillic-wght-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+
+/* ---- Токены -------------------------------------------------------------- */
+:root{
+  --bg:#07050C;--card:#120D1E;--line:#2A2140;--text:#F6F3FC;--muted:#A79FBB;
+  --violet:#7C3AED;--violet-2:#9B51F0;
+  --acc:#B78CFF;--chip:rgba(155,81,240,.18);
+  --nav-bg:rgba(7,5,12,.72);--float-bg:rgba(7,5,12,.92);
+  --radius-card:22px;--wrap:1120px;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+html[data-theme="light"]{
+  --bg:#F7F5FC;--card:#FFFFFF;--line:#E0D9EF;--text:#150E24;--muted:#5D5470;
+  --acc:#6D28D9;--chip:#ECE3FD;
+  --nav-bg:rgba(247,245,252,.82);--float-bg:rgba(247,245,252,.94);
+}
+body{font-family:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.hexlayer i{background:var(--violet-2)}
+.hexlayer i.rival{background:var(--rival)}
+
+
+/* ---- Кнопки -------------------------------------------------------------- */
+.btn-main{
+  color:#fff;background:linear-gradient(180deg,#8B47F2,#7433E0);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 28px -10px rgba(124,58,237,.9);
+}
+.btn-ghost{border-color:rgba(183,140,255,.42)}
+.btn-ghost:hover{border-color:var(--acc);background:var(--chip)}
+.btn:focus-visible,.nav a:focus-visible,.pill-new:focus-visible,.card-link:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.chip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.slider-dot[aria-current="true"]{background:var(--acc)}
+.slider-dot:focus-visible,.slider-btn:focus-visible,.carousel:focus-visible{outline-color:var(--acc)}
+
+
+/* ---- Меню: капсула по центру --------------------------------------------- */
+.nav-in{height:76px}
+.nav-links{
+  margin:0 auto;gap:2px;padding:4px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(155,81,240,.07);
+}
+.nav-links a{padding:7px 14px;border-radius:999px;font-weight:500}
+.nav-links a[aria-current="page"]{background:#fff;color:#150E24}
+html[data-theme="light"] .nav-links a[aria-current="page"]{background:#150E24;color:#fff}
+/* Посередине между телефоном и широким экраном капсула уходит во второй ряд. */
+@media (max-width:1080px){
+  .nav-in{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:10px;row-gap:10px}
+  .nav-tools{margin-left:auto}
+  .nav-links{order:3;flex:0 1 auto;max-width:100%;margin:0}
+}
+
+
+/* ---- Первый экран --------------------------------------------------------- */
+.hero{position:relative;overflow:hidden;background:#07050C url("/assets/img/hero-smoke.webp") center/cover no-repeat}
+html[data-theme="light"] .hero{
+  background:
+    radial-gradient(50% 60% at 72% 48%,rgba(155,81,240,.30),transparent 72%),
+    radial-gradient(40% 50% at 10% 0,rgba(155,81,240,.12),transparent 70%),var(--bg);
+}
+/* Низ сцены растворяется в фоне страницы, без видимого шва. */
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0;height:140px;pointer-events:none;
+  background:linear-gradient(transparent,var(--bg));
+}
+html[data-theme="light"] .hero::after{display:none}
+.hero-in{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  align-items:center;gap:8px;min-height:min(780px,calc(100vh - 76px));
+  padding-top:40px;padding-bottom:56px;
+}
+.hero h1{margin-top:24px;font-size:clamp(34px,4.5vw,60px);line-height:1.08;font-weight:500}
+html[lang="ru"] .hero h1{font-size:clamp(34px,3.7vw,50px)}
+/* Длинный заголовок новости обрезается многоточием, плашка — одна строка. */
+.hero .pill-new b{font-weight:400;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero .pill-new span{flex:none}
+.hero h1 b{font-weight:inherit;color:var(--acc)}
+.hero h1 em{
+  display:block;margin-top:2px;color:var(--text);white-space:nowrap;
+  font:400 clamp(72px,9.4vw,128px)/1 var(--mono);letter-spacing:.03em;
+}
+.hero h1 em i{font-style:normal;color:var(--acc)}
+html[lang="en"] .hero h1 em{font-size:clamp(58px,7.2vw,98px);letter-spacing:-.02em}
+.hero .lede{font-size:17px;max-width:470px}
+.hero .cta{margin-top:30px}
+.hero .cta .btn{padding:12px 22px}
+.hero-facts{
+  display:flex;gap:36px;margin:34px 0 0;padding-top:26px;max-width:500px;
+  border-top:1px solid rgba(183,140,255,.28);
+}
+.hero-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.hero-facts dt{font-size:13px;line-height:1.35;color:var(--muted)}
+.hero-facts dd{margin:0 0 4px;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.hero-art{position:relative;margin-right:-56px}
+.hero-art img{display:block;width:100%;height:auto;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.hero-art img{animation:none}}
+@media (max-width:860px){
+  .hero-in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:28px;padding-bottom:40px}
+  .hero-art{margin:0 auto;max-width:460px;width:100%}
+  .hero-facts{gap:22px;justify-content:space-between}
+  .hero-facts dd{font-size:26px}
+}
+
+
+/* ---- Карточки -------------------------------------------------------------- */
+.card,.sync-item,.ev{
+  background:linear-gradient(160deg,rgba(155,81,240,.10),transparent 55%),var(--card);
+}
+.card h3{font-weight:600}
+.card-link{transition:border-color .18s,transform .18s}
+.card-link:hover{border-color:var(--acc);transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.card-link:hover{transform:none}}
+.promo{
+  background:
+    radial-gradient(60% 120% at 85% 50%,rgba(155,81,240,.42),transparent 75%),var(--card);
+}
+.sync-status{background:var(--chip);color:var(--acc)}
+.merch-hero,html[data-theme="light"] .merch-hero{
+  background:radial-gradient(600px 300px at 85% 0,rgba(155,81,240,.32),transparent 70%),var(--card);
+}
+.merch-hero::after{background:var(--violet-2);opacity:.16}
+.merch-art__mark{fill:var(--violet-2)}
+
+/* Самые узкие телефоны: без глобуса переключатель языка встаёт рядом с логотипом. */
+@media (max-width:350px){.lang{padding-left:3px}.lang svg{display:none}}

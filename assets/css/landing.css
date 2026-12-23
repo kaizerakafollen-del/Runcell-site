@@ -101,15 +101,7 @@ footer > .wrap{position:relative;z-index:1}
 
 
 /* ---- Шапка -------------------------------------------------------------- */
-.hero{
-  padding:96px 0 72px;
-  background:radial-gradient(900px 420px at 50% -10%, rgba(198,244,50,.10), transparent 70%);
-}
-.hero h1{
-  margin-top:26px;
-  font-size:clamp(34px,6.2vw,60px);line-height:1.06;
-}
-.hero h1 em{font-style:normal;color:var(--lime)}
+/* Сам первый экран (.hero) — в look.css, здесь общие для страниц части. */
 .lede{
   margin:22px 0 0;max-width:620px;
   font-size:clamp(17px,2.2vw,20px);color:var(--muted);
