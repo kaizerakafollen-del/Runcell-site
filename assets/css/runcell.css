@@ -108,74 +108,74 @@ html[data-theme="light"] .run.is-live .run-final{color:#0B1118;text-shadow:none}
 @media (prefers-reduced-motion:reduce){.run.is-live .run-chapter{transition:none}}
 
 
-/* ---- Демо захвата ------------------------------------------------------------ */
-.try-card{
-  --text:#F4F7FA;--muted:#A6B2BF;--line:#26303C;
-  color:var(--text);border-radius:28px;overflow:hidden;background:radial-gradient(60% 55% at 50% 60%,#1D2936,transparent 78%),#0C1118;
+/* ---- Живое демо в iPhone ------------------------------------------------------- */
+.phone{--text:#F4F7FA;--muted:#A6B2BF;--line:#26303C;--acc:var(--lime);color:var(--text);background:radial-gradient(48% 60% at 72% 48%,#1C2B12,transparent),#080C12;overflow:hidden}
+.phone .wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px 40px;align-items:center}
+.phone h2{font-size:clamp(34px,4.6vw,58px);line-height:1.02;margin-bottom:26px}
+.phone-steps{list-style:none;margin:0;padding:0}
+.phone-steps button{
+  position:relative;display:block;width:100%;padding:15px 0 15px 20px;border:0;background:none;color:var(--muted);
+  font:inherit;text-align:left;cursor:pointer;
 }
-.try-top{display:flex;gap:24px 48px;justify-content:space-between;align-items:flex-start;padding:36px 40px 0}
-.try-top .sub{margin:0;max-width:520px}
-.try-tag{
-  display:inline-block;vertical-align:middle;margin-left:8px;padding:4px 11px;border-radius:999px;
-  background:#26303C;color:#F4F7FA;font:600 13px/1.4 system-ui,sans-serif;
-}
-.try-score{display:flex;gap:30px;margin:0;flex:none}
-.try-score div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.try-score dt{font-size:13px;color:var(--muted);white-space:nowrap}
-.try-score dd{margin:0;font:400 40px/1.1 var(--display)}
-.try-score .is-me dd{color:var(--lime)}
-.try-score .is-rival dd{color:#FF8A5C}
-.try-stage{position:relative;height:min(560px,74vh)}
-.try-stage canvas{display:block;width:100%;height:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.try-stage canvas:focus{outline:none}
-.try-stage canvas:focus-visible{outline:3px solid var(--route);outline-offset:-6px;border-radius:20px}
-.try-load{position:absolute;inset:0;margin:0;padding:24px;display:grid;place-items:center;text-align:center;color:var(--muted)}
-.try-card[data-state="ready"] .try-load{display:none}
-.try-card[data-state="failed"] canvas,.try-card[data-state="failed"] .try-foot{display:none}
-.try-end{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));
-  padding:28px;border-radius:24px;background:var(--lime);color:#0B1118;text-align:center;
-}
-.try-end[hidden]{display:none}
-.try-end h3{margin:0 0 6px;font:400 26px/1.15 var(--display);outline:none}
-.try-end p{margin:0}
-.try-end .cta{justify-content:center;margin-top:20px}
-.try-end .btn{border:2px solid #0B1118;background:none;color:#0B1118;font-family:inherit;cursor:pointer}
-.try-foot{display:flex;gap:6px 24px;justify-content:space-between;padding:0 40px 28px}
-.try-foot p{margin:0}
-.try-status{font-weight:600}
-.try-hint{color:var(--muted);font-size:14px}
-.for-touch{display:none}
-@media (hover:none) and (pointer:coarse){.for-touch{display:inline}.for-mouse{display:none}}
-@media (max-width:860px){
-  .try-top{flex-direction:column;padding:26px 22px 0}
-  .try-score{width:100%;justify-content:space-between;gap:12px}
-  .try-score dd{font-size:32px}
-  .try-stage{height:min(400px,96vw)}
-  .try-foot{flex-direction:column;padding:0 22px 22px}
-  .try-status{min-height:3.3em}
-}
+.phone-steps button::before,.phone-steps button::after{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:2px;background:var(--line)}
+.phone-steps button::after{background:var(--lime);transform:scaleY(0);transform-origin:top}
+.phone-steps strong{display:block;font:400 21px/1.2 var(--display)}
+.phone-steps span{display:none;margin-top:6px;font-size:16px;line-height:1.45}
+.phone-steps button:hover,.phone-steps .is-on button{color:var(--text)}
+.phone-steps .is-on span{display:block;color:var(--muted)}
+.phone-steps .is-on button::after{transform:none}
+.phone-steps .is-timed button::after{animation:phone-time var(--time) linear}
+@keyframes phone-time{from{transform:scaleY(0)}}
+.phone-pause{margin:14px 0 0 20px;padding:8px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.phone .note{grid-column:1/-1;margin:20px 0 0;font-size:13px;color:var(--muted)}
 
-/* Два игрока по сторонам поля, обрезаны нижним краем карточки. */
-.try-card{position:relative}
-.try-duel img{position:absolute;bottom:0;height:auto;pointer-events:none}
-@media (min-width:1101px){
-  .try-duel img{width:232px;top:210px;bottom:auto;z-index:1}
-  .try-duel img:first-child{left:26px}
-  .try-duel img:last-child{right:30px}
-  .try-foot{position:relative;z-index:2;background:linear-gradient(transparent,#0C1118 34%);padding-top:60px;margin-top:-34px}
+/* Пропорции корпусов — по размерам Apple: 78 × 163,4 мм и 164,6 × 117,8 мм. */
+.phone-stage{position:relative;height:720px;perspective:1800px}
+.phone-stage figure{position:absolute;margin:0}
+.phone-stage figcaption{position:relative;z-index:1;margin-top:14px;text-align:center;font-size:14px;color:var(--muted)}
+.iphone{--w:318px;left:0;top:0;width:var(--w);z-index:2}
+.iphone-body{
+  position:relative;aspect-ratio:78/163.4;padding:calc(var(--w)*.032);border-radius:calc(var(--w)*.175);
+  background:#000;transform:rotateY(13deg) rotateX(2deg);
+  box-shadow:inset 0 0 0 1.5px #5b6066,inset 0 0 0 calc(var(--w)*.011) #24272b,
+    -1px 0 0 #7b8086,-3px 1px 0 #3a3e43,-6px 1px 0 #24272b,-8px 2px 0 #15171a,
+    -46px 60px 90px rgba(0,0,0,.75);
 }
-@media (max-width:1100px){
-  .try-duel{position:relative;display:flex;justify-content:space-between;height:190px;margin:18px 12% 0;overflow:hidden;border-bottom:3px solid #26303C}
-  .try-duel img{position:static;width:min(38%,150px);align-self:flex-start}
+.iphone-body::before,.iphone-body::after{content:"";position:absolute;background:#3a3e43;border-radius:2px}
+.iphone-body::before{ /* боковая кнопка */ right:-3px;top:26%;width:3px;height:12%}
+.iphone-body::after{ /* громкость и кнопка действия */ left:-10px;top:17%;width:3px;height:4%;box-shadow:0 calc(var(--w)*.17) 0 #3a3e43,0 calc(var(--w)*.2) 0 #3a3e43,0 calc(var(--w)*.31) 0 #3a3e43,0 calc(var(--w)*.34) 0 #3a3e43}
+.iphone-screen{position:relative;height:100%;overflow:hidden;border-radius:calc(var(--w)*.145);background:#0A0E14}
+.iphone-screen img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .45s}
+.iphone-screen img.is-on{opacity:1}
+.iphone-island{position:absolute;left:50%;top:4.1%;width:29.5%;height:3.85%;transform:translateX(-50%);border-radius:99px;background:#000}
+.iphone-tap{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(255,255,255,.8);opacity:0;scale:1.7;transition:opacity .25s,scale .35s}
+.iphone-tap.is-on{opacity:1;scale:1}
+.duo{right:-90px;top:96px;width:560px}
+.duo-body{
+  position:relative;aspect-ratio:164.6/117.8;padding:12px;border-radius:34px;background:#0b0c0e;
+  transform:rotateY(-13deg) rotateX(3deg);
+  box-shadow:inset 0 0 0 1.5px #f4f2ec,inset 0 0 0 4px #b9b6ae,2px 1px 0 #cfccc4,4px 2px 0 #a19e97,40px 60px 90px rgba(0,0,0,.7);
 }
-
-
-/* ---- Скриншоты --------------------------------------------------------------- */
-.screens .who{gap:20px 56px;margin-bottom:44px}
-.who h3{font-size:20px}
-.screens .carousel{--shot-w:250px;--shot-radius:28px;gap:22px}
-.carousel figcaption{font-size:14px}
+.duo-body img{display:block;width:100%;height:100%;object-fit:cover;border-radius:23px}
+.duo-body::after{ /* едва заметная линия сгиба */
+  content:"";position:absolute;inset:12px 0;left:50%;width:44px;margin-left:-22px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.05) 40%,rgba(0,0,0,.28) 50%,rgba(255,255,255,.05) 60%,transparent);
+}
+@media (max-width:1100px){.duo{width:430px;right:-14px}.duo figcaption{padding-right:20px;text-align:right}}
+@media (max-width:900px){
+  .phone .wrap{grid-template-columns:minmax(0,1fr)}
+  .phone-text,.phone-stage{display:contents}
+  .phone h2{margin:0}
+  .iphone,.duo{justify-self:center}
+  .phone-steps,.phone-pause{order:1;justify-self:start}
+  .phone-stage figure{position:relative;inset:auto}
+  .iphone{--w:min(270px,68vw)}
+  .duo{order:2;width:min(100%,440px)}
+  .duo figcaption{padding:0;text-align:center}
+  .phone .note{order:3}
+  .iphone-body,.duo-body{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.iphone-screen img,.iphone-tap{transition:none}}
 
 
 /* ---- Полоса событий: лайм во всю ширину ---------------------------------------- */
@@ -186,13 +186,24 @@ html[data-theme="light"] .run.is-live .run-final{color:#0B1118;text-shadow:none}
 .events-text p{max-width:470px;margin:0;font-size:18px}
 .btn-dark{background:#0B1118;color:#fff}
 .btn-line{border:2px solid #0B1118;color:#0B1118;padding:11px 20px}
-.events-shots{display:flex;gap:20px;justify-content:center;height:480px}
-.events-shots img{width:min(46%,240px);height:auto;align-self:flex-start;border-radius:28px;border:6px solid #0B1118}
-.events-shots img:last-child{margin-top:70px}
+.events-duel{display:flex;justify-content:center;gap:7%;height:500px;overflow:hidden}
+.events-duel img{width:min(44%,240px);height:auto;align-self:flex-start}
+.events-duel img:last-child{margin-top:26px}
 @media (max-width:860px){
   .events-band .wrap{grid-template-columns:minmax(0,1fr);gap:0}
-  .events-shots{height:330px}
+  .events-duel{height:360px}
 }
+
+
+/* ---- Спортивный фон блока возможностей ------------------------------------------ */
+.sport{
+  --text:#F4F7FA;--muted:#A6B2BF;--line:#2B3644;--acc:var(--lime);
+  position:relative;color:var(--text);background:#080C12;
+}
+.sport canvas{position:absolute;left:0;right:0;top:clamp(90px,12vw,150px);width:100%;height:clamp(250px,34vw,440px)}
+.sport .wrap{position:relative}
+.sport h2{margin-bottom:clamp(250px,33vw,430px);max-width:640px}
+.sport .ledger{margin-top:0}
 
 
 /* ---- Список возможностей -------------------------------------------------------- */

@@ -6,6 +6,7 @@
 Папка начинается с «_», поэтому Jekyll её не публикует.
 """
 import os
+import json
 import re
 import unittest
 from pathlib import Path
@@ -105,27 +106,17 @@ class FilmRun(unittest.TestCase):
             self.assertTrue((SITE / path.lstrip("/")).exists(), path)
 
 
-class TryDemo(unittest.TestCase):
-    def test_demo_on_home_only(self):
-        for name, html in pages():
-            with self.subTest(page=name):
-                home = name in ("index.html", "ru/index.html")
-                self.assertEqual('id="try"' in html, home)
-                self.assertEqual("/assets/js/try.js" in html, home)
-                # three.js весит около 150 КБ: страница не должна грузить его сразу.
-                self.assertNotIn("three-", html)
-
-    def test_demo_is_labelled_and_texts_complete(self):
-        import json
-        texts = []
-        for name, tag in (("index.html", "Demo"), ("ru/index.html", "Демо")):
+class PhoneDemo(unittest.TestCase):
+    def test_every_frame_exists(self):
+        for name, lang in (("index.html", "en"), ("ru/index.html", "ru")):
             html = (SITE / name).read_text(encoding="utf-8")
-            self.assertIn(f'<span class="try-tag">{tag}</span>', html)
-            texts.append(json.loads(re.search(r'id="try-text">(.*?)</script>', html, re.S)[1]))
-        self.assertEqual(texts[0].keys(), texts[1].keys())
-        js = (REPO / "assets/js/try.js").read_text(encoding="utf-8")
-        lib = re.search(r"import\('(/assets/vendor/[^']+)'\)", js)[1]
-        self.assertTrue((SITE / lib.lstrip("/")).exists())
+            data = re.search(r'id="phone-data">(.*?)</script>', html, re.S).group(1)
+            scenes = json.loads(data)
+            self.assertEqual(html.count("data-step="), len(scenes))
+            for frame in (f for scene in scenes for f in scene):
+                with self.subTest(page=name, frame=frame["src"]):
+                    self.assertIn(lang, frame["src"])
+                    self.assertTrue((SITE / "shots" / (frame["src"] + ".webp")).exists())
 
 
 class HelpAndCompare(unittest.TestCase):

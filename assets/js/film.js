@@ -185,10 +185,11 @@ function climb(t) {
   return t < 0.46 ? mix(0, 0.4, t / 0.46) : t < 0.58 ? mix(0.4, 0.72, (t - 0.46) / 0.12) : mix(0.72, 1, (t - 0.58) / 0.42);
 }
 
-/* Весь город: та же сетка, уложенная на землю в перспективе фото. */
+/* Весь город: та же сетка, уложенная на землю в перспективе фото. Высокие дома
+   вырезаны в отдельную картинку и рисуются поверх, поэтому стоят на сотах. */
 const VIEW = {
-  light: { file: 'skyline-day.webp', horizon: 246, focus: 1150, shore: x => Math.max(310, 285 + (x - 800) * 0.2, 372 - x * 0.27), blend: 'multiply', fill: 0.55, veil: 0.06 },
-  dark: { file: 'skyline-dusk.webp', horizon: 236, focus: 1150, shore: x => Math.max(292, 405 - x * 0.3), blend: 'overlay', fill: 0.62, veil: 0.12 },
+  light: { file: 'skyline-day.webp', towers: 'towers-day.webp', horizon: 246, focus: 1150, shore: x => Math.max(310, 285 + (x - 800) * 0.2, 372 - x * 0.27), blend: 'multiply', fill: 0.55, veil: 0.06 },
+  dark: { file: 'skyline-dusk.webp', towers: 'towers-dusk.webp', horizon: 236, focus: 1150, shore: x => Math.max(292, 405 - x * 0.3), blend: 'overlay', fill: 0.62, veil: 0.12 },
 };
 function paintCity(g, view, t) {
   const size = 0.4, put = (x, z) => [W / 2 + view.focus * x / z, view.horizon + view.focus / z];
@@ -256,6 +257,7 @@ function start(section) {
       await Promise.all(batch);
     }
     load(VIEW[theme()].file);
+    load(VIEW[theme()].towers);
   }
 
   /* Кадр «заполняет» экран; точка снимка (cx, cy) встаёт в точку экрана (ax, ay),
@@ -305,11 +307,13 @@ function start(section) {
     }
     if (city > 0) {
       const view = VIEW[theme()], img = ready(view.file);
-      load(view.file);
+      load(view.file); load(view.towers);
       if (img) {
         const b = photo(img, 0.5, 0.5, 1.08 - 0.08 * span(p, CUT.city, 1), city);
         g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip();
         overlay(b, () => paintCity(g, view, span(p, CUT.city + 0.03, 0.985)));
+        const towers = ready(view.towers);
+        if (towers) { g.globalAlpha = city; g.drawImage(towers, b.x, b.y, b.dw, b.dh); g.globalAlpha = 1; }
         g.restore();
       }
       info = { km: route.length * METRES / 1000, cells: route.entered.size };

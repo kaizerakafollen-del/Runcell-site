@@ -5,37 +5,7 @@
 
 <main>
 
-{% include try.html %}
-
-<section class="section screens" id="screens" aria-labelledby="sh-h">
-  <div class="wrap">
-    <h2 id="sh-h">{% if L == "ru" %}Так это выглядит в телефоне{% else %}On your phone{% endif %}</h2>
-    {% if L == "ru" %}
-    <div class="who">
-      <div><h3>Для кого</h3><p>Для тех, кому скучно просто считать шаги. Для бегунов и велосипедистов, которым нужна цель на каждый выход. Для друзей, соседей и коллег, которые любят соревноваться.</p></div>
-      <div><h3>Зачем</h3><p>Чтобы двигаться каждый день и не бросать: отстоять свой район, выиграть городское событие, держать территорию вместе с кланом и прийти к цели по весу с калькулятором калорий.</p></div>
-    </div>
-    {% else %}
-    <div class="who">
-      <div><h3>Who it’s for</h3><p>People who find counting steps boring. Runners and cyclists who want a goal for every outing. Friends, neighbours and colleagues who like to compete.</p></div>
-      <div><h3>What it’s for</h3><p>To keep moving every day and not give up: defend your block, win a city event, hold a district with your clan, and reach your weight goal with the calorie calculator.</p></div>
-    </div>
-    {% endif %}
-    {%- capture slides -%}
-      {%- assign ids = "map,event-hub,event-live,walk,history,profile" | split: "," -%}
-      {%- for id in ids -%}{%- include shot-src.html id=id -%}{%- if shot_src != "" -%}
-        {%- assign c = site.data.shot_captions[id] -%}
-        <figure>{% include shot.html id=id %}<figcaption>{{ c[L] }}</figcaption></figure>
-      {%- endif -%}{%- endfor -%}
-    {%- endcapture -%}
-    {%- assign slides_s = slides | strip -%}
-    {% if slides_s != "" %}
-    <div class="slider">
-      <div class="carousel" tabindex="0" role="region" aria-label="{% if L == "ru" %}Скриншоты приложения{% else %}App screenshots{% endif %}">{{ slides }}</div>
-    </div>
-    {% endif %}
-  </div>
-</section>
+{% include phone.html %}
 
 <section class="section events-band" id="events" aria-labelledby="ev-h">
   <div class="wrap">
@@ -52,11 +22,15 @@
         <a class="btn btn-line" href="{{ lp }}/help#events">{% if L == "ru" %}Как устроены события{% else %}How events work{% endif %}</a>
       </div>
     </div>
-    <div class="events-shots">{% include shot.html id="event-hub" %}{% include shot.html id="event-live" %}</div>
+    <div class="events-duel" aria-hidden="true">
+      <img src="/assets/film/runner-you.webp" alt="" width="432" height="1371" loading="lazy" decoding="async">
+      <img src="/assets/film/runner-rival.webp" alt="" width="409" height="1378" loading="lazy" decoding="async">
+    </div>
   </div>
 </section>
 
-<section class="section" id="features" aria-labelledby="feat-h">
+<section class="section sport" id="features" aria-labelledby="feat-h">
+  <canvas aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 id="feat-h">{% if L == "ru" %}Что ещё есть в приложении{% else %}What else is in the app{% endif %}</h2>
     <ul class="ledger">
