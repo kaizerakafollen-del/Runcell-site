@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/assets/css/landing.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/runcell.css">
-{% if page.key == "merch" %}<link rel="stylesheet" href="/assets/css/merch.css">
+{% if page.key == "merch" and site.merch_open %}<link rel="stylesheet" href="/assets/css/merch.css">
 <script src="/assets/js/merch.js" defer></script>
 {% endif %}<script src="/assets/js/landing.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
@@ -58,7 +58,7 @@
       <a href="{{ lp }}/"{% if page.key == "home" %} aria-current="page"{% endif %}>{{ t.nav_home }}</a>
       <a href="{{ lp }}/events"{% if page.key == "events" %} aria-current="page"{% endif %}>{{ t.nav_events }}</a>
       <a href="{{ lp }}/news"{% if page.key == "news" %} aria-current="page"{% endif %}>{{ t.nav_news }}</a>
-      <a href="{{ lp }}/merch"{% if page.key == "merch" %} aria-current="page"{% endif %}>{{ t.nav_merch }}</a>
+      {% if site.merch_open %}<a href="{{ lp }}/merch"{% if page.key == "merch" %} aria-current="page"{% endif %}>{{ t.nav_merch }}</a>{% else %}<span class="nav-soon">{{ t.nav_merch }} <small>soon</small></span>{% endif %}
       <a href="{{ lp }}/help"{% if page.key == "help" %} aria-current="page"{% endif %}>{{ t.nav_help }}</a>
       <a href="{{ lp }}/partners"{% if page.key == "partners" %} aria-current="page"{% endif %}>{{ t.nav_partners }}</a>
     </div>
@@ -85,7 +85,7 @@
     <nav class="links" aria-label="Footer">
       <a href="{{ lp }}/help">{{ t.nav_help }}</a>
       <a href="{{ lp }}/partners">{{ t.nav_partners }}</a>
-      <a href="{{ lp }}/merch">{{ t.nav_merch }}</a>
+      {% if site.merch_open %}<a href="{{ lp }}/merch">{{ t.nav_merch }}</a>{% endif %}
       <a href="{{ site.app_store_url }}">{{ t.footer_app }}</a>
       <a href="{{ t.privacy_url }}">{{ t.privacy }}</a>
       <a href="{{ t.terms_url }}">{{ t.terms }}</a>

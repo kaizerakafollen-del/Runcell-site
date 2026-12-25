@@ -12,18 +12,22 @@ import unittest
 from pathlib import Path
 
 SITE = Path(os.environ.get("SITE_DIR", "_site"))
+# Тот же сайт с merch_open: true.
+OPEN = Path(os.environ.get("OPEN_DIR", "_site_open"))
 REPO = Path(__file__).resolve().parent.parent
 APP_ID = "6789668249"
 APP_URL = f"https://apps.apple.com/app/id{APP_ID}"
 LEGAL = {"privacy-policy.en.html", "privacy-policy.ru.html",
          "terms-of-service.en.html", "terms-of-service.ru.html"}
 
+NOINDEX = {"404.html", "merch.html", "ru/merch.html"}
 
-def pages():
-    for p in sorted(SITE.rglob("*.html")):
+
+def pages(root=SITE):
+    for p in sorted(root.rglob("*.html")):
         if p.name == "investors.html":  # отдельная страница со своим шаблоном
             continue
-        yield p.relative_to(SITE).as_posix(), p.read_text(encoding="utf-8")
+        yield p.relative_to(root).as_posix(), p.read_text(encoding="utf-8")
 
 
 class AppLinks(unittest.TestCase):
@@ -55,7 +59,34 @@ class AppLinks(unittest.TestCase):
         self.assertIn(APP_URL, js)
 
 
+class MerchClosed(unittest.TestCase):
+    """merch_open: false — раздел виден в меню, но недоступен."""
+
+    def test_menu_shows_soon_without_link(self):
+        for name, html in pages():
+            with self.subTest(page=name):
+                self.assertRegex(html, r'<span class="nav-soon">(Мерч|Merch) <small>soon</small></span>')
+                # Переключатель языка на самой /merch не в счёт.
+                self.assertNotRegex(html, r'href="(/ru)?/merch"(?! hreflang)')
+
+    def test_direct_page_has_no_products_or_form(self):
+        for path in ("merch.html", "ru/merch.html"):
+            with self.subTest(page=path):
+                html = (SITE / path).read_text(encoding="utf-8")
+                self.assertIn('content="noindex"', html)
+                self.assertNotRegex(html, r"<form|assets/merch/|merch\.js")
+        self.assertNotIn("/merch<", (SITE / "sitemap.xml").read_text(encoding="utf-8"))
+
+    def test_privacy_policy_without_requests(self):
+        for lang, word in (("ru", "заявк"), ("en", "merch request")):
+            html = (SITE / f"privacy-policy.{lang}.html").read_text(encoding="utf-8").lower()
+            self.assertNotIn(word, html)
+            opened = (OPEN / f"privacy-policy.{lang}.html").read_text(encoding="utf-8").lower()
+            self.assertIn(word, opened)
+
+
 class MerchPage(unittest.TestCase):
+    """merch_open: true — футболки и форма."""
     CASES = {
         "merch.html": ("en", "Runcell running tees"),
         "ru/merch.html": ("ru", "Беговые футболки Runcell"),
@@ -64,21 +95,21 @@ class MerchPage(unittest.TestCase):
     def test_products_with_photos(self):
         for path, (_, headline) in self.CASES.items():
             with self.subTest(page=path):
-                html = (SITE / path).read_text(encoding="utf-8")
+                html = (OPEN / path).read_text(encoding="utf-8")
                 self.assertIn(headline, html)
                 self.assertNotIn("COMING SOON", html)
                 self.assertEqual(html.count('<article class="tee"'), 2)
                 photos = set(re.findall(r'"(/assets/merch/tee-[^"]+)"', html))
                 self.assertEqual(len(photos), 6)
                 for photo in photos:
-                    self.assertTrue((SITE / photo.lstrip("/")).exists(), photo)
+                    self.assertTrue((OPEN / photo.lstrip("/")).exists(), photo)
                 # Корзины и оплаты нет.
                 self.assertNotRegex(html.lower(), r"cart|checkout|корзин")
 
     def test_request_form(self):
         for path, (lang, _) in self.CASES.items():
             with self.subTest(page=path):
-                html = (SITE / path).read_text(encoding="utf-8")
+                html = (OPEN / path).read_text(encoding="utf-8")
                 form = re.search(r'<form class="request-form".*?</form>', html, re.S).group(0)
                 # Без JS форма открывает письмо на поддержку.
                 self.assertIn('action="mailto:', form)
@@ -93,13 +124,13 @@ class MerchPage(unittest.TestCase):
                     self.assertIn(f'id="{label}"', form)
 
     def test_menu_and_footer_link_to_merch(self):
-        for name, html in pages():
+        for name, html in pages(OPEN):
             with self.subTest(page=name):
                 prefix = "/ru" if name.startswith("ru/") or name.endswith(".ru.html") else ""
                 self.assertGreaterEqual(html.count(f'href="{prefix}/merch"'), 2)
 
     def test_menu_highlights_merch(self):
-        html = (SITE / "merch.html").read_text(encoding="utf-8")
+        html = (OPEN / "merch.html").read_text(encoding="utf-8")
         self.assertIn('href="/merch" aria-current="page"', html)
 
 
@@ -124,7 +155,7 @@ class Seo(unittest.TestCase):
                 self.assertNotIn(description, descriptions)
                 titles.add(title)
                 descriptions.add(description)
-                if name == "404.html":
+                if name in NOINDEX:
                     self.assertIn('<meta name="robots" content="noindex">', html)
                     self.assertNotIn('rel="canonical"', html)
                     continue
@@ -149,14 +180,14 @@ class Seo(unittest.TestCase):
                     types.setdefault(name, []).extend(x["@type"] for x in data.get("@graph", [data]))
         self.assertIn("MobileApplication", types["index.html"])
         self.assertIn("FAQPage", types["ru/help.html"])
-        self.assertIn("BreadcrumbList", types["merch.html"])
+        self.assertIn("BreadcrumbList", types["events.html"])
 
     def test_sitemap_lists_every_indexed_page(self):
         import xml.etree.ElementTree as ET
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         root = ET.fromstring((SITE / "sitemap.xml").read_text(encoding="utf-8"))
         listed = [u.find(f"{ns}loc").text for u in root]
-        expected = {self.url(name) for name, _ in pages() if name != "404.html"}
+        expected = {self.url(name) for name, _ in pages() if name not in NOINDEX}
         self.assertEqual(len(listed), len(set(listed)))
         self.assertEqual(set(listed), expected)
         self.assertIn(f"Sitemap: {self.BASE}/sitemap.xml", (SITE / "robots.txt").read_text())

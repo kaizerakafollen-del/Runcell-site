@@ -107,15 +107,7 @@ This is Apple's requirement and we comply with it.
   parties and do not use it to train AI models. Activities from Garmin are
   marked with Garmin attribution in the app
 
-### 2.6 Merch requests on the website
-
-If you send a T-shirt request on runcell.online, we receive what you enter in
-the form: item, size, quantity, name, contact (email or Telegram) and comment.
-We use this only to answer the request and arrange the order. It is not stored
-in the app database and is not linked to your game account: the request
-arrives as an email in our support inbox.
-
-### 2.7 What we do NOT collect
+### 2.6 What we do NOT collect
 
 - Contacts, calendar, microphone
 - The contents of your photo library — only the images you pick yourself
@@ -124,6 +116,14 @@ arrives as an email in our support inbox.
 - Financial information — there are no real payments in the app, only
   in-game coins
 
+{% if site.merch_open %}### 2.7 Merch requests on the website
+
+If you send a T-shirt request on runcell.online, we receive what you enter in
+the form: item, size, quantity, name, contact (email or Telegram) and comment.
+We use this only to answer the request and arrange the order. It is not stored
+in the app database and is not linked to your game account: the request
+arrives as an email in our support inbox.
+{% endif %}
 ## 3. Why we need this data
 
 - **App functionality**: authentication, activity recording, coin and XP
@@ -144,11 +144,11 @@ parties.
   token and to revoke access when you delete your account
 - **Railway.app** — our cloud hosting (US / EU regions). PostgreSQL
   database and server logs
-- **Resend** — transactional email delivery: password reset codes and
-  merch requests from the website. Only the address and the message body are
+- **Resend** — transactional email delivery: password reset codes{% if site.merch_open %} and
+  merch requests from the website{% endif %}. Only the address and the message body are
   sent
-- **Google (Gmail)** — hosts our support inbox, which receives your emails and
-  merch requests
+- **Google (Gmail)** — hosts our support inbox, which receives your emails{% if site.merch_open %} and
+  merch requests{% endif %}
 - **Sentry** — crash and error reports from the app and the server. Your
   user identifier and nickname are sent; email, password and coordinates
   are not
@@ -172,9 +172,9 @@ advertisers.
 - **Account** — until you delete it (see 7.3)
 - **Refresh tokens** — 30 days, automatically deleted 7 days after expiry
 - **Server request logs** — up to 90 days
-- **Merch requests** — up to 12 months after the last message about the
+{% if site.merch_open %}- **Merch requests** — up to 12 months after the last message about the
   request. We delete them earlier if you ask
-- **Deleted accounts** — wiped immediately (database cascade), including
+{% endif %}- **Deleted accounts** — wiped immediately (database cascade), including
   activities, posts, messages, photos and transactions
 
 ## 7. Your rights

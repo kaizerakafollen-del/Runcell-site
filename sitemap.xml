@@ -7,6 +7,7 @@ layout: null
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {%- for p in site.pages -%}
 {%- if p.noindex -%}{%- continue -%}{%- endif -%}
+{%- if p.key == "merch" and site.merch_open != true -%}{%- continue -%}{%- endif -%}
 {%- if p.route -%}
 {%- assign en = p.route -%}{%- assign ru = p.route | prepend: "/ru" -%}
 {%- elsif p.legal_en -%}

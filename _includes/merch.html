@@ -1,11 +1,21 @@
 {%- comment -%}
   Страница /merch. Товары, размеры и тексты о них — в _data/merch.yml,
   стили — assets/css/merch.css, переключение видов и отправка — merch.js.
+  Пока в _config.yml merch_open: false, вместо всего этого — «скоро».
   Без JS видны фото спереди, а форма откроет письмо в почтовой программе.
 {%- endcomment -%}
 {%- assign L = page.lang -%}
 {%- assign m = site.data.merch -%}
 {%- assign t = site.data.t[L] -%}
+{%- if site.merch_open != true -%}
+<main class="page">
+  <div class="wrap">
+    <h1>{% if L == "ru" %}Мерч скоро появится{% else %}Merch is coming soon{% endif %}</h1>
+    <p class="lede">{% if L == "ru" %}Готовим первые футболки Runcell. О запуске расскажем в наших каналах.{% else %}We’re getting the first Runcell tees ready. We’ll announce the launch in our channels.{% endif %}</p>
+    {% include community.html %}
+  </div>
+</main>
+{%- else -%}
 <main class="page merch">
   <div class="wrap">
     <h1>{% if L == "ru" %}Беговые футболки Runcell{% else %}Runcell running tees{% endif %}</h1>
@@ -101,3 +111,4 @@
     </section>
   </div>
 </main>
+{%- endif -%}
