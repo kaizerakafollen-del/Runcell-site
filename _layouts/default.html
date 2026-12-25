@@ -7,7 +7,9 @@
     key    — home | news | events | merch | help | partners (подсветка меню);
     route  — адрес страницы без языкового префикса: /, /news, /events…;
     title, description — заголовок и описание для поиска и превью;
-    home   — true только у главной: фон с сотами и кнопка «Наверх»;
+    home   — true только у главной: 3D-город, демо и кнопка «Наверх»;
+    image, image_alt — своя картинка превью 1200×630 вместо общей;
+    noindex — true у служебных страниц (404): не для поиска;
     legal_en, legal_ru — только у юридических: их адреса на двух языках
              (/privacy-policy.en и .ru), вместо route и префикса /ru.
 {%- endcomment -%}
@@ -21,22 +23,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title }}</title>
-<meta name="description" content="{{ page.description }}">
-<meta property="og:title" content="{{ page.title }}">
-<meta property="og:description" content="{{ page.description }}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://runcell.online{{ here }}">
-<meta property="og:site_name" content="Runcell">
-<meta property="og:image" content="https://runcell.online/icons/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://runcell.online/icons/og-image.jpg">
-<link rel="canonical" href="https://runcell.online{{ here }}">
-<link rel="alternate" hreflang="en" href="https://runcell.online{{ en_url }}">
-<link rel="alternate" hreflang="ru" href="https://runcell.online{{ ru_url }}">
-<meta name="theme-color" content="#0B0D0F">
+{% include seo.html here=here en_url=en_url ru_url=ru_url %}
+<meta name="theme-color" content="#080C12">
 <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
 <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -45,11 +33,17 @@
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/landing.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/landing.js" defer></script>
+<link rel="stylesheet" href="/assets/css/runcell.css">
+{% if page.key == "merch" and site.merch_open %}<link rel="stylesheet" href="/assets/css/merch.css">
+<script src="/assets/js/merch.js" defer></script>
+{% endif %}<script src="/assets/js/landing.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
+{% if page.home %}<script type="module" src="/assets/js/film.js"></script>
+<script src="/assets/js/phone.js" defer></script>
+<script src="/assets/js/duel.js" defer></script>
+<script type="module" src="/assets/js/watches.js"></script>{% endif %}
 </head>
 <body>
-{% if page.home %}<div class="hexlayer" aria-hidden="true"></div>{% endif %}
 
 <nav class="nav" aria-label="{{ t.nav_label }}">
   <div class="wrap nav-in">
@@ -64,7 +58,7 @@
       <a href="{{ lp }}/"{% if page.key == "home" %} aria-current="page"{% endif %}>{{ t.nav_home }}</a>
       <a href="{{ lp }}/events"{% if page.key == "events" %} aria-current="page"{% endif %}>{{ t.nav_events }}</a>
       <a href="{{ lp }}/news"{% if page.key == "news" %} aria-current="page"{% endif %}>{{ t.nav_news }}</a>
-      <a href="{{ lp }}/merch"{% if page.key == "merch" %} aria-current="page"{% endif %}>{{ t.nav_merch }}</a>
+      {% if site.merch_open %}<a href="{{ lp }}/merch"{% if page.key == "merch" %} aria-current="page"{% endif %}>{{ t.nav_merch }}</a>{% else %}<span class="nav-soon">{{ t.nav_merch }} <small>soon</small></span>{% endif %}
       <a href="{{ lp }}/help"{% if page.key == "help" %} aria-current="page"{% endif %}>{{ t.nav_help }}</a>
       <a href="{{ lp }}/partners"{% if page.key == "partners" %} aria-current="page"{% endif %}>{{ t.nav_partners }}</a>
     </div>
@@ -91,7 +85,7 @@
     <nav class="links" aria-label="Footer">
       <a href="{{ lp }}/help">{{ t.nav_help }}</a>
       <a href="{{ lp }}/partners">{{ t.nav_partners }}</a>
-      <a href="{{ lp }}/merch">{{ t.nav_merch }}</a>
+      {% if site.merch_open %}<a href="{{ lp }}/merch">{{ t.nav_merch }}</a>{% endif %}
       <a href="{{ site.app_store_url }}">{{ t.footer_app }}</a>
       <a href="{{ t.privacy_url }}">{{ t.privacy }}</a>
       <a href="{{ t.terms_url }}">{{ t.terms }}</a>

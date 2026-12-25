@@ -20,7 +20,7 @@
       var light = root.getAttribute('data-theme') === 'light';
       btn.setAttribute('aria-label', light ? btn.dataset.labelDark : btn.dataset.labelLight);
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', light ? '#F6F7F5' : '#0B0D0F');
+      if (meta) meta.setAttribute('content', light ? '#EEF2F2' : '#080C12');
     }
     btn.addEventListener('click', function () {
       var light = root.getAttribute('data-theme') !== 'light';

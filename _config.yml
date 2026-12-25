@@ -18,3 +18,16 @@ community:
   tiktok: "https://www.tiktok.com/@runcell_official"
   instagram: "https://www.instagram.com/runcell_official/"
   youtube: "https://www.youtube.com/@runcell_official"
+
+# Мерч закрыт до запуска. Пока false: в меню неактивный пункт с пометкой
+# soon, на /merch — «скоро», без футболок и формы, страницы нет в карте сайта,
+# в политике конфиденциальности нет раздела о заявках. true открывает всё это.
+# Перед открытием нужен выложенный сервер с POST /merch/requests.
+merch_open: false
+
+# Сервер Runcell, который принимает заявки на мерч и пересылает их на почту
+# поддержки (ручка POST /merch/requests в репозитории runcell). Для русской
+# страницы первым идёт адрес RU-прокси, как и в приложении.
+merch_api:
+  en: "https://runapp-production-3afe.up.railway.app"
+  ru: "https://ru.runfastapp.space https://runapp-production-3afe.up.railway.app"

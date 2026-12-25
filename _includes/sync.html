@@ -1,20 +1,37 @@
-{%- comment -%} Блок «Синхронизация»: данные в _data/sync.yml. {%- endcomment -%}
-<section class="section" id="sync" aria-labelledby="sync-h">
-  <div class="wrap">
-    <h2 id="sync-h">{% if L == "ru" %}Синхронизация с часами и приложениями{% else %}Works with your watch and apps{% endif %}</h2>
-    <p class="sub">{% if L == "ru" %}Бегайте с тем, что уже на руке: тренировки сами попадают в Runcell и закрашивают соты на карте.{% else %}Run with what’s already on your wrist: workouts reach Runcell on their own and paint the cells on the map.{% endif %}</p>
-    <ul class="sync-grid">
-      {%- for s in site.data.sync %}
-      <li class="sync-item{% if s.status == 'soon' %} is-soon{% endif %}">
-        <div class="sync-head">
-          {%- if s.badge %}<img class="sync-badge" src="{{ s.badge }}" alt="{{ s.badge_alt }}" loading="lazy">
-          {%- else %}<span class="sync-mark">{{ s.name }}</span>{% endif -%}
-        </div>
-        <span class="sync-status">{% if s.status == "live" %}{% if L == "ru" %}Работает{% else %}Available{% endif %}{% else %}{% if L == "ru" %}Скоро{% else %}Coming soon{% endif %}{% endif %}</span>
-        {%- if s[L] %}<span class="sync-desc">{{ s[L] }}</span>{% endif %}
-      </li>
-      {%- endfor %}
-    </ul>
-    <p class="note sync-tm">{% if L == "ru" %}Apple, Apple Watch и Apple Health — товарные знаки Apple Inc. Garmin, COROS, Suunto и Polar — товарные знаки их владельцев. Runcell не связан с этими компаниями и не одобрен ими.{% else %}Apple, Apple Watch and Apple Health are trademarks of Apple Inc. Garmin, COROS, Suunto and Polar are trademarks of their respective owners. Runcell is not affiliated with or endorsed by these companies.{% endif %}</p>
+{%- comment -%}
+  Блок «Синхронизация»: данные в _data/sync.yml, 3D-часы в assets/js/watches.js.
+  Без JS, без WebGL и при уменьшении движения остаётся сетка карточек.
+{%- endcomment -%}
+{%- assign watches = site.data.sync | where_exp: "s", "s.model" -%}
+<section class="section sync" id="sync" aria-labelledby="sync-h">
+  <div class="sync-track"><div class="sync-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sync-intro">
+        <h2 id="sync-h">{% if L == "ru" %}Синхронизация с часами и приложениями{% else %}Works with your watch and apps{% endif %}</h2>
+        <p class="sub">{% if L == "ru" %}Бегай с тем, что уже на руке: тренировки сами попадают в Runcell и закрашивают соты на карте.{% else %}Run with what’s already on your wrist: workouts reach Runcell on their own and paint the cells on the map.{% endif %}</p>
+      </div>
+      <div class="sync-slot"></div>
+      <ul class="sync-grid">
+        {%- for s in watches %}
+        {% include sync-item.html s=s %}
+        {%- endfor %}
+      </ul>
+      <div class="sync-nav" hidden>
+        {%- for s in watches %}<button type="button" class="sync-dot" aria-label="{{ s.name }}"></button>{% endfor -%}
+        <button type="button" class="sync-pause round-pause" data-pause="{% if L == "ru" %}Остановить движение{% else %}Pause motion{% endif %}" data-play="{% if L == "ru" %}Продолжить движение{% else %}Resume motion{% endif %}">{% include pause-icon.html %}</button>
+      </div>
+    </div>
+  </div></div>
+  <div class="wrap sync-foot">
+    {%- for s in site.data.sync %}{% if s.heart %}
+    <div class="sync-health">
+      <span class="sync-heart" aria-hidden="true"><svg viewBox="0 0 100 92"><defs><path id="heart" d="M50 90C20 68 2 50 2 28 2 12 14 2 27 2c10 0 18 5 23 14C55 7 63 2 73 2c13 0 25 10 25 26 0 22-18 40-48 62z"/></defs><use class="wave" href="#heart"/><use class="wave" href="#heart"/><use class="wave" href="#heart"/><use class="beat" href="#heart"/></svg></span>
+      <h3>{{ s.name }}</h3>
+      <p>{{ s[L] }}</p>
+    </div>
+    {%- endif %}{% endfor %}
+    <p class="note sync-tm">{% if L == "ru" %}3D-модели часов условные. Apple, Apple Watch и Apple Health — товарные знаки Apple Inc. Garmin, COROS, Suunto, Polar, Samsung и Galaxy Watch — товарные знаки их владельцев. Runcell не связан с этими компаниями и не одобрен ими.{% else %}3D watch models are illustrative. Apple, Apple Watch and Apple Health are trademarks of Apple Inc. Garmin, COROS, Suunto, Polar, Samsung and Galaxy Watch are trademarks of their respective owners. Runcell is not affiliated with or endorsed by these companies.{% endif %}</p>
   </div>
+  <script type="application/json" id="sync-data">{"models":{{ watches | map: "model" | jsonify }},"words":{% if L == "ru" %}{"km":"КМ","pace":"МИН/КМ","kcal":"ККАЛ","run":"Бег"}{% else %}{"km":"KM","pace":"MIN/KM","kcal":"KCAL","run":"Run"}{% endif %}}</script>
 </section>

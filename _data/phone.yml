@@ -1,0 +1,32 @@
+# Живое демо в iPhone (_includes/phone.html, assets/js/phone.js).
+# frames: файл из shots/ (@ заменяется на язык страницы), время показа в мс и,
+# по желанию, tap — куда «нажимает» палец, в процентах экрана.
+# Карта, события, прогулка и история — снимки приложения. Экраны клана и ленты
+# (clans, clan, feed) собраны по коду приложения с демо-данными: заменить снимками.
+- title: { en: Run and capture, ru: Беги и захватывай }
+  text: { en: Press start and go. Every cell you pass takes your colour., ru: "Нажми пуск и беги. Каждая сота на пути становится твоего цвета." }
+  frames:
+    - { src: app/@-run-0, ms: 1900, tap: [85.5, 85.4] }
+    - { src: app/@-run-1, ms: 1700 }
+    - { src: app/@-run-2, ms: 1700 }
+    - { src: app/@-run-3, ms: 2400 }
+- title: { en: Join an event, ru: Участвуй в событиях }
+  text: { en: "Capture weeks and relic hunts: a live table, prizes and your place.", ru: "Недели захвата и охота за реликвиями: таблица, призы и твоё место." }
+  frames:
+    - { src: app/@-event-0, ms: 1900, tap: [50, 23] }
+    - { src: app/@-event-1, ms: 4600 }
+- title: { en: Gather a clan, ru: Собери клан }
+  text: { en: Hold a district together under one emblem., ru: Держите район вместе под одной эмблемой. }
+  frames:
+    - { src: app/@-clans, ms: 2100, tap: [50, 23.5] }
+    - { src: app/@-clan, ms: 3000 }
+- title: { en: Post your run, ru: Делись пробежкой }
+  text: { en: "Posts, photos and likes from your clan, with the run attached.", ru: "Посты, фото и лайки клана, а к посту прикреплена пробежка." }
+  frames:
+    - { src: app/@-feed-0, ms: 2100, tap: [11.4, 68.2] }
+    - { src: app/@-feed-1, ms: 2800 }
+- title: { en: Look back at it, ru: Смотри итоги }
+  text: { en: "Route, pace, calories and cells for every outing.", ru: "Маршрут, темп, калории и соты каждой тренировки." }
+  frames:
+    - { src: "@/walk", ms: 2800 }
+    - { src: "@/history", ms: 2800 }

@@ -1,0 +1,84 @@
+/* =========================================================================
+   merch.css — страница /merch: футболки и форма заявки.
+   Подключается только на ней, после runcell.css.
+   ========================================================================= */
+
+.merch h1{max-width:14ch;font-size:clamp(36px,6vw,72px);line-height:1.02}
+.merch .lede{max-width:560px;margin:18px 0 clamp(32px,5vw,56px)}
+
+/* ---- Футболки ------------------------------------------------------------ */
+.tees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px}
+.tee-stage{border-radius:28px;overflow:hidden;background:#E9E9E9}
+.tee-stage img{display:block;width:100%;height:auto}
+.tee-views{display:flex;gap:4px;margin:14px 0 0}
+.tee-views[hidden]{display:none}
+.tee-views button{
+  min-height:44px;padding:0 16px;border:0;border-radius:12px;
+  background:none;color:var(--muted);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;
+}
+.tee-views button:hover{color:var(--text)}
+.tee-views button[aria-pressed="true"]{background:var(--card);color:var(--text)}
+.tee h2{margin:20px 0 8px;font-size:clamp(24px,3vw,36px);line-height:1.1}
+.tee-price{margin:0 0 8px;font-weight:700;font-size:20px}
+.tee-text{max-width:46ch;margin:0 0 22px;color:var(--muted)}
+.merch-note{margin:36px 0 0;color:var(--muted);font-size:14px}
+
+/* ---- Заявка --------------------------------------------------------------- */
+.request{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 64px;
+  margin-top:clamp(56px,8vw,104px);scroll-margin-top:84px;
+}
+.request h2{font-size:clamp(28px,4vw,46px);line-height:1.1;margin-bottom:18px}
+.request-intro p{max-width:42ch;color:var(--muted)}
+.request-intro a,.consent a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.request-form{
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;
+  padding:clamp(22px,3.4vw,40px);border-radius:28px;background:var(--card);
+}
+.request-form fieldset,.rq-field--qty,.rq-field--wide,.consent,.request-form [type="submit"],.request-status{grid-column:1/-1}
+.request-form fieldset{min-width:0;margin:0;padding:0;border:0}
+.request-form legend,.rq-field label{display:block;margin:0 0 8px;padding:0;font-weight:600;font-size:15px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{position:relative;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{
+  display:flex;align-items:center;justify-content:center;gap:10px;min-width:56px;min-height:48px;padding:0 18px;
+  border:1px solid var(--line);border-radius:14px;font-weight:600;
+}
+.pick:hover span{border-color:var(--muted)}
+.pick input:checked + span{border-color:var(--lime);background:var(--lime);color:#0B1118}
+.pick input:focus-visible + span,.request-form input:focus-visible,.request-form textarea:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.swatch{width:20px;height:20px;border-radius:50%;border:1px solid #8A949E}
+.swatch--tee-black{background:#25272A}
+.swatch--tee-white{background:#fff}
+.rq-field input,.rq-field textarea{
+  display:block;width:100%;min-height:48px;padding:11px 14px;
+  border:1px solid var(--field-line);border-radius:14px;background:var(--bg);color:var(--text);
+  font-family:inherit;font-size:16px;line-height:1.5;
+}
+.request-form{--field-line:#5D6A79}
+html[data-theme="light"] .request-form{--field-line:#7C8890}
+.rq-field textarea{resize:vertical}
+.rq-field--qty input{width:112px}
+.consent{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:14px;line-height:1.5}
+.consent input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--route)}
+.request-form .btn{justify-self:start;border:0;font-family:inherit;cursor:pointer;min-height:48px}
+.request-form .btn-ghost{border:1px solid var(--field-line);background:none;color:var(--text)}
+.request-form .btn:disabled{opacity:.6;cursor:default}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.request-status:empty{display:none}
+.request-status:focus{outline:none}
+.request-status p{margin:0 0 14px;font-weight:600}
+.request-status.is-fail p{color:#FF9A73}
+html[data-theme="light"] .request-status.is-fail p{color:#A83A0C}
+.request-form.is-sent > :not(.request-status){display:none}
+.request-form.is-sent .request-status p{font:400 clamp(22px,2.6vw,30px)/1.25 var(--display);margin-bottom:22px}
+
+@media (max-width:960px){
+  .request{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .tees{gap:48px;grid-template-columns:minmax(0,1fr)}
+  .pick span{min-width:48px;padding:0 13px}
+  .request-form{grid-template-columns:minmax(0,1fr);padding:22px 18px}
+}

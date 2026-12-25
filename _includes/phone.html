@@ -1,0 +1,38 @@
+{%- comment -%}
+  Живое демо приложения в iPhone. Сцены — _data/phone.yml, переключает
+  assets/js/phone.js. Без JS видны список и первый экран.
+{%- endcomment -%}
+{%- assign L = page.lang -%}
+<section class="section phone" id="app" aria-labelledby="phone-h">
+  <div class="wrap">
+    <div class="phone-text">
+      <h2 id="phone-h">{% if L == "ru" %}Весь город в&nbsp;телефоне{% else %}The whole city in your phone{% endif %}</h2>
+      <ol class="phone-steps">
+        {% for s in site.data.phone %}
+        <li{% if forloop.first %} class="is-on"{% endif %}>
+          <button type="button" data-step="{{ forloop.index0 }}"{% if forloop.first %} aria-current="true"{% endif %}><strong>{{ s.title[L] }}</strong><span>{{ s.text[L] }}</span></button>
+        </li>
+        {% endfor %}
+      </ol>
+      <button class="phone-pause" type="button" data-pause="{% if L == "ru" %}Остановить показ{% else %}Pause the demo{% endif %}" data-play="{% if L == "ru" %}Продолжить показ{% else %}Resume the demo{% endif %}" hidden></button>
+    </div>
+    <div class="phone-stage">
+      <figure class="duo">
+        <div class="duo-body"><img src="/shots/app/{{ L }}-duo.webp" width="1200" height="845" loading="lazy" decoding="async" alt="{% if L == "ru" %}Карта Runcell на раскрытом iPhone Duo{% else %}The Runcell map on an open iPhone Duo{% endif %}"></div>
+        <figcaption>iPhone Duo</figcaption>
+      </figure>
+      <figure class="iphone">
+        <div class="iphone-body">
+          <div class="iphone-screen">
+            <img class="is-on" src="/shots/app/{{ L }}-run-0.webp" width="760" height="1651" loading="lazy" decoding="async" alt="{% if L == "ru" %}Runcell на iPhone: карта с сотами{% else %}Runcell on iPhone: the map with cells{% endif %}">
+            <i class="iphone-tap" aria-hidden="true"></i>
+          </div>
+          <i class="iphone-island" aria-hidden="true"></i>
+        </div>
+        <figcaption>iPhone 18 Pro Max</figcaption>
+      </figure>
+    </div>
+    <p class="note">{% if L == "ru" %}Имена, кланы и события на экранах показаны для примера. iPhone и Apple Watch — товарные знаки Apple Inc.{% else %}Names, clans and events on the screens are examples. iPhone and Apple Watch are trademarks of Apple Inc.{% endif %}</p>
+  </div>
+  <script type="application/json" id="phone-data">[{% for s in site.data.phone %}{{ s.frames | jsonify | replace: "@", L }}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</section>

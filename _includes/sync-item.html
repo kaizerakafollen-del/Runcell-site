@@ -1,0 +1,9 @@
+{%- assign s = include.s -%}
+<li class="sync-item{% if s.status == 'soon' %} is-soon{% endif %}">
+          <div class="sync-head">
+            {%- if s.badge %}<img class="sync-badge" src="{{ s.badge }}" alt="{{ s.badge_alt }}" loading="lazy">
+            {%- else %}<span class="sync-mark">{{ s.name }}</span>{% endif -%}
+          </div>
+          <span class="sync-status">{% if s.status == "live" %}{% if L == "ru" %}Работает{% else %}Available{% endif %}{% else %}{% if L == "ru" %}Скоро{% else %}Coming soon{% endif %}{% endif %}</span>
+          {%- if s[L] %}<span class="sync-desc">{{ s[L] }}</span>{% endif %}
+        </li>

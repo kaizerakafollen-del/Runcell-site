@@ -1,0 +1,47 @@
+{%- comment -%}
+  Первый экран: фильм о пробежке, который ведёт прокрутка (assets/js/film.js).
+  Тексты глав — _data/run.yml. Без JS остаются кадр улицы и главы списком.
+{%- endcomment -%}
+{%- assign rp = site.data.run.panel[page.lang] -%}
+<section class="run" id="run" aria-labelledby="run-h">
+  <script>
+    // До отрисовки: блок сразу получает высоту фильма, и страница не прыгает.
+    document.currentScript.parentNode.classList.add('is-live');
+  </script>
+  <div class="run-stage">
+    <video src="/assets/film/street.mp4" poster="/assets/film/street.webp" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <canvas aria-hidden="true"></canvas>
+    <header class="run-chapter run-title is-on" data-from="0" data-to="0.075">
+      {% if page.lang == "ru" %}
+      <h1 id="run-h">Твой город — игровое поле</h1>
+      <p>Бегай, гуляй, катайся и захватывай улицы, по которым прошёл.</p>
+      {% else %}
+      <h1 id="run-h">Your city is a board</h1>
+      <p>Run, walk or ride, and capture the streets you pass.</p>
+      {% endif %}
+    </header>
+    {% for c in site.data.run.chapters %}
+    <article class="run-chapter{% if forloop.first %} is-right{% endif %}" data-from="{{ c.from }}" data-to="{{ c.to }}">
+      <h2>{{ c.title[page.lang] }}</h2>
+      <p>{{ c.text[page.lang] }}</p>
+    </article>
+    {% endfor %}
+    <div class="run-chapter run-final" data-from="0.93" data-to="2">
+      <h2>{{ site.data.run.final.title[page.lang] }}</h2>
+      <p>{{ site.data.run.final.text[page.lang] }}</p>
+    </div>
+    <div class="run-panel">
+      <div class="run-start"><strong>{{ rp.start }}</strong><span>{{ rp.hint }}</span></div>
+      <dl class="run-stats">
+        <div><dt>{{ rp.km }}</dt><dd data-km>0</dd></div>
+        <div><dt>{{ rp.cells }}</dt><dd data-cells>0</dd></div>
+      </dl>
+      <button class="run-play" type="button" aria-label="{{ rp.play }}">
+        <svg class="i-play" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+      <a class="run-badge" href="{{ site.app_store_url }}"><img class="badge" src="/badges/app-store-badge-white.svg" alt="{{ site.data.t[page.lang].badge_alt }}" width="144" height="48"></a>
+    </div>
+    <p class="run-note">{{ rp.note }}</p>
+  </div>
+</section>
