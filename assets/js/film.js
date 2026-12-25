@@ -3,17 +3,24 @@
 
    Прокрутка страницы ведёт фильм:
      1) улица: зацикленное видео с бегуном;
-     2) взлёт: кадры assets/film/up/*.webp, по одному на шаг прокрутки;
+     2) взлёт: при прокрутке — кадры assets/film/up/*.webp, по кнопке ▶ — тот
+        же взлёт видео up.mp4: кадров в нём вдвое больше, и раскодирует их
+        видеочип, а не страница;
      3) кварталы сверху: на фото рисуются соты, маршрут и захват;
      4) весь город: днём или вечером, по теме сайта.
    Всё, кроме видео, — чистая функция прокрутки, поэтому назад фильм
    отматывается. Кадры рисуются, только пока страницу двигают.
+
+   Соты, которые больше не меняются, лежат в готовом слое вместе с фото, и
+   каждый кадр заново рисуются только те, что захватываются прямо сейчас.
 
    Разметка — _includes/run.html, тексты — _data/run.yml.
    ========================================================================= */
 
 const FILM = '/assets/film/';
 const FRAMES = 61;
+const CLIMB_FILE = 'up.mp4', CLIMB_TIME = 120 / 24;   // кадр n из up/ — это секунда n/12 видео
+const CLIMB_SPEED = 1.25;                 // по кнопке ▶ взлёт идёт быстрее остального фильма
 const W = 1344, H = 756;                  // размер фотографий; соты считаются в этих точках
 
 // Границы сцен в долях прокрутки.
@@ -24,6 +31,7 @@ const METRES = 300 / (R * Math.sqrt(3));  // между центрами сот 
 const OFFSET = [28, -30];
 // Маршрут по перекрёсткам фотографии: петля, которая возвращается к старту.
 const ROUTE = [[397, 697], [397, 379], [670, 379], [670, 218], [942, 218], [942, 542], [670, 542], [670, 697], [397, 697]];
+const PLAY_TIME = 26000;                  // весь фильм по кнопке ▶, мс
 const RUNNER_X = 0.69;                    // где бегун в кадре видео
 
 const COLORS = { mine: '#CCFF40', rival: '#FF6B35', clan: '#12C7B5', route: '#1E90FF', relic: '#FFC531' };
@@ -115,36 +123,81 @@ function paintCell(g, x, y, color, t, flash) {
   g.globalAlpha = 1;
 }
 
-function paintBlocks(g, route, cells, p, thin) {
-  const u = span(p, CUT.run, CUT.runEnd), grid = span(p, CUT.grid, CUT.run);
-  let mine = 0;
+/* Слой размером с фото: в нём копится то, что уже не меняется. */
+function makeLayer(scale) {
+  const canvas = document.createElement('canvas');
+  canvas.width = W * scale; canvas.height = H * scale;
+  const g = canvas.getContext('2d');
+  g.scale(scale, scale);
+  return { canvas, g, state: null };
+}
 
-  // Сетка проявляется волной от старта.
+/* Соты к моменту u: готовые и те, что меняются в этом кадре. */
+function cellsAt(route, cells, u) {
+  const still = [], moving = [];
+  let mine = 0;
+  cells.all.forEach(k => {
+    const at = route.entered.get(k);
+    if (at !== undefined && u >= at) {
+      mine++;
+      const t = clamp((u - at) / 0.03);
+      if (cells.rival.has(k) && t < 1) still.push([k, COLORS.rival]);
+      if (t < 1) moving.push([k, COLORS.mine, t, Math.sin(t * Math.PI)]); else still.push([k, COLORS.mine]);
+    } else if (cells.home.has(k)) still.push([k, COLORS.mine]);
+    else if (cells.rival.has(k)) still.push([k, COLORS.rival]);
+    else {
+      const n = cells.clan.indexOf(k), t = n < 0 ? 0 : clamp((u - 0.5 - n * 0.02) / 0.04);
+      if (t === 1) still.push([k, COLORS.clan]); else if (t > 0) moving.push([k, COLORS.clan, t, 0]);
+    }
+  });
+  return { still, moving, mine };
+}
+
+function strokeGrid(g, cells, reach) {
   g.strokeStyle = '#fff'; g.lineWidth = 1.4;
   for (const k of cells.all) {
-    const [x, y] = hexCenter(...parse(k)), t = clamp(grid * 3 - Math.hypot(x - ROUTE[0][0], y - ROUTE[0][1]) / 620);
+    const [x, y] = hexCenter(...parse(k)), t = reach(x, y);
     if (!t) continue;
     hexPath(g, x, y, R); g.globalAlpha = 0.5 * t; g.stroke();
   }
   g.globalAlpha = 1;
+}
 
-  const owned = [];
-  cells.all.forEach(k => {
-    const at = route.entered.get(k);
-    const appear = clamp(grid * 3 - 1.4);
-    if (at !== undefined && u >= at && grid === 1) {
-      mine++;
-      const t = clamp((u - at) / 0.03);
-      if (cells.rival.has(k) && t < 1) owned.push([k, COLORS.rival, 1, 0]);
-      owned.push([k, COLORS.mine, t, Math.sin(t * Math.PI)]);
-    } else if (cells.home.has(k)) owned.push([k, COLORS.mine, appear, 0]);
-    else if (cells.rival.has(k)) owned.push([k, COLORS.rival, appear, 0]);
-    else {
-      const n = cells.clan.indexOf(k);
-      if (n >= 0) owned.push([k, COLORS.clan, clamp((u - 0.5 - n * 0.02) / 0.04), 0]);
+/* Захват меняет одну-две соты, поэтому слой обновляется только вокруг них. */
+function bakeBlocks(layer, img, cells, still) {
+  const { g } = layer, before = layer.state, now = new Map(still);
+  const changed = before ? cells.all.filter(k => before.get(k) !== now.get(k)) : cells.all;
+  if (!changed.length) return;
+  layer.state = now;
+  const near = R + 30;                    // стенки соты выходят за её контур
+  const redraw = touches => {
+    g.drawImage(img, 0, 0, W, H);
+    strokeGrid(g, cells, () => 1);
+    for (const [k, color] of still) {
+      const [x, y] = hexCenter(...parse(k));
+      if (touches(x, y)) paintCell(g, x, y, color, 1, 0);
     }
-  });
-  for (const [k, color, t, flash] of owned) if (t > 0) paintCell(g, ...hexCenter(...parse(k)), color, t, flash);
+  };
+  if (changed.length > 4) return redraw(() => true);
+  for (const k of changed) {
+    const [cx, cy] = hexCenter(...parse(k));
+    g.save();
+    g.beginPath(); g.rect(cx - near, cy - near, 2 * near, 2 * near); g.clip();
+    redraw((x, y) => Math.abs(x - cx) < 2 * near && Math.abs(y - cy) < 2 * near);
+    g.restore();
+  }
+}
+
+function paintBlocks(g, layer, img, route, cells, p, thin) {
+  const u = span(p, CUT.run, CUT.runEnd), grid = span(p, CUT.grid, CUT.run);
+  const { still, moving, mine } = cellsAt(route, cells, u);
+  bakeBlocks(layer, img, cells, still);
+  // Сетка проявляется волной от старта, за ней — занятые соты.
+  if (grid < 1) strokeGrid(g, cells, (x, y) => clamp(grid * 3 - Math.hypot(x - ROUTE[0][0], y - ROUTE[0][1]) / 620));
+  g.globalAlpha = ease(clamp(grid * 3 - 1.4));
+  if (g.globalAlpha) g.drawImage(layer.canvas, 0, 0, W, H);
+  g.globalAlpha = 1;
+  if (grid === 1) for (const [k, color, t, flash] of moving) if (t > 0) paintCell(g, ...hexCenter(...parse(k)), color, t, flash);
 
   if (grid < 0.6) return { km: 0, cells: 0 };
 
@@ -191,27 +244,41 @@ const VIEW = {
   light: { file: 'skyline-day.webp', towers: 'towers-day.webp', horizon: 246, focus: 1150, shore: x => Math.max(310, 285 + (x - 800) * 0.2, 372 - x * 0.27), blend: 'multiply', fill: 0.55, veil: 0.06 },
   dark: { file: 'skyline-dusk.webp', towers: 'towers-dusk.webp', horizon: 236, focus: 1150, shore: x => Math.max(292, 405 - x * 0.3), blend: 'overlay', fill: 0.62, veil: 0.12 },
 };
-function paintCity(g, view, t) {
+function paintCity(g, layer, img, view, t) {
+  // Проявившиеся соты остаются в слое; при отмотке назад он начинается заново.
+  if (!layer.state || layer.state.view !== view || t < layer.state.t) {
+    layer.state = { view, t, done: new Set() };
+    layer.g.drawImage(img, 0, 0, W, H);
+  }
+  layer.state.t = t;
+  const { done } = layer.state, moving = [];
   const size = 0.4, put = (x, z) => [W / 2 + view.focus * x / z, view.horizon + view.focus / z];
-  g.lineJoin = 'round';
-  for (let r = 20; r >= 2; r--) for (let q = -22; q <= 22; q++) {
-    const x = 1.5 * size * q, z = Math.sqrt(3) * size * (r + (q & 1) / 2);
-    const [sx, sy] = put(x, z);
-    if (sy < view.shore(sx) || sx < -160 || sx > W + 160) continue;
-    const show = ease(clamp(t * 2.6 - (Math.abs(q) * 0.05 + (r - 2) * 0.07)));
-    if (!show) continue;
+  const paint = (g, { q, r, x, z, show }) => {
     const noise = Math.abs(Math.sin(Math.round((q + r) / 3) * 12.9 + Math.round((r - q / 2) / 3) * 78.2) * 43758.5) % 1;
     const color = noise < 0.2 ? COLORS.rival : noise < 0.36 ? COLORS.clan : COLORS.mine;
     g.beginPath();
     CORNERS.forEach(([a, b], n) => g[n ? 'lineTo' : 'moveTo'](...put(x + a * size * 0.95, z + b * size * 0.95)));
     g.closePath();
     const far = clamp(1.2 - z / 14, 0, 1);
+    g.lineJoin = 'round';
     g.fillStyle = g.strokeStyle = color;
     g.globalCompositeOperation = view.blend; g.globalAlpha = view.fill * show * far; g.fill();
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = view.veil * show * far; g.fill();
     g.globalAlpha = 0.9 * show * far; g.lineWidth = mix(0.7, 2.6, clamp(4 / z)); g.stroke();
+    g.globalAlpha = 1;
+  };
+  for (let r = 20; r >= 2; r--) for (let q = -22; q <= 22; q++) {
+    const x = 1.5 * size * q, z = Math.sqrt(3) * size * (r + (q & 1) / 2);
+    const [sx, sy] = put(x, z);
+    if (sy < view.shore(sx) || sx < -160 || sx > W + 160) continue;
+    const show = ease(clamp(t * 2.6 - (Math.abs(q) * 0.05 + (r - 2) * 0.07)));
+    const id = q + ',' + r;
+    if (!show || done.has(id)) continue;
+    const cell = { q, r, x, z, show };
+    if (show === 1) { done.add(id); paint(layer.g, cell); } else moving.push(cell);
   }
-  g.globalAlpha = 1;
+  g.drawImage(layer.canvas, 0, 0, W, H);
+  return () => moving.forEach(cell => paint(g, cell));
 }
 
 
@@ -226,7 +293,8 @@ function start(section) {
   const number = new Intl.NumberFormat(document.documentElement.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const route = buildRoute(), cells = buildCells(route.entered);
   const theme = () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-  let w = 0, h = 0, shown = -1, frame = 0;
+  const blocksLayer = makeLayer(1.5), cityLayer = makeLayer(1.5);
+  let w = 0, h = 0, shown = -1, frame = 0, playing = 0;
 
   /* Картинки. Пока нужного кадра нет, рисуется ближайший загруженный. */
   const images = {};
@@ -238,22 +306,67 @@ function start(section) {
   }));
   const ready = file => images[file] && images[file].img;
   const name = n => 'up/' + String(n + 1).padStart(2, '0') + '.webp';
-  function upFrame(n) {
-    for (let d = 0; d < FRAMES; d++) {
-      const img = ready(name(Math.max(0, n - d))) || ready(name(Math.min(FRAMES - 1, n + d)));
-      if (img) return img;
-    }
-    return null;
+
+  /* Кадры взлёта хранятся сжатыми. Раскодированы заранее, в стороне от
+     страницы, только соседи текущего кадра и редкие опорные. */
+  const files = [], bitmaps = new Map();
+  let lastFrame = 0;
+  const loadFrame = n => files[n] || (files[n] = fetch(FILM + name(n)).then(res => res.ok ? res.blob() : null).catch(() => null)
+    .then(blob => { files[n].blob = blob; if (n % 8 === 0) return decode(n); }));
+  function decode(n) {
+    if (bitmaps.has(n) || !files[n] || !files[n].blob) return;
+    bitmaps.set(n, null);
+    return createImageBitmap(files[n].blob).then(bitmap => {
+      if (!bitmaps.has(n)) return bitmap.close();
+      bitmaps.set(n, bitmap);
+      if (shown < CUT.upEnd + 0.02) repaint();
+    }, () => { bitmaps.delete(n); files[n].blob = null; });
   }
+  function upFrame(n) {
+    const forward = n >= lastFrame ? 1 : -1;
+    lastFrame = n;
+    for (let d = -2; d <= 7; d++) decode(n + d * forward);
+    let best = null, gap = FRAMES;
+    for (const [m, bitmap] of bitmaps) {
+      const d = Math.abs(m - n);
+      if (bitmap && d < gap) { gap = d; best = bitmap; }
+      if (d > 10 && m % 8) { bitmaps.delete(m); if (bitmap) bitmap.close(); }
+    }
+    return best;
+  }
+
+  /* Взлёт по кнопке ▶. Видео подстраивается под ход фильма скоростью, без
+     перемотки; если браузер его не даёт, остаются кадры. */
+  const climbVideo = document.createElement('video');
+  climbVideo.muted = climbVideo.playsInline = true;
+  const climbSeconds = (CUT.upEnd - CUT.up) * PLAY_TIME / CLIMB_SPEED / 1000;
+  let climbBroken = false;
+  climbVideo.addEventListener('error', () => { climbBroken = true; });
+  const climbReady = () => climbVideo.readyState > 2;
+  function climbFrame(rise) {
+    if (!playing || climbBroken || !climbReady()) return null;
+    const time = climb(rise) * CLIMB_TIME, late = time - climbVideo.currentTime;
+    if (climbVideo.seeking) return null;
+    if (Math.abs(late) > 0.6) { climbVideo.currentTime = time; return null; }
+    const pace = (climb(Math.min(1, rise + 0.02)) - climb(rise)) / 0.02 * CLIMB_TIME / climbSeconds;
+    climbVideo.playbackRate = clamp(pace + late * 3, 0.25, 4);
+    if (climbVideo.paused && !climbVideo.ended && rise > 0) climbVideo.play().catch(() => { climbBroken = true; });
+    return climbVideo;
+  }
+
   async function loadFilm() {
-    await load(name(0));
-    load('blocks.webp');
+    await loadFrame(0);
+    if (!calm.matches) { climbVideo.preload = 'auto'; climbVideo.src = FILM + CLIMB_FILE; }
+    load('blocks.webp').then(() => {
+      // Первый слой готовим заранее, чтобы не рисовать его посреди взлёта.
+      if (ready('blocks.webp')) bakeBlocks(blocksLayer, ready('blocks.webp'), cells, cellsAt(route, cells, 0).still);
+    });
     // Сначала редкие кадры, потом промежуточные: перемотка работает сразу.
     const step = innerWidth < 760 ? 2 : 1;
     for (const every of [8, 4, 2, 1]) {
       if (every < step || calm.matches) break;
       const batch = [];
-      for (let n = 0; n < FRAMES; n += every) if (!images[name(n)]) batch.push(load(name(n)));
+      for (let n = 0; n < FRAMES; n += every) if (!files[n]) batch.push(loadFrame(n));
       await Promise.all(batch);
     }
     load(VIEW[theme()].file);
@@ -267,7 +380,7 @@ function start(section) {
     return { k, x: clamp(ax * w - cx * dw, w - dw, 0), y: clamp(ay * h - cy * dh, h - dh, 0), dw, dh };
   }
   function photo(img, cx, cy, zoom, alpha, ax, ay) {
-    const b = place(img.naturalWidth, img.naturalHeight, cx, cy, zoom, ax, ay);
+    const b = place(img.naturalWidth || img.videoWidth || img.width, img.naturalHeight || img.videoHeight || img.height, cx, cy, zoom, ax, ay);
     g.globalAlpha = alpha;
     g.drawImage(img, b.x, b.y, b.dw, b.dh);
     g.globalAlpha = 1;
@@ -292,7 +405,7 @@ function start(section) {
     const top = ready('blocks.webp');
     const land = calm.matches ? span(p, 0.12, 0.16) : span(p, CUT.upEnd - 0.012, CUT.upEnd + 0.008);
     if (land < 1 || !top) {
-      const img = upFrame(calm.matches ? 0 : Math.round(climb(rise) * (FRAMES - 1)));
+      const img = climbFrame(rise) || upFrame(calm.matches ? 0 : Math.round(climb(rise) * (FRAMES - 1)));
       if (img) photo(img, mix(RUNNER_X, ROUTE[0][0] / W, ease(rise)), 0.5, 1, span(p, CUT.up - 0.025, CUT.up));
     }
     const city = span(p, CUT.city, CUT.city + 0.04);
@@ -301,17 +414,19 @@ function start(section) {
       const close = ease(span(p, CUT.run, CUT.run + 0.08)) * (1 - ease(span(p, CUT.runEnd - 0.08, CUT.runEnd)));
       const tall = w < h;
       const hold = tall ? 1 : close;
-      const b = photo(top, mix(0.5, rx / W, hold), mix(0.5, ry / H, close), 1 + (tall ? 0.4 : 0.22) * close, land,
+      const b = place(W, H, mix(0.5, rx / W, hold), mix(0.5, ry / H, close), 1 + (tall ? 0.4 : 0.22) * close,
         tall ? 0.5 : mix(0.5, 0.62, close), tall ? mix(0.5, 0.56, close) : 0.5);
-      if (land === 1) info = overlay(b, () => paintBlocks(g, route, cells, p, Math.min(1, 1.3 * W / b.dw)));
+      if (p < CUT.run) { g.globalAlpha = land; g.drawImage(top, b.x, b.y, b.dw, b.dh); g.globalAlpha = 1; }   // дальше фото уже в слое
+      if (land === 1) info = overlay(b, () => paintBlocks(g, blocksLayer, top, route, cells, p, Math.min(1, 1.3 * W / b.dw)));
     }
     if (city > 0) {
       const view = VIEW[theme()], img = ready(view.file);
       load(view.file); load(view.towers);
       if (img) {
-        const b = photo(img, 0.5, 0.5, 1.08 - 0.08 * span(p, CUT.city, 1), city);
-        g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip();
-        overlay(b, () => paintCity(g, view, span(p, CUT.city + 0.03, 0.985)));
+        const b = place(W, H, 0.5, 0.5, 1.08 - 0.08 * span(p, CUT.city, 1));
+        g.save();
+        g.globalAlpha = city;
+        overlay(b, () => paintCity(g, cityLayer, img, view, span(p, CUT.city + 0.03, 0.985))());
         const towers = ready(view.towers);
         if (towers) { g.globalAlpha = city; g.drawImage(towers, b.x, b.y, b.dw, b.dh); g.globalAlpha = 1; }
         g.restore();
@@ -326,21 +441,24 @@ function start(section) {
     return clamp(-box.top / (box.height - stage.clientHeight));
   };
 
+  const km = $('[data-km]'), count = $('[data-cells]');
+  const write = (node, text) => { if (node.textContent !== text) node.textContent = text; };
   function paint(p) {
     const info = render(p);
-    $('[data-km]').textContent = number.format(info.km);
-    $('[data-cells]').textContent = info.cells;
+    write(km, number.format(info.km));
+    write(count, String(info.cells));
     section.classList.toggle('is-running', p >= CUT.run - 0.02);
     section.classList.toggle('is-done', p > 0.89);
     chapters.forEach(ch => {
       const on = p >= +ch.dataset.from && p < +ch.dataset.to;
       ch.classList.toggle('is-on', on);
-      ch.inert = !on;
+      if (ch.inert === on) ch.inert = !on;
     });
     // Видео играет, только пока оно видно.
     const live = p < CUT.up && !calm.matches && !document.hidden && section.getBoundingClientRect().bottom > 0;
     if (live && video.paused) video.play().catch(() => {});
     if (!live && !video.paused) video.pause();
+    if (!climbVideo.paused && (!playing || p > CUT.upEnd + 0.01)) climbVideo.pause();
   }
 
   let last = 0;
@@ -379,8 +497,7 @@ function start(section) {
 
   /* Кнопка ▶ прокручивает фильм сама. Любой жест человека её останавливает. */
   const play = $('.run-play');
-  let playing = 0;
-  const stop = () => { cancelAnimationFrame(playing); playing = 0; section.classList.remove('is-playing'); };
+  const stop = () => { cancelAnimationFrame(playing); playing = 0; section.classList.remove('is-playing'); repaint(); };
   play.addEventListener('click', () => {
     if (playing) { stop(); return; }
     const top = section.getBoundingClientRect().top + scrollY;
@@ -388,12 +505,16 @@ function start(section) {
     if (calm.matches) { scrollTo({ top: top + length, behavior: 'instant' }); return; }
     let from = progress();
     if (from > 0.98) from = 0;
-    const began = performance.now(), time = 26000 * (1 - from);
     section.classList.add('is-playing');
+    // Для взлёта ещё грузится видео — ждём его на улице, но недолго.
+    let p = from, before = performance.now(), wait = 3000;
     const run = now => {
-      const t = clamp((now - began) / time);
-      scrollTo({ top: top + length * mix(from, 1, t), behavior: 'instant' });
-      if (t < 1) playing = requestAnimationFrame(run); else stop();
+      const dt = Math.min(now - before, 100);
+      before = now;
+      if (p >= CUT.up && p < CUT.up + 0.004 && wait > 0 && !climbBroken && !climbReady()) wait -= dt;
+      else p = Math.min(1, p + dt / PLAY_TIME * (p >= CUT.up && p < CUT.upEnd ? CLIMB_SPEED : 1));
+      scrollTo({ top: top + length * p, behavior: 'instant' });
+      if (p < 1) playing = requestAnimationFrame(run); else stop();
     };
     playing = requestAnimationFrame(run);
   });
