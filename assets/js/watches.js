@@ -50,7 +50,7 @@ function start() {
     ask();
   }
   const look = () => { scene?.theme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'); ask(); };
-  const label = () => { pause.setAttribute('aria-label', paused ? pause.dataset.play : pause.dataset.pause); pause.classList.toggle('is-paused', paused); };
+  const label = () => { pause.setAttribute('aria-label', paused ? pause.dataset.play : pause.dataset.pause); pause.classList.toggle('is-paused', paused); root.classList.toggle('is-still', paused); };
 
   function stop() {
     if (off) return;

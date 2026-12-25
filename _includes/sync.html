@@ -24,11 +24,13 @@
     </div>
   </div></div>
   <div class="wrap sync-foot">
-    <ul class="sync-grid">
-      {%- for s in site.data.sync %}{% unless s.model %}
-      {% include sync-item.html s=s %}
-      {%- endunless %}{% endfor %}
-    </ul>
+    {%- for s in site.data.sync %}{% if s.heart %}
+    <div class="sync-health">
+      <span class="sync-heart" aria-hidden="true"><svg viewBox="0 0 100 92"><path d="M50 90C20 68 2 50 2 28 2 12 14 2 27 2c10 0 18 5 23 14C55 7 63 2 73 2c13 0 25 10 25 26 0 22-18 40-48 62z"/></svg></span>
+      <h3>{{ s.name }}</h3>
+      <p>{{ s[L] }}</p>
+    </div>
+    {%- endif %}{% endfor %}
     <p class="note sync-tm">{% if L == "ru" %}3D-модели часов условные. Apple, Apple Watch и Apple Health — товарные знаки Apple Inc. Garmin, COROS, Suunto, Polar, Samsung и Galaxy Watch — товарные знаки их владельцев. Runcell не связан с этими компаниями и не одобрен ими.{% else %}3D watch models are illustrative. Apple, Apple Watch and Apple Health are trademarks of Apple Inc. Garmin, COROS, Suunto, Polar, Samsung and Galaxy Watch are trademarks of their respective owners. Runcell is not affiliated with or endorsed by these companies.{% endif %}</p>
   </div>
   <script type="application/json" id="sync-data">{"models":{{ watches | map: "model" | jsonify }},"words":{% if L == "ru" %}{"km":"КМ","pace":"МИН/КМ","kcal":"ККАЛ","run":"Бег"}{% else %}{"km":"KM","pace":"MIN/KM","kcal":"KCAL","run":"Run"}{% endif %}}</script>

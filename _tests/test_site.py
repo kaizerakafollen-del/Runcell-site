@@ -144,7 +144,8 @@ class WatchModels(unittest.TestCase):
                 models = json.loads(re.search(r'id="sync-data">(.*?)</script>', sync, re.S).group(1))["models"]
                 self.assertEqual(models, ["apple", "garmin", "coros", "suunto", "polar", "samsung"])
                 self.assertEqual(sync.count('class="sync-dot"'), len(models))
-                self.assertEqual(sync.count('class="sync-item'), len(models) + 1)
+                self.assertEqual(sync.count('class="sync-item'), len(models))
+                self.assertIn('class="sync-heart"', sync)
                 self.assertEqual(sync.count("is-soon"), 4)
                 for model in models:
                     self.assertIn(f"  {model}: {{ box", scene)
