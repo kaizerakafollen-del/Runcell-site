@@ -3,9 +3,9 @@
 
    Прокрутка страницы ведёт фильм:
      1) улица: зацикленное видео с бегуном;
-     2) взлёт: при прокрутке — кадры assets/film/up/*.webp, по кнопке ▶ — тот
-        же взлёт видео up.mp4: кадров в нём вдвое больше, и раскодирует их
-        видеочип, а не страница;
+     2) взлёт. По кнопке ▶ и всегда на телефоне это обычное видео поверх
+        холста: оно идёт своим ходом, и рывкам взяться неоткуда. На
+        компьютере при прокрутке — кадры assets/film/up/*.webp;
      3) кварталы сверху: на фото рисуются соты, маршрут и захват;
      4) весь город: днём или вечером, по теме сайта.
    Всё, кроме видео, — чистая функция прокрутки, поэтому назад фильм
@@ -19,8 +19,6 @@
 
 const FILM = '/assets/film/';
 const FRAMES = 61;
-const CLIMB_FILE = 'up.mp4', CLIMB_TIME = 120 / 24;   // кадр n из up/ — это секунда n/12 видео
-const CLIMB_SPEED = 1.25;                 // по кнопке ▶ взлёт идёт быстрее остального фильма
 const W = 1344, H = 756;                  // размер фотографий; соты считаются в этих точках
 
 // Границы сцен в долях прокрутки.
@@ -31,6 +29,8 @@ const METRES = 300 / (R * Math.sqrt(3));  // между центрами сот 
 const OFFSET = [28, -30];
 // Маршрут по перекрёсткам фотографии: петля, которая возвращается к старту.
 const ROUTE = [[397, 697], [397, 379], [670, 379], [670, 218], [942, 218], [942, 542], [670, 542], [670, 697], [397, 697]];
+// Взлёт одним видео, 30 кадров/с: перебивка climb() и сдвиг камеры уже внутри.
+const CLIMB = { wide: { file: 'up.mp4', time: 3.4 }, tall: { file: 'up-tall.mp4', time: 3 } };
 const PLAY_TIME = 26000;                  // весь фильм по кнопке ▶, мс
 const RUNNER_X = 0.69;                    // где бегун в кадре видео
 
@@ -235,7 +235,7 @@ function paintBlocks(g, layer, img, route, cells, p, thin) {
 
 /* Середину взлёта, где камера переворачивается, проходим быстрее. */
 function climb(t) {
-  return t < 0.46 ? mix(0, 0.4, t / 0.46) : t < 0.58 ? mix(0.4, 0.72, (t - 0.46) / 0.12) : mix(0.72, 1, (t - 0.58) / 0.42);
+  return t < 0.48 ? mix(0, 0.4, t / 0.48) : t < 0.62 ? mix(0.4, 0.72, (t - 0.48) / 0.14) : mix(0.72, 1, (t - 0.62) / 0.38);
 }
 
 /* Весь город: та же сетка, уложенная на землю в перспективе фото. Высокие дома
@@ -290,6 +290,8 @@ function start(section) {
   const g = canvas.getContext('2d');
   const chapters = [...section.querySelectorAll('.run-chapter')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const touch = matchMedia('(max-width: 760px), (pointer: coarse)').matches && !calm.matches;
+  section.classList.toggle('is-touch', touch);
   const number = new Intl.NumberFormat(document.documentElement.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const route = buildRoute(), cells = buildCells(route.entered);
   const theme = () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
@@ -335,36 +337,83 @@ function start(section) {
     return best;
   }
 
-  /* Взлёт по кнопке ▶. Видео подстраивается под ход фильма скоростью, без
-     перемотки; если браузер его не даёт, остаются кадры. */
+  /* Взлёт одним видео. На телефоне он начинается, когда прокрутка дошла до
+     него, и дальше идёт сам; холст под ним сразу показывает кварталы. На
+     компьютере видео идёт только по кнопке ▶.
+     stage: street — ещё улица, flying — идёт видео, top — уже кварталы. */
+  const flight = { stage: 'street', shown: false, timer: 0, loaded: false, broken: false, waiting: false };
+  const film = innerHeight > innerWidth * 1.5 ? CLIMB.tall : CLIMB.wide;
   const climbVideo = document.createElement('video');
+  climbVideo.className = 'run-climb';
   climbVideo.muted = climbVideo.playsInline = true;
-  const climbSeconds = (CUT.upEnd - CUT.up) * PLAY_TIME / CLIMB_SPEED / 1000;
-  let climbBroken = false;
-  climbVideo.addEventListener('error', () => { climbBroken = true; });
-  const climbReady = () => climbVideo.readyState > 2;
-  function climbFrame(rise) {
-    if (!playing || climbBroken || !climbReady()) return null;
-    const time = climb(rise) * CLIMB_TIME, late = time - climbVideo.currentTime;
-    if (climbVideo.seeking) return null;
-    if (Math.abs(late) > 0.6) { climbVideo.currentTime = time; return null; }
-    const pace = (climb(Math.min(1, rise + 0.02)) - climb(rise)) / 0.02 * CLIMB_TIME / climbSeconds;
-    climbVideo.playbackRate = clamp(pace + late * 3, 0.25, 4);
-    if (climbVideo.paused && !climbVideo.ended && rise > 0) climbVideo.play().catch(() => { climbBroken = true; });
-    return climbVideo;
+  climbVideo.setAttribute('aria-hidden', 'true');
+  climbVideo.tabIndex = -1;
+  canvas.after(climbVideo);
+  // Целиком и заранее: iPhone сам не загружает видео до запуска.
+  const loadClimb = () => fetch(FILM + film.file).then(res => res.ok ? res.blob() : Promise.reject())
+    .then(blob => { climbVideo.src = URL.createObjectURL(blob); climbVideo.load(); flight.loaded = true; })
+    .catch(() => { flight.broken = true; });
+
+  function fly(from) {
+    flight.stage = 'flying';
+    if (Math.abs(climbVideo.currentTime - from) > 0.05) climbVideo.currentTime = from;
+    clearTimeout(flight.timer);
+    flight.timer = setTimeout(() => { if (!flight.shown) { flight.broken = true; land(); } }, 1500);
+    if (climbVideo.requestVideoFrameCallback) climbVideo.requestVideoFrameCallback(reveal);
+    climbVideo.play().catch(() => { if (flight.stage === 'flying' && !flight.shown) { flight.broken = true; land(); } });
+  }
+  function land(stage = 'top') {
+    clearTimeout(flight.timer);
+    flight.stage = stage;
+    flight.shown = false;
+    section.classList.toggle('is-above', stage === 'top');
+    if (stage === 'top') repaint();
+    section.classList.remove('is-flying');
+    climbVideo.pause();
+    if (stage === 'street' && flight.loaded) climbVideo.currentTime = 0;
+  }
+  function reveal() {
+    if (flight.stage !== 'flying' || flight.shown || climbVideo.paused) return;
+    flight.shown = true;
+    clearTimeout(flight.timer);
+    section.classList.add('is-flying');
+    pan();
+    // Холст открываем, когда видео его уже закрыло.
+    flight.timer = setTimeout(() => { section.classList.add('is-above'); repaint(); }, 300);
+  }
+  climbVideo.addEventListener('timeupdate', reveal);
+  // Экран уже кадра: ведём его от бегуна к началу маршрута, как это делает холст.
+  function pan() {
+    if (!flight.shown || film === CLIMB.tall) return;
+    const b = place(16, 9, mix(RUNNER_X, ROUTE[0][0] / W, ease(clamp(climbVideo.currentTime / film.time))), 0.5, 1);
+    if (b.dw - w < 2) return;
+    climbVideo.style.objectPosition = -b.x / (b.dw - w) * 100 + '% 50%';
+    requestAnimationFrame(pan);
+  }
+  climbVideo.addEventListener('ended', () => { if (flight.stage === 'flying') land(); });
+
+  function steer(p) {
+    const inside = p >= CUT.up && p < CUT.upEnd, able = flight.loaded && !flight.broken;
+    if (touch) {
+      if (p < CUT.up - 0.004) { if (flight.stage !== 'street') land('street'); }
+      else if (p >= CUT.up && flight.stage === 'street') { if (inside && able) fly(0); else if (!flight.waiting) land(); }
+      // Человек уже прокрутил дальше — не задерживаем его видео.
+      else if (flight.stage === 'flying' && !playing && p > CUT.run + 0.012) land();
+    } else if (!playing || p < CUT.up || (flight.stage === 'top' && p >= CUT.upEnd)) {
+      if (flight.stage !== 'street') land('street');
+    } else if (inside && able && flight.stage === 'street') fly(span(p, CUT.up, CUT.upEnd) * film.time);
   }
 
   async function loadFilm() {
-    await loadFrame(0);
-    if (!calm.matches) { climbVideo.preload = 'auto'; climbVideo.src = FILM + CLIMB_FILE; }
+    if (!calm.matches) loadClimb();
+    if (!touch) await loadFrame(0);
     load('blocks.webp').then(() => {
       // Первый слой готовим заранее, чтобы не рисовать его посреди взлёта.
       if (ready('blocks.webp')) bakeBlocks(blocksLayer, ready('blocks.webp'), cells, cellsAt(route, cells, 0).still);
     });
     // Сначала редкие кадры, потом промежуточные: перемотка работает сразу.
-    const step = innerWidth < 760 ? 2 : 1;
     for (const every of [8, 4, 2, 1]) {
-      if (every < step || calm.matches) break;
+      if (touch || calm.matches) break;
       const batch = [];
       for (let n = 0; n < FRAMES; n += every) if (!files[n]) batch.push(loadFrame(n));
       await Promise.all(batch);
@@ -380,7 +429,7 @@ function start(section) {
     return { k, x: clamp(ax * w - cx * dw, w - dw, 0), y: clamp(ay * h - cy * dh, h - dh, 0), dw, dh };
   }
   function photo(img, cx, cy, zoom, alpha, ax, ay) {
-    const b = place(img.naturalWidth || img.videoWidth || img.width, img.naturalHeight || img.videoHeight || img.height, cx, cy, zoom, ax, ay);
+    const b = place(img.width, img.height, cx, cy, zoom, ax, ay);
     g.globalAlpha = alpha;
     g.drawImage(img, b.x, b.y, b.dw, b.dh);
     g.globalAlpha = 1;
@@ -403,21 +452,21 @@ function start(section) {
 
     const rise = span(p, CUT.up, CUT.upEnd);
     const top = ready('blocks.webp');
-    const land = calm.matches ? span(p, 0.12, 0.16) : span(p, CUT.upEnd - 0.012, CUT.upEnd + 0.008);
-    if (land < 1 || !top) {
-      const img = climbFrame(rise) || upFrame(calm.matches ? 0 : Math.round(climb(rise) * (FRAMES - 1)));
+    const down = touch ? 1 : calm.matches ? span(p, 0.12, 0.16) : span(p, CUT.upEnd - 0.012, CUT.upEnd + 0.008);
+    if (!touch && (down < 1 || !top)) {
+      const img = upFrame(calm.matches ? 0 : Math.round(climb(rise) * (FRAMES - 1)));
       if (img) photo(img, mix(RUNNER_X, ROUTE[0][0] / W, ease(rise)), 0.5, 1, span(p, CUT.up - 0.025, CUT.up));
     }
     const city = span(p, CUT.city, CUT.city + 0.04);
-    if (top && land > 0 && city < 1) {
+    if (top && down > 0 && city < 1) {
       // Камера немного приближается к бегуну и ведёт его.
       const close = ease(span(p, CUT.run, CUT.run + 0.08)) * (1 - ease(span(p, CUT.runEnd - 0.08, CUT.runEnd)));
       const tall = w < h;
       const hold = tall ? 1 : close;
       const b = place(W, H, mix(0.5, rx / W, hold), mix(0.5, ry / H, close), 1 + (tall ? 0.4 : 0.22) * close,
         tall ? 0.5 : mix(0.5, 0.62, close), tall ? mix(0.5, 0.56, close) : 0.5);
-      if (p < CUT.run) { g.globalAlpha = land; g.drawImage(top, b.x, b.y, b.dw, b.dh); g.globalAlpha = 1; }   // дальше фото уже в слое
-      if (land === 1) info = overlay(b, () => paintBlocks(g, blocksLayer, top, route, cells, p, Math.min(1, 1.3 * W / b.dw)));
+      if (p < CUT.run) { g.globalAlpha = down; g.drawImage(top, b.x, b.y, b.dw, b.dh); g.globalAlpha = 1; }   // дальше фото уже в слое
+      if (down === 1) info = overlay(b, () => paintBlocks(g, blocksLayer, top, route, cells, p, Math.min(1, 1.3 * W / b.dw)));
     }
     if (city > 0) {
       const view = VIEW[theme()], img = ready(view.file);
@@ -443,8 +492,12 @@ function start(section) {
 
   const km = $('[data-km]'), count = $('[data-cells]');
   const write = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+  let info = { km: 0, cells: 0 };
   function paint(p) {
-    const info = render(p);
+    steer(p);
+    // Пока холста не видно, рисовать на нём нечего.
+    const hidden = touch ? flight.stage === 'street' : flight.shown && p < CUT.upEnd;
+    if (!hidden) info = render(p);
     write(km, number.format(info.km));
     write(count, String(info.cells));
     section.classList.toggle('is-running', p >= CUT.run - 0.02);
@@ -455,10 +508,9 @@ function start(section) {
       if (ch.inert === on) ch.inert = !on;
     });
     // Видео играет, только пока оно видно.
-    const live = p < CUT.up && !calm.matches && !document.hidden && section.getBoundingClientRect().bottom > 0;
+    const live = (p < CUT.up || (flight.stage === 'flying' && !section.classList.contains('is-above'))) && !calm.matches && !document.hidden && section.getBoundingClientRect().bottom > 0;
     if (live && video.paused) video.play().catch(() => {});
     if (!live && !video.paused) video.pause();
-    if (!climbVideo.paused && (!playing || p > CUT.upEnd + 0.01)) climbVideo.pause();
   }
 
   let last = 0;
@@ -468,7 +520,7 @@ function start(section) {
     last = now;
     const target = progress();
     // Фильм догоняет прокрутку плавно, но не при «уменьшении движения».
-    const next = shown < 0 || calm.matches || Math.abs(target - shown) < 0.0004 ? target : mix(shown, target, 1 - Math.exp(-dt / 95));
+    const next = shown < 0 || playing || calm.matches || Math.abs(target - shown) < 0.0004 ? target : mix(shown, target, 1 - Math.exp(-dt / 95));
     if (next !== shown) { shown = next; paint(shown); }
     if (shown !== target) schedule();
   }
@@ -476,9 +528,11 @@ function start(section) {
   function repaint() { if (shown < 0) return schedule(); paint(shown); }
 
   function resize() {
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    if (!w || !h) return;
-    const dpr = Math.min(devicePixelRatio || 1, w > 900 ? 1.5 : 2);
+    const cw = canvas.clientWidth, ch = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1.5);
+    if (!cw || !ch) return;
+    // Телефон шлёт resize, когда прячет адресную строку: кадр при этом тот же.
+    if (cw === w && ch === h && canvas.width === Math.round(cw * dpr)) return;
+    w = cw; h = ch;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     // Видео кадрируется так же, как кадры взлёта на холсте.
     const b = place(16, 9, RUNNER_X, 0.5, 1);
@@ -497,7 +551,7 @@ function start(section) {
 
   /* Кнопка ▶ прокручивает фильм сама. Любой жест человека её останавливает. */
   const play = $('.run-play');
-  const stop = () => { cancelAnimationFrame(playing); playing = 0; section.classList.remove('is-playing'); repaint(); };
+  const stop = () => { cancelAnimationFrame(playing); playing = 0; flight.waiting = false; section.classList.remove('is-playing'); repaint(); };
   play.addEventListener('click', () => {
     if (playing) { stop(); return; }
     const top = section.getBoundingClientRect().top + scrollY;
@@ -506,13 +560,19 @@ function start(section) {
     let from = progress();
     if (from > 0.98) from = 0;
     section.classList.add('is-playing');
-    // Для взлёта ещё грузится видео — ждём его на улице, но недолго.
-    let p = from, before = performance.now(), wait = 3000;
+    // Взлёт ведёт видео: прокрутка идёт за ним. Если оно ещё грузится, ждём
+    // на улице, но недолго.
+    let p = from, before = performance.now(), wait = 2500;
     const run = now => {
       const dt = Math.min(now - before, 100);
       before = now;
-      if (p >= CUT.up && p < CUT.up + 0.004 && wait > 0 && !climbBroken && !climbReady()) wait -= dt;
-      else p = Math.min(1, p + dt / PLAY_TIME * (p >= CUT.up && p < CUT.upEnd ? CLIMB_SPEED : 1));
+      flight.waiting = !flight.loaded && !flight.broken && wait > 0;
+      const climbing = p >= CUT.up && p < CUT.upEnd;
+      if (climbing) steer(p);
+      if (climbing && flight.waiting) wait -= dt;
+      else if (climbing && flight.stage === 'flying') p = Math.max(p, mix(CUT.up, CUT.upEnd - 0.0005, clamp(climbVideo.currentTime / film.time)));
+      else if (climbing && touch && flight.stage === 'top') p = CUT.upEnd;
+      else p = Math.min(1, p + dt / PLAY_TIME);
       scrollTo({ top: top + length * p, behavior: 'instant' });
       if (p < 1) playing = requestAnimationFrame(run); else stop();
     };
