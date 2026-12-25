@@ -19,7 +19,11 @@
     </div>
   </div></div>
 
-  {% include clans.html %}
+  <div class="duel">
+    <video muted loop playsinline preload="none" poster="/assets/film/duel.webp" data-wide="/assets/film/duel.mp4" data-phone="/assets/film/duel-phone.mp4" aria-label="{% if L == "ru" %}Два бегуна соревнуются на улице города{% else %}Two runners race down a city street{% endif %}"></video>
+    <button type="button" class="round-pause" data-pause="{% if L == "ru" %}Остановить видео{% else %}Pause video{% endif %}" data-play="{% if L == "ru" %}Включить видео{% else %}Play video{% endif %}" hidden>{% include pause-icon.html %}</button>
+    <p>{% if L == "ru" %}Видео создано нейросетью{% else %}AI-generated video{% endif %}</p>
+  </div>
 </section>
 
 {% include sync.html %}

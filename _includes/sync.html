@@ -19,7 +19,7 @@
       </ul>
       <div class="sync-nav" hidden>
         {%- for s in watches %}<button type="button" class="sync-dot" aria-label="{{ s.name }}"></button>{% endfor -%}
-        <button type="button" class="sync-pause" data-pause="{% if L == "ru" %}Остановить движение{% else %}Pause motion{% endif %}" data-play="{% if L == "ru" %}Продолжить движение{% else %}Resume motion{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="is-play" d="M8 5l11 7-11 7z"/></svg></button>
+        <button type="button" class="sync-pause round-pause" data-pause="{% if L == "ru" %}Остановить движение{% else %}Pause motion{% endif %}" data-play="{% if L == "ru" %}Продолжить движение{% else %}Resume motion{% endif %}">{% include pause-icon.html %}</button>
       </div>
     </div>
   </div></div>
