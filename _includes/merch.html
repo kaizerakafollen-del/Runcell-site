@@ -19,7 +19,7 @@
 <main class="page merch">
   <div class="wrap">
     <h1>{% if L == "ru" %}Беговые футболки Runcell{% else %}Runcell running tees{% endif %}</h1>
-    <p class="lede">{% if L == "ru" %}Выбери цвет и размер и оставь заявку. Цену и доставку сообщим в ответе.{% else %}Pick a colour and size and send a request. We’ll reply with the price and delivery.{% endif %}</p>
+    <p class="lede">{% if L == "ru" %}Выбери цвет и размер и оставь заявку. О доставке и оплате напишем в ответ.{% else %}Pick a colour and size and send a request. We’ll reply about delivery and payment.{% endif %}</p>
 
     <div class="tees">
       {% for p in m.products %}
@@ -45,10 +45,10 @@
       <div class="request-intro">
         <h2 id="request-h">{% if L == "ru" %}Заявка на футболку{% else %}Request a tee{% endif %}</h2>
         {% if L == "ru" %}
-        <p>Заявка ни к чему не обязывает, оплаты на сайте нет. Мы напишем на указанный контакт, уточним размер, цену и доставку.</p>
+        <p>Заявка ни к чему не обязывает, оплаты на сайте нет. Мы напишем на указанный контакт, уточним размер, доставку и оплату.</p>
         <p>Можно и сразу письмом: <a href="mailto:runcell.support@gmail.com">runcell.support@gmail.com</a></p>
         {% else %}
-        <p>A request is not a purchase, and there is no payment on this site. We’ll write to the contact you leave to settle size, price and delivery.</p>
+        <p>A request is not a purchase, and there is no payment on this site. We’ll write to the contact you leave to settle size, delivery and payment.</p>
         <p>Or just email us: <a href="mailto:runcell.support@gmail.com">runcell.support@gmail.com</a></p>
         {% endif %}
       </div>

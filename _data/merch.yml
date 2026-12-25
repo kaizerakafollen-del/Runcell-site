@@ -1,10 +1,8 @@
 # Страница /merch — футболки Runcell и форма заявки.
 #
 # Корзины и оплаты нет: покупатель оставляет заявку, она приходит письмом на
-# адрес поддержки, о цене и доставке договариваемся в ответе. Поэтому цен и
-# сроков на странице нет. Когда цена появится, добавь товару поле
-#   price: { en: "$25", ru: "2 000 ₽" }
-# и она встанет под названием.
+# адрес поддержки, о доставке и оплате договариваемся в ответе. Цена — поле
+# price, без него строки с ценой на странице нет.
 #
 # id товаров и размеры проверяет сервер: internal/merch/merch.go в
 # репозитории runcell. Новый товар или размер добавляй в обоих местах.
@@ -17,6 +15,7 @@ products:
   - id: tee-black
     title: { en: "Black running tee", ru: "Чёрная футболка" }
     short: { en: "Black", ru: "Чёрная" }
+    price: { en: "$39", ru: "39 $" }
     cta: { en: "Request the black one", ru: "Заказать чёрную" }
     text:
       en: "A silver Runcell mark on the chest and the sleeve, mesh at the sides, a light stripe at the back of the neck."
@@ -24,6 +23,7 @@ products:
   - id: tee-white
     title: { en: "White running tee", ru: "Белая футболка" }
     short: { en: "White", ru: "Белая" }
+    price: { en: "$39", ru: "39 $" }
     cta: { en: "Request the white one", ru: "Заказать белую" }
     text:
       en: "A black Runcell mark on the chest and the sleeve, mesh at the sides and down the back, a grey stripe at the back of the neck."

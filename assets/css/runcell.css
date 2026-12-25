@@ -49,7 +49,7 @@ article.run-chapter{max-width:420px;margin:16px 0 0;padding:24px 26px;border-rad
 .run-chapter h2{margin:0 0 10px;font-size:clamp(24px,2.6vw,34px);line-height:1.12}
 .run-chapter p{margin-bottom:0}
 article.run-chapter p{margin-top:0;color:var(--muted)}
-.run:not(.is-live) .run-panel,.run:not(.is-live) .run-note{display:none}
+.run:not(.is-live) .run-panel{display:none}
 
 .run.is-live .run-chapter{position:absolute;left:max(22px,calc(50vw - var(--wrap)/2 + 22px));opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
 .run.is-live .run-chapter.is-on{opacity:1;visibility:visible;transform:none}
@@ -92,10 +92,8 @@ html[data-theme="light"] .run.is-live .run-final{color:#0B1118;text-shadow:none}
 .is-running .run-stats{display:flex}
 .is-done .run-play{display:none}
 .is-done .run-badge{display:block}
-.run-note{position:absolute;right:16px;bottom:16px;z-index:1;margin:0;padding:6px 12px;border-radius:10px;font-size:13px;color:var(--muted);background:var(--glass)}
 @media (max-width:760px){
   .run{margin-top:-100px}
-  .run-note{top:96px;right:0;left:0;bottom:auto;display:none}
   .run.is-live{height:640svh}
   .run.is-live .run-title{top:122px;bottom:auto;left:22px;right:22px}
   .run.is-live .run-title::before{inset:-130px -22px -120px;background:linear-gradient(rgba(6,9,14,.8) 55%,transparent)}
@@ -191,9 +189,7 @@ html[data-theme="light"] .run.is-live .run-final{color:#0B1118;text-shadow:none}
 /* ---- Видео с двумя бегунами --------------------------------------------------- */
 .duel{position:relative;aspect-ratio:1.9;max-height:920px;width:100%;overflow:hidden;background:#1a1d1f}
 .duel video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.duel p,.duel button{position:absolute;bottom:16px;margin:0;background:rgba(8,12,18,.78);color:#fff}
-.duel p{left:70px;bottom:22px;padding:6px 12px;border-radius:10px;font-size:13px}
-.duel button{left:16px;bottom:16px;width:44px;height:44px;padding:12px;border:0;border-radius:50%;cursor:pointer}
+.duel button{position:absolute;left:16px;bottom:16px;background:rgba(8,12,18,.78);color:#fff;width:44px;height:44px;padding:12px;border:0;border-radius:50%;cursor:pointer}
 .round-pause svg{display:block;width:20px;fill:currentColor}
 .round-pause .is-play,.round-pause.is-paused .is-pause{display:none}
 .round-pause.is-paused .is-play{display:block}
