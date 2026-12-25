@@ -1,56 +1,103 @@
+{%- comment -%}
+  Страница /merch. Товары, размеры и тексты о них — в _data/merch.yml,
+  стили — assets/css/merch.css, переключение видов и отправка — merch.js.
+  Без JS видны фото спереди, а форма откроет письмо в почтовой программе.
+{%- endcomment -%}
 {%- assign L = page.lang -%}
-{%- if L == "ru" -%}{%- assign lp = "/ru" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
-{%- assign t = site.data.t[L] -%}
 {%- assign m = site.data.merch -%}
+{%- assign t = site.data.t[L] -%}
 <main class="page merch">
   <div class="wrap">
-    <section class="merch-hero" aria-labelledby="merch-h">
-      <p class="merch-soon">COMING SOON</p>
-      {% if L == "ru" %}
-      <h1 id="merch-h">Наш мерч скоро появится.</h1>
-      <p class="lede">Следите за новостями.</p>
-      {% else %}
-      <h1 id="merch-h">Our merchandise is coming soon.</h1>
-      <p class="lede">Stay tuned.</p>
-      {% endif %}
-      <div class="cta">
-        <a class="btn btn-main" href="{{ lp }}/news">{% if L == "ru" %}Следить за новостями{% else %}Follow the news{% endif %}</a>
-        <a class="btn btn-ghost" href="{{ site.app_store_url }}">{{ t.get_app }}</a>
+    <h1>{% if L == "ru" %}Беговые футболки Runcell{% else %}Runcell running tees{% endif %}</h1>
+    <p class="lede">{% if L == "ru" %}Выбери цвет и размер и оставь заявку. Цену и доставку сообщим в ответе.{% else %}Pick a colour and size and send a request. We’ll reply with the price and delivery.{% endif %}</p>
+
+    <div class="tees">
+      {% for p in m.products %}
+      <article class="tee" id="{{ p.id }}" aria-labelledby="{{ p.id }}-h">
+        <div class="tee-stage">
+          <img src="/assets/merch/{{ p.id }}-front.webp" width="1000" height="1120" alt="{{ p.title[L] }} Runcell — {{ m.views[0][L] | downcase }}" fetchpriority="high">
+        </div>
+        <div class="tee-views" role="group" aria-label="{% if L == "ru" %}Вид футболки{% else %}Tee view{% endif %}" hidden>
+          {% for v in m.views %}
+          <button type="button" data-src="/assets/merch/{{ p.id }}-{{ v.id }}.webp" data-alt="{{ p.title[L] }} Runcell — {{ v[L] | downcase }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ v[L] }}</button>
+          {% endfor %}
+        </div>
+        <h2 id="{{ p.id }}-h">{{ p.title[L] }}</h2>
+        {% if p.price %}<p class="tee-price">{{ p.price[L] }}</p>{% endif %}
+        <p class="tee-text">{{ p.text[L] }}</p>
+        <a class="btn btn-main" href="#request" data-pick="{{ p.id }}">{{ p.cta[L] }}</a>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="merch-note">{% if L == "ru" %}На картинках макеты, готовая футболка может немного отличаться.{% else %}The pictures are mockups. The finished tee may differ slightly.{% endif %}</p>
+
+    <section class="request" id="request" aria-labelledby="request-h">
+      <div class="request-intro">
+        <h2 id="request-h">{% if L == "ru" %}Заявка на футболку{% else %}Request a tee{% endif %}</h2>
+        {% if L == "ru" %}
+        <p>Заявка ни к чему не обязывает, оплаты на сайте нет. Мы напишем на указанный контакт, уточним размер, цену и доставку.</p>
+        <p>Можно и сразу письмом: <a href="mailto:runcell.support@gmail.com">runcell.support@gmail.com</a></p>
+        {% else %}
+        <p>A request is not a purchase, and there is no payment on this site. We’ll write to the contact you leave to settle size, price and delivery.</p>
+        <p>Or just email us: <a href="mailto:runcell.support@gmail.com">runcell.support@gmail.com</a></p>
+        {% endif %}
       </div>
-    </section>
 
-    {% if m.products and m.products.size > 0 %}
-    <section class="merch-block" aria-labelledby="merch-shop-h">
-      <h2 id="merch-shop-h">{% if L == "ru" %}Уже в продаже{% else %}Available now{% endif %}</h2>
-      <ul class="merch-grid" role="list">
-        {% for p in m.products %}
-        <li class="card merch-card" data-category="{{ p.category }}" id="{{ p.id }}">
-          {% if p.image %}<img class="merch-photo" src="{{ p.image }}" alt="{{ p.title[L] }}" loading="lazy">{% else %}{% include merch-art.html id=p.category %}{% endif %}
-          <h3>{{ p.title[L] }}</h3>
-          {% if p.text %}<p>{{ p.text[L] }}</p>{% endif %}
-          <div class="merch-buy">
-            {% if p.price %}<span class="merch-price">{{ p.price[L] }}</span>{% endif %}
-            {% if p.url %}<a class="btn btn-main" href="{{ p.url }}">{% if L == "ru" %}Купить{% else %}Buy{% endif %}</a>{% endif %}
+      <form class="request-form" id="requestForm" action="mailto:runcell.support@gmail.com" method="post" enctype="text/plain"
+            data-api="{{ site.merch_api[L] }}" data-lang="{{ L }}">
+        <fieldset>
+          <legend>{% if L == "ru" %}Цвет{% else %}Colour{% endif %}</legend>
+          <div class="picks">
+            {% for p in m.products %}
+            <label class="pick"><input type="radio" name="product" value="{{ p.id }}" data-title="{{ p.title[L] }}" required{% if forloop.first %} checked{% endif %}><span><i class="swatch swatch--{{ p.id }}"></i>{{ p.short[L] }}</span></label>
+            {% endfor %}
           </div>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}
-
-    <section class="merch-block" aria-labelledby="merch-cat-h">
-      <h2 id="merch-cat-h">{% if L == "ru" %}Что готовим{% else %}What we’re making{% endif %}</h2>
-      <p class="sub">{% if L == "ru" %}Эскизы будущей линейки. Финальный дизайн покажем перед запуском.{% else %}Early sketches of the line. We’ll show the final designs before launch.{% endif %}</p>
-      <ul class="merch-grid" role="list">
-        {% for c in m.categories %}
-        <li class="card merch-card merch-card--soon" data-category="{{ c.id }}">
-          {% include merch-art.html id=c.id %}
-          <span class="merch-tag">{% if L == "ru" %}Скоро{% else %}Soon{% endif %}</span>
-          <h3>{{ c.title[L] }}</h3>
-          <p>{{ c.text[L] }}</p>
-        </li>
-        {% endfor %}
-      </ul>
+        </fieldset>
+        <fieldset>
+          <legend>{% if L == "ru" %}Размер{% else %}Size{% endif %}</legend>
+          <div class="picks">
+            {% for s in m.sizes %}
+            <label class="pick"><input type="radio" name="size" value="{{ s }}" required><span>{{ s }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="rq-field rq-field--qty">
+          <label for="rq-qty">{% if L == "ru" %}Количество{% else %}Quantity{% endif %}</label>
+          <input id="rq-qty" name="quantity" type="number" inputmode="numeric" min="1" max="20" value="1" required>
+        </div>
+        <div class="rq-field">
+          <label for="rq-name">{% if L == "ru" %}Имя{% else %}Name{% endif %}</label>
+          <input id="rq-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="rq-field">
+          <label for="rq-contact">{% if L == "ru" %}Email или Telegram{% else %}Email or Telegram{% endif %}</label>
+          <input id="rq-contact" name="contact" type="text" autocomplete="email" autocapitalize="off" spellcheck="false" minlength="3" maxlength="120" required>
+        </div>
+        <div class="rq-field rq-field--wide">
+          <label for="rq-comment">{% if L == "ru" %}Город и пожелания, если есть{% else %}City and anything else (optional){% endif %}</label>
+          <textarea id="rq-comment" name="comment" rows="3" maxlength="600"></textarea>
+        </div>
+        <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required>
+          <span>{% if L == "ru" %}Согласен на обработку этих данных, чтобы Runcell ответил на заявку. <a href="{{ t.privacy_url }}">Политика конфиденциальности</a>{% else %}I agree that Runcell uses this data to answer my request. <a href="{{ t.privacy_url }}">Privacy Policy</a>{% endif %}</span></label>
+        <button class="btn btn-main" type="submit" data-busy="{% if L == "ru" %}Отправляем…{% else %}Sending…{% endif %}">{% if L == "ru" %}Отправить заявку{% else %}Send request{% endif %}</button>
+        <div class="request-status" role="status" tabindex="-1"
+             {% if L == "ru" %}
+             data-ok="Заявка отправлена. Ответим на указанный контакт."
+             data-many="Слишком много заявок подряд. Попробуй позже или отправь её письмом."
+             data-fail="Не получилось отправить заявку. Всё заполненное сохранилось, отправь её письмом."
+             data-mail="Отправить письмом"
+             data-again="Ещё одна заявка"
+             data-subject="Заявка на мерч"
+             {% else %}
+             data-ok="Request sent. We’ll reply to the contact you left."
+             data-many="Too many requests in a row. Try later or send it by email."
+             data-fail="The request didn’t go through. Everything you filled in is still here, so you can send it by email."
+             data-mail="Send by email"
+             data-again="Send another request"
+             data-subject="Merch request"
+             {% endif %}></div>
+      </form>
     </section>
   </div>
 </main>

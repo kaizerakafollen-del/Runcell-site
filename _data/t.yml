@@ -23,6 +23,7 @@ en:
   privacy_url: /privacy-policy.en
   terms_url: /terms-of-service.en
   legal: © 2026 Ivan Avtaikin. Runcell is a fitness app, not a medical device.
+  og_alt: Runcell, a running game where you capture your city on the map
   help_cta: Read the guide
 
 ru:
@@ -46,4 +47,5 @@ ru:
   privacy_url: /privacy-policy.ru
   terms_url: /terms-of-service.ru
   legal: © 2026 Иван Автайкин. Runcell — фитнес-приложение, а не медицинское изделие.
+  og_alt: Runcell — игра для бега, где ты захватываешь свой город на карте
   help_cta: Открыть инструкцию

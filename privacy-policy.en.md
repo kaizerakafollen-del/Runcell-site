@@ -9,7 +9,7 @@ description: "What data the Runcell app collects, why, who it is shared with, ho
 
 # Runcell Privacy Policy
 
-**Last updated: 9 December 2026**
+**Last updated: 25 December 2026**
 
 We, Ivan Avtaikin (hereinafter "Runcell", "we"), value your privacy. This
 document explains what data we collect when you use the Runcell mobile
@@ -107,7 +107,15 @@ This is Apple's requirement and we comply with it.
   parties and do not use it to train AI models. Activities from Garmin are
   marked with Garmin attribution in the app
 
-### 2.6 What we do NOT collect
+### 2.6 Merch requests on the website
+
+If you send a T-shirt request on runcell.online, we receive what you enter in
+the form: item, size, quantity, name, contact (email or Telegram) and comment.
+We use this only to answer the request and arrange the order. It is not stored
+in the app database and is not linked to your game account: the request
+arrives as an email in our support inbox.
+
+### 2.7 What we do NOT collect
 
 - Contacts, calendar, microphone
 - The contents of your photo library — only the images you pick yourself
@@ -136,8 +144,11 @@ parties.
   token and to revoke access when you delete your account
 - **Railway.app** — our cloud hosting (US / EU regions). PostgreSQL
   database and server logs
-- **Resend** — transactional email delivery: password reset codes. Only the
-  address and the message body are sent
+- **Resend** — transactional email delivery: password reset codes and
+  merch requests from the website. Only the address and the message body are
+  sent
+- **Google (Gmail)** — hosts our support inbox, which receives your emails and
+  merch requests
 - **Sentry** — crash and error reports from the app and the server. Your
   user identifier and nickname are sent; email, password and coordinates
   are not
@@ -161,6 +172,8 @@ advertisers.
 - **Account** — until you delete it (see 7.3)
 - **Refresh tokens** — 30 days, automatically deleted 7 days after expiry
 - **Server request logs** — up to 90 days
+- **Merch requests** — up to 12 months after the last message about the
+  request. We delete them earlier if you ask
 - **Deleted accounts** — wiped immediately (database cascade), including
   activities, posts, messages, photos and transactions
 

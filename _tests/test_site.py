@@ -57,25 +57,40 @@ class AppLinks(unittest.TestCase):
 
 class MerchPage(unittest.TestCase):
     CASES = {
-        "merch.html": ("en", "https://runcell.online/merch", "Our merchandise is coming soon."),
-        "ru/merch.html": ("ru", "https://runcell.online/ru/merch", "Наш мерч скоро появится."),
+        "merch.html": ("en", "Runcell running tees"),
+        "ru/merch.html": ("ru", "Беговые футболки Runcell"),
     }
 
-    def test_pages_exist_with_seo(self):
-        for path, (lang, canonical, headline) in self.CASES.items():
+    def test_products_with_photos(self):
+        for path, (_, headline) in self.CASES.items():
             with self.subTest(page=path):
                 html = (SITE / path).read_text(encoding="utf-8")
-                self.assertIn(f'<html lang="{lang}">', html)
-                self.assertRegex(html, r"<title>[^<]*Runcell</title>")
-                self.assertRegex(html, r'<meta name="description" content="[^"]{50,}">')
-                self.assertIn(f'<link rel="canonical" href="{canonical}">', html)
-                self.assertIn('hreflang="en" href="https://runcell.online/merch"', html)
-                self.assertIn('hreflang="ru" href="https://runcell.online/ru/merch"', html)
-                self.assertIn("COMING SOON", html)
                 self.assertIn(headline, html)
-                self.assertEqual(html.count('class="card merch-card merch-card--soon"'), 4)
-                # Корзины и оплаты пока нет.
+                self.assertNotIn("COMING SOON", html)
+                self.assertEqual(html.count('<article class="tee"'), 2)
+                photos = set(re.findall(r'"(/assets/merch/tee-[^"]+)"', html))
+                self.assertEqual(len(photos), 6)
+                for photo in photos:
+                    self.assertTrue((SITE / photo.lstrip("/")).exists(), photo)
+                # Корзины и оплаты нет.
                 self.assertNotRegex(html.lower(), r"cart|checkout|корзин")
+
+    def test_request_form(self):
+        for path, (lang, _) in self.CASES.items():
+            with self.subTest(page=path):
+                html = (SITE / path).read_text(encoding="utf-8")
+                form = re.search(r'<form class="request-form".*?</form>', html, re.S).group(0)
+                # Без JS форма открывает письмо на поддержку.
+                self.assertIn('action="mailto:', form)
+                self.assertIn('data-api="https://', form)
+                self.assertIn(f'data-lang="{lang}"', form)
+                for name in ("product", "size", "quantity", "name", "contact", "consent"):
+                    self.assertRegex(form, rf'<input[^>]*name="{name}"[^>]*required')
+                self.assertIn(f'href="/privacy-policy.{lang}"', form)
+                # Согласие покупатель ставит сам.
+                self.assertNotRegex(form, r'name="consent"[^>]*checked')
+                for label in re.findall(r'<label for="([^"]+)"', form):
+                    self.assertIn(f'id="{label}"', form)
 
     def test_menu_and_footer_link_to_merch(self):
         for name, html in pages():
@@ -86,6 +101,71 @@ class MerchPage(unittest.TestCase):
     def test_menu_highlights_merch(self):
         html = (SITE / "merch.html").read_text(encoding="utf-8")
         self.assertIn('href="/merch" aria-current="page"', html)
+
+
+class Seo(unittest.TestCase):
+    """Поиск: у каждой страницы свои заголовок и описание, верные адреса."""
+    BASE = "https://runcell.online"
+
+    def url(self, name):
+        if name.endswith("index.html"):
+            return f"{self.BASE}/{name[:-len('index.html')]}"
+        return f"{self.BASE}/{name[:-len('.html')]}"
+
+    def test_head_of_every_page(self):
+        titles, descriptions = set(), set()
+        for name, html in pages():
+            with self.subTest(page=name):
+                self.assertEqual(html.count("<h1"), 1)
+                title = re.search(r"<title>([^<]+)</title>", html).group(1)
+                description = re.search(r'<meta name="description" content="([^"]+)">', html).group(1)
+                self.assertIn("Runcell", title)
+                self.assertNotIn(title, titles)
+                self.assertNotIn(description, descriptions)
+                titles.add(title)
+                descriptions.add(description)
+                if name == "404.html":
+                    self.assertIn('<meta name="robots" content="noindex">', html)
+                    self.assertNotIn('rel="canonical"', html)
+                    continue
+                self.assertTrue(20 <= len(title) <= 66, title)
+                self.assertTrue(60 <= len(description) <= 170, description)
+                self.assertIn(f'<link rel="canonical" href="{self.url(name)}">', html)
+                for lang in ("en", "ru", "x-default"):
+                    self.assertIn(f'hreflang="{lang}" href="{self.BASE}/', html)
+
+    def test_preview_images_exist(self):
+        for name, html in pages():
+            with self.subTest(page=name):
+                image = re.search(r'property="og:image" content="([^"]+)"', html).group(1)
+                self.assertTrue((SITE / image.removeprefix(self.BASE + "/")).exists(), image)
+
+    def test_structured_data_is_valid_json(self):
+        types = {}
+        for name, html in pages():
+            for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+                with self.subTest(page=name):
+                    data = json.loads(raw)
+                    types.setdefault(name, []).extend(x["@type"] for x in data.get("@graph", [data]))
+        self.assertIn("MobileApplication", types["index.html"])
+        self.assertIn("FAQPage", types["ru/help.html"])
+        self.assertIn("BreadcrumbList", types["merch.html"])
+
+    def test_sitemap_lists_every_indexed_page(self):
+        import xml.etree.ElementTree as ET
+        ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        root = ET.fromstring((SITE / "sitemap.xml").read_text(encoding="utf-8"))
+        listed = [u.find(f"{ns}loc").text for u in root]
+        expected = {self.url(name) for name, _ in pages() if name != "404.html"}
+        self.assertEqual(len(listed), len(set(listed)))
+        self.assertEqual(set(listed), expected)
+        self.assertIn(f"Sitemap: {self.BASE}/sitemap.xml", (SITE / "robots.txt").read_text())
+
+    def test_images_have_alt(self):
+        for name, html in pages():
+            with self.subTest(page=name):
+                for tag in re.findall(r"<img\b[^>]*>", html):
+                    self.assertIn(" alt=", tag)
 
 
 class FilmRun(unittest.TestCase):

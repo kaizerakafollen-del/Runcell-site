@@ -1,0 +1,59 @@
+{%- comment -%}
+  Всё для поисковиков и превью ссылок: заголовок, описание, Open Graph,
+  canonical, языковые версии и разметка schema.org. Подключается в
+  default.html; here, en_url, ru_url — адреса страницы без домена.
+{%- endcomment -%}
+{%- assign base = "https://runcell.online" -%}
+{%- assign L = page.lang -%}
+{%- assign t = site.data.t[L] -%}
+{%- assign self_url = include.here | prepend: base -%}
+{%- assign img = page.image | default: "/icons/og-image.jpg" | prepend: base -%}
+{%- assign img_alt = page.image_alt | default: t.og_alt -%}
+{%- if L == "ru" -%}{%- assign home_url = base | append: "/ru/" -%}{%- else -%}{%- assign home_url = base | append: "/" -%}{%- endif -%}
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+{% if page.noindex %}<meta name="robots" content="noindex">
+{% else %}<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="{{ self_url }}">
+<link rel="alternate" hreflang="en" href="{{ base }}{{ include.en_url }}">
+<link rel="alternate" hreflang="ru" href="{{ base }}{{ include.ru_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ base }}{{ include.en_url }}">
+<meta property="og:url" content="{{ self_url }}">
+{% endif -%}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Runcell">
+<meta property="og:locale" content="{% if L == "ru" %}ru_RU{% else %}en_US{% endif %}">
+<meta property="og:locale:alternate" content="{% if L == "ru" %}en_US{% else %}ru_RU{% endif %}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:image" content="{{ img }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ img_alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title | escape }}">
+<meta name="twitter:description" content="{{ page.description | escape }}">
+<meta name="twitter:image" content="{{ img }}">
+<meta name="twitter:image:alt" content="{{ img_alt | escape }}">
+{% if page.home %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"{{ base }}/#org","name":"Runcell","url":"{{ base }}/","logo":"{{ base }}/icons/logo-full.png","sameAs":[{{ site.community.telegram | jsonify }},{{ site.community.tiktok | jsonify }},{{ site.community.instagram | jsonify }},{{ site.community.youtube | jsonify }},{{ site.app_store_url | jsonify }}]},
+{"@type":"WebSite","@id":"{{ base }}/#site","name":"Runcell","url":"{{ base }}/","inLanguage":["en","ru"],"publisher":{"@id":"{{ base }}/#org"}},
+{"@type":"MobileApplication","name":"Runcell","description":{{ page.description | jsonify }},"url":{{ self_url | jsonify }},"inLanguage":"{{ L }}","image":"{{ img }}","operatingSystem":"iOS, watchOS","applicationCategory":"GameApplication","installUrl":{{ site.app_store_url | jsonify }},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"{{ base }}/#org"}}
+]}
+</script>
+{% elsif page.noindex != true %}
+{%- if page.route -%}{%- assign nav_key = "nav_" | append: page.key -%}{%- assign crumb = t[nav_key] -%}{%- else -%}{%- assign crumb = page.title | split: " — " | first -%}{%- endif %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Runcell","item":"{{ home_url }}"},
+{"@type":"ListItem","position":2,"name":{{ crumb | jsonify }},"item":"{{ self_url }}"}
+]}
+</script>
+{% if page.key == "help" %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"{{ L }}","mainEntity":[
+{% for f in site.data.faq %}{"@type":"Question","name":{{ f.q[L] | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a[L] | jsonify }}}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]}
+</script>{% endif %}
+{%- endif -%}

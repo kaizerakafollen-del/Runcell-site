@@ -18,3 +18,10 @@ community:
   tiktok: "https://www.tiktok.com/@runcell_official"
   instagram: "https://www.instagram.com/runcell_official/"
   youtube: "https://www.youtube.com/@runcell_official"
+
+# Сервер Runcell, который принимает заявки на мерч и пересылает их на почту
+# поддержки (ручка POST /merch/requests в репозитории runcell). Для русской
+# страницы первым идёт адрес RU-прокси, как и в приложении.
+merch_api:
+  en: "https://runapp-production-3afe.up.railway.app"
+  ru: "https://ru.runfastapp.space https://runapp-production-3afe.up.railway.app"

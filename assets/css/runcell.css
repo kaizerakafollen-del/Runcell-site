@@ -262,8 +262,6 @@ html[data-theme="light"] .run.is-live .run-final{color:#0B1118;text-shadow:none}
 .news-rows h3{margin:0;font-size:clamp(18px,2.2vw,24px);line-height:1.25}
 @media (max-width:640px){.news-rows a{grid-template-columns:minmax(0,1fr)}}
 
-.merch-hero,html[data-theme="light"] .merch-hero{background:var(--card)}
-
 /* ---- Фото: часы и бесплатная игра ---------------------------------------------- */
 .watch .wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:36px 56px;align-items:center}
 .watch-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:46% 50%;border-radius:28px}

@@ -8,6 +8,8 @@
     route  — адрес страницы без языкового префикса: /, /news, /events…;
     title, description — заголовок и описание для поиска и превью;
     home   — true только у главной: 3D-город, демо и кнопка «Наверх»;
+    image, image_alt — своя картинка превью 1200×630 вместо общей;
+    noindex — true у служебных страниц (404): не для поиска;
     legal_en, legal_ru — только у юридических: их адреса на двух языках
              (/privacy-policy.en и .ru), вместо route и префикса /ru.
 {%- endcomment -%}
@@ -21,21 +23,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title }}</title>
-<meta name="description" content="{{ page.description }}">
-<meta property="og:title" content="{{ page.title }}">
-<meta property="og:description" content="{{ page.description }}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://runcell.online{{ here }}">
-<meta property="og:site_name" content="Runcell">
-<meta property="og:image" content="https://runcell.online/icons/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://runcell.online/icons/og-image.jpg">
-<link rel="canonical" href="https://runcell.online{{ here }}">
-<link rel="alternate" hreflang="en" href="https://runcell.online{{ en_url }}">
-<link rel="alternate" hreflang="ru" href="https://runcell.online{{ ru_url }}">
+{% include seo.html here=here en_url=en_url ru_url=ru_url %}
 <meta name="theme-color" content="#080C12">
 <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
 <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
@@ -46,7 +34,9 @@
 <link rel="stylesheet" href="/assets/css/landing.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/runcell.css">
-<script src="/assets/js/landing.js" defer></script>
+{% if page.key == "merch" %}<link rel="stylesheet" href="/assets/css/merch.css">
+<script src="/assets/js/merch.js" defer></script>
+{% endif %}<script src="/assets/js/landing.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 {% if page.home %}<script type="module" src="/assets/js/film.js"></script>
 <script src="/assets/js/phone.js" defer></script>
